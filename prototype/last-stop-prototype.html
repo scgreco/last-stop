@@ -210,16 +210,26 @@ a.btnlink { display: grid; place-items: center; text-decoration: none; text-alig
 .sugg small { color: var(--muted); margin-left: auto; font-size: 0.75rem; }
 
 /* results */
-.ctx { display: grid; gap: 8px; }
+.ctx { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .ctxrow { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; }
 .ctxrow .k { color: var(--muted); width: 58px; flex: none; }
 .ctxrow .v { font-weight: 600; flex: 1; min-width: 0; }
 .chipbtn { border: 1px solid var(--line); background: var(--surface2); border-radius: 999px; padding: 3px 10px; font-size: 0.75rem; font-weight: 600; }
-.whenpanel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; background: var(--surface2); border-radius: 12px; }
-.whenpanel select { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
-.whenpanel .row2 { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
-.whenpanel .row2 .linkbtn { white-space: nowrap; flex: none; }
-.whenpanel .row2 { gap: 12px; }
+.whenpanel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; background: var(--surface2); border-radius: 12px; }
+.whenpanel .wk { font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; display: block; }
+/* Quick picks and days: one row each, scroll sideways if they don't fit. */
+.picks { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
+.picks::-webkit-scrollbar { display: none; }
+.pick { flex: none; border: 1px solid var(--line); background: var(--solid); color: var(--ink); border-radius: 999px; padding: 8px 13px; font: inherit; font-size: 0.875rem; font-weight: 600; min-height: 40px; transition: transform 160ms var(--ease-out); }
+.pick:active { transform: scale(0.97); }
+.pick[aria-pressed="true"] { background: var(--primary-bg); color: var(--primary-ink); border-color: var(--primary-bg); }
+.timefield { display: flex; align-items: center; gap: 10px; }
+.timefield input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--solid); color: var(--ink); font: inherit; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; min-height: 48px; }
+.livedot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--go); margin-right: 6px; vertical-align: 1px; box-shadow: 0 0 0 3px var(--go-bg); }
+.planned { color: var(--muted); font-weight: 500; }
+.leavein { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: var(--go-bg); color: var(--go); font-weight: 600; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.leavein.soon { background: var(--warn-bg); color: var(--warn); }
+.tripline .in { color: var(--go); font-weight: 600; }
 .summary { font-family: var(--display); font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
 .summary em { font-style: normal; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--sign) 55%, transparent) 62%); }
 .list { display: grid; gap: 10px; }
@@ -436,7 +446,7 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; }
 @media (hover: hover) and (pointer: fine) { .card:hover, .big:hover { border-color: color-mix(in srgb, var(--ink) 28%, transparent); } }
 .ctx { padding: 10px 14px; }
 .whenpanel { background: var(--surface2); border-radius: 16px; }
-.whenpanel select, .input { background: var(--solid); border-color: var(--line); border-radius: 14px; }
+.input { background: var(--solid); border-color: var(--line); border-radius: 14px; }
 .sugg button { background: transparent; border-bottom-color: var(--line); }
 @media (hover: hover) and (pointer: fine) { .sugg button:hover { background: var(--surface2); } }
 .big .ico { background: var(--surface2); border-radius: 999px; }
@@ -1130,11 +1140,25 @@ async function geoSearch(q) {
   } catch { S.geo = "error"; }
   const el = document.getElementById("sugg"); if (el) el.innerHTML = geoHTML();
 }
-function timeOptions(sel) {
-  const ts = []; for (let m = H(6); m <= H(23, 30); m += 30) ts.push(m);
-  if (!ts.includes(sel)) { ts.push(sel); ts.sort((a, b) => a - b); }
-  return ts.map(m => `<option value="${m}" ${m === sel ? "selected" : ""}>${fmt(m)}</option>`).join("");
+// Leaving panel: quick picks, a row of days counted from today, and the phone's own time picker
+// (a wheel on iPhone, a clock on Android). "Now" keeps following the clock; anything else is a planned time.
+const hhmm = m => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const dayLabel = d => { const k = (d - nowSlot().day + 7) % 7; return k === 0 ? "Today" : k === 1 ? "Tomorrow" : DAYS[d].slice(0, 3); };
+function whenPanel() {
+  const today = nowSlot().day;
+  const picks = [["now", "Now"], ["in30", "In 30 min"], ["in60", "In 1 hr"], ["tmrw", "Tomorrow morning"]]
+    .map(([k, l]) => `<button class="pick" data-action="pick" data-k="${k}" aria-pressed="${k === "now" ? !S.timeSet : S.pick === k}">${l}</button>`).join("");
+  const days = Array.from({ length: 7 }, (_, k) => (today + k) % 7)
+    .map(d => `<button class="pick" data-action="pickday" data-d="${d}" aria-pressed="${d === S.day}">${dayLabel(d)}</button>`).join("");
+  return `<div class="whenpanel${enterCls("when")}">
+    <div class="picks" role="group" aria-label="Quick times">${picks}</div>
+    <div><span class="wk">Day</span><div class="picks" role="group" aria-label="Day">${days}</div></div>
+    <label class="timefield"><span class="wk" style="margin:0">Time</span><input type="time" id="in-time" value="${hhmm(S.time)}" aria-label="Leaving time"></label>
+  </div>`;
 }
+const leavingTxt = () => S.timeSet
+  ? `<span class="planned">Planned ·</span> ${dayLabel(S.day)} ${fmt(S.time)}`
+  : `<span class="livedot" aria-hidden="true"></span>Now · ${fmt(S.time)}`;
 V.results = () => {
   const rs = rankAll(S.pin, S.day, S.time, NOFIX);
   const ok = rs.filter(reachable), later = rs.filter(r => GROUP[r.status] === 1), closest = rs.find(r => r.closest);
@@ -1152,11 +1176,8 @@ V.results = () => {
   return `
   <div class="ctx">
     <div class="ctxrow"><span class="k">From</span><span class="v">${esc(placeLabel())}</span><button class="chipbtn" data-action="go" data-to="address">Change</button></div>
-    <div class="ctxrow"><span class="k">Leaving</span><span class="v">${S.timeSet ? "" : "Now · "}${DAYS[S.day].slice(0, 3)} ${fmt(S.time)}</span><button class="chipbtn" data-action="when">${S.whenOpen ? "Done" : "Change"}</button></div>
-    ${S.whenOpen ? `<div class="whenpanel${enterCls("when")}">
-      <select id="sel-day" aria-label="Day">${DAYS.map((d, i) => `<option value="${i}" ${i === S.day ? "selected" : ""}>${d}</option>`).join("")}</select>
-      <select id="sel-time" aria-label="Time">${timeOptions(S.time)}</select>
-      <div class="row2"><button class="linkbtn" data-action="now">Back to now</button></div></div>` : ""}
+    <div class="ctxrow"><span class="k">Leaving</span><span class="v" id="leaving-v">${leavingTxt()}</span><button class="chipbtn" data-action="when">${S.whenOpen ? "Done" : "Change"}</button></div>
+    ${S.whenOpen ? whenPanel() : ""}
   </div>
   ${summary}
   ${dateNote(S.day)}
@@ -1169,7 +1190,7 @@ V.results = () => {
         <div class="cardtop"><span class="rank ${n < 0 ? "x" : ""}">${n < 0 ? "–" : n + 1}</span><div style="min-width:0;flex:1"><h3>${esc(r.site.name)}</h3>
           <div class="meta"><span>${r.site.type}</span><span>${r.dist.toFixed(2).replace(/0$/, "")} mi away</span>${r.closest ? `<span class="tag closest">Closest</span>` : ""}${r.site.flag ? `<span class="tag">${r.site.flag}</span>` : ""}${r.site.door && r.site.door.who && r.site.door.who.tag ? `<span class="tag stop">${esc(r.site.door.who.tag)}</span>` : ""}${r.win && r.win[2] ? `<span class="tag warn">By appointment</span>` : ""}</div></div></div>
         ${statusPill(r)}
-        ${r.trip && GROUP[r.status] < 2 ? `<div class="tripline">${r.trip.leave > S.time ? `<span>Leave</span><span class="t">${fmt(r.trip.leave)}</span><span>·</span>` : ""}<span>Arrive</span><span class="t">${fmt(r.arrive)}</span><span>·</span><span>${dur(r.trip.total)}</span>${r.trip.routes.length ? "<span>·</span>" + r.trip.routes.map(routeChip).join("") : `<span>·</span><span>walk</span>`}${r.trip.transfers ? `<span class="tag">${r.trip.transfers} transfer${r.trip.transfers > 1 ? "s" : ""}</span>` : ""}</div>` : ""}
+        ${r.trip && GROUP[r.status] < 2 ? `<div class="tripline">${r.trip.leave > S.time ? `<span>Leave</span><span class="t">${fmt(r.trip.leave)}</span>${!S.timeSet && r.trip.leave - S.time <= 60 ? `<span class="in">in ${r.trip.leave - S.time} min</span>` : ""}<span>·</span>` : ""}<span>Arrive</span><span class="t">${fmt(r.arrive)}</span><span>·</span><span>${dur(r.trip.total)}</span>${r.trip.routes.length ? "<span>·</span>" + r.trip.routes.map(routeChip).join("") : `<span>·</span><span>walk</span>`}${r.trip.transfers ? `<span class="tag">${r.trip.transfers} transfer${r.trip.transfers > 1 ? "s" : ""}</span>` : ""}</div>` : ""}
         ${GROUP[r.status] === 2 ? `<div class="meta"><span>Next open: ${nextTxt(r.next)}</span></div>` : ""}
       </button>
       ${GROUP[r.status] < 2 ? answersHTML(r) : ""}
@@ -1221,6 +1242,12 @@ function tripHero(r) {
     : r.status === "closedtoday" ? "Closed today"
     : spare > 0 ? `<b>${dur(spare)}</b> before it closes` : "Closes before you get there";
   return `<div class="herostat"><span class="lbl">Arrive</span><div class="num">${split(r.arrive)}</div><p class="sub">${sub} · ${dur(r.trip.total)} trip</p></div>`;
+}
+// Live countdown to the bus on screen. When it's missed, the next redraw plans from the new minute and shows the next bus.
+function leaveIn(trip) {
+  if (S.timeSet || trip.leave == null || !trip.routes.length) return "";
+  const m = trip.leave - S.time; if (m < 0) return "";
+  return `<div class="leavein${m <= 5 ? " soon" : ""}">${m <= 1 ? "Leave now" : `Leave in ${dur(m)}`} <span style="font-weight:500">· by ${fmt(trip.leave)}</span></div>`;
 }
 function flowHTML(trip, end = "Arrive") {
   const sum = k => trip.legs.filter(l => l.k === k).reduce((a, l) => a + l.min, 0);
@@ -1287,7 +1314,7 @@ V.detail = () => {
   ${dateNote(S.day)}
   ${h ? dirSeg() : ""}
   ${back ? `<div class="dirbody${swapCls()}">${backHTML(r, site, h)}</div>` : `<div class="dirbody${swapCls()}">
-  ${r.trip ? `${tripHero(r)}${flowHTML(r.trip)}${bentoHTML(r)}` : `<div class="empty"><h3>No bus trip right now.</h3><p>Next open: ${nextTxt(r.next)}</p></div>`}
+  ${r.trip ? `${leaveIn(r.trip)}${tripHero(r)}${flowHTML(r.trip)}${bentoHTML(r)}` : `<div class="empty"><h3>No bus trip right now.</h3><p>Next open: ${nextTxt(r.next)}</p></div>`}
   <div class="btnrow">
     <a class="primary btnlink" href="https://www.google.com/maps/dir/?api=1&destination=${site.lat},${site.lon}&travelmode=transit" target="_blank" rel="noopener">Get directions</a>
     ${site.phone ? `<a class="secondary btnlink" href="tel:${site.phone.replace(/[^\d]/g, "")}">Call first</a>` : `<span class="secondary btnlink" style="opacity:.5">No phone listed</span>`}
@@ -1504,8 +1531,16 @@ const ACT = {
   theme: () => setTheme(darkUI() ? "light" : "dark"),
   themeset: el => setTheme(el.dataset.k),
   when: () => { S.whenOpen = !S.whenOpen; if (S.whenOpen) S.enter = "when"; render(); },
-  now: () => { Object.assign(S, nowSlot()); S.timeSet = false; S.whenOpen = false; render(); },
-  tomorrow: () => { S.day = (S.day + 1) % 7; S.time = H(8); S.timeSet = true; render(); },
+  now: () => { Object.assign(S, nowSlot()); S.timeSet = false; S.pick = null; S.whenOpen = false; render(); },
+  tomorrow: () => { S.day = (nowSlot().day + 1) % 7; S.time = H(8); S.timeSet = true; S.pick = "tmrw"; render(); },
+  pick: el => {
+    const k = el.dataset.k, n = nowSlot();
+    if (k === "now") { Object.assign(S, n); S.timeSet = false; S.pick = null; return render(); }
+    if (k === "tmrw") { S.day = (n.day + 1) % 7; S.time = H(8); }
+    else { const t = n.time + (k === "in30" ? 30 : 60); S.day = (n.day + Math.floor(t / 1440)) % 7; S.time = t % 1440; }
+    S.timeSet = true; S.pick = k; render();
+  },
+  pickday: el => { S.day = +el.dataset.d; S.timeSet = true; S.pick = null; render(); },
   clearaddr: el => { const inp = document.getElementById(el.dataset.for); inp.value = ""; el.hidden = true;
     if (el.dataset.for === "addr") { S.addrQ = ""; S.geo = null; const sg = document.getElementById("sugg"); sg.hidden = true; sg.innerHTML = ""; } else { S.homeGeo = null; S.homeQ = ""; const sg = document.getElementById("homesugg"); if (sg) sg.innerHTML = ""; }
     inp.focus(); },
@@ -1532,10 +1567,23 @@ document.addEventListener("submit", e => {
 document.addEventListener("input", e => {
   if (e.target.id === "addr" || e.target.id === "homeaddr") { const x = e.target.parentElement.querySelector(".clearx"); if (x) x.hidden = !e.target.value; }
 });
+// Time picker: take each change right away and update the "Leaving" line, but only redraw the list once the picker
+// closes (redrawing while it's open would close the wheel or eat the next keystroke). If a finger or mouse is down
+// when it closes, wait for that tap to land first, so the button being pressed (like "Done") still gets the click.
+let timeDirty = false, pointerDown = false;
+const flushTime = () => { if (timeDirty) { timeDirty = false; render(); } };
+document.addEventListener("pointerdown", () => { pointerDown = true; }, true);
+document.addEventListener("pointerup", () => { pointerDown = false; setTimeout(flushTime, 0); }, true);
+document.addEventListener("pointercancel", () => { pointerDown = false; setTimeout(flushTime, 0); }, true);
 document.addEventListener("change", e => {
-  if (e.target.id === "sel-day") { S.day = +e.target.value; S.timeSet = true; render(); }
-  if (e.target.id === "sel-time") { S.time = +e.target.value; S.timeSet = true; render(); }
+  if (e.target.id !== "in-time" || !e.target.value) return;
+  const [h, m] = e.target.value.split(":").map(Number);
+  S.time = H(h, m); S.timeSet = true; S.pick = null; timeDirty = true;
+  const v = document.getElementById("leaving-v"); if (v) v.innerHTML = leavingTxt();
+  document.querySelectorAll('[data-action="pick"]').forEach(b => b.setAttribute("aria-pressed", "false"));
+  if (document.activeElement !== e.target && !pointerDown) flushTime(); // Android's clock dialog has already closed
 });
+document.addEventListener("focusout", e => { if (e.target.id === "in-time" && !pointerDown) setTimeout(flushTime, 0); });
 // Old presenter links (#card, #qr, #facilitate, #host) just open the app: show home and clear the hash.
 const OLD_HASH = ["#card", "#qr", "#facilitate", "#host"];
 if (OLD_HASH.includes(location.hash)) history.replaceState(null, "", location.pathname + location.search);
