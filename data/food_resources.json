@@ -1,0 +1,3581 @@
+[
+ {
+  "id": "back-door-food-pantry",
+  "name": "Back Door Food Pantry",
+  "type": "Pantry",
+  "address": "2309 Packard St",
+  "city": "Ann Arbor",
+  "zip": "48104",
+  "lat": 42.2548255,
+  "lon": -83.7247286,
+  "phone": "734-662-2449",
+  "website": "https://www.backdoorfoodpantry.org/",
+  "hours_text": "Food Pantry:\n• Thursdays 4:00-7:00pm",
+  "note": "No ID required. All are welcome.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     4
+    ],
+    "open": 960,
+    "close": 1140,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "languages": "Arabic, Chinese, English, Spanish",
+  "bring": {
+   "photo_id": "N",
+   "income_or_eligibility": "N",
+   "source": "food_resources.json note | https://www.backdoorfoodpantry.org/ | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "All are welcome, no ID needed"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "catholic-charities-washtenaw-northside-food-pant",
+  "name": "Catholic Charities Washtenaw – Northside Food Pantry",
+  "type": "Pantry",
+  "address": "815 Taylor St.",
+  "city": "Ann Arbor",
+  "zip": "48105",
+  "lat": 42.2981183,
+  "lon": -83.7353741,
+  "phone": "734-662-4462",
+  "website": "https://ccwcwashtenaw.org/family-children/cssw-food-pantry/",
+  "hours_text": "Food Pantry:\n• Tuesdays 2:00-5:30pm\n• Thursdays 10:00am-2:30pm\n• 2nd & 4th Saturdays 10:00am-12:30pm",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     2
+    ],
+    "open": 840,
+    "close": 1050,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     4
+    ],
+    "open": 600,
+    "close": 870,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     6
+    ],
+    "open": 600,
+    "close": 750,
+    "kind": "pantry",
+    "weeks": [
+     2,
+     4
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "bring_note": "Serves low-income families and individuals; no cost.",
+   "source": "https://ccwcwashtenaw.org/family-children/cssw-food-pantry/ | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Low-income families and individuals",
+    "tag": "Low income"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "community-action-network-bryant-community-center",
+  "name": "Community Action Network- Bryant Community Center",
+  "type": "Pantry",
+  "address": "3 West Eden Ct.",
+  "city": "Ann Arbor",
+  "zip": "48108",
+  "lat": 42.233889,
+  "lon": -83.7124004,
+  "phone": "734-477-0292",
+  "website": "https://www.canwashtenaw.org/bryant",
+  "hours_text": "Food Pantry:\n• Mondays, Tuesdays, Wednesdays, & Thursdays 10:00am-3:00pm\n• Fridays 10:00am-2:00pm\nCLOSED Tue Dec 22 – Sun Jan 3 (winter break)",
+  "note": "Closed Dec 22 – Jan 3 for winter break.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "open": 600,
+    "close": 900,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     5
+    ],
+    "open": 600,
+    "close": 840,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "residency": "Washtenaw County",
+   "source": "https://www.canwashtenaw.org/food-assistance | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Washtenaw County residents"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "fedup-ministries-liberty-plaza",
+  "name": "FedUp Ministries-Liberty Plaza",
+  "type": "Hot meal",
+  "address": "310 S Division St",
+  "city": "Ann Arbor",
+  "zip": "48104",
+  "lat": 42.2792213,
+  "lon": -83.7443167,
+  "phone": "865-300-7078",
+  "website": "https://fedupministries.org/",
+  "hours_text": "Free hot meal, Wednesdays 12pm-1pm @ Liberty Plaza, Ann Arbor: PAUSED for winter (last meal Nov 4).\nDuring winter, drop-off meals are served Wednesdays 12pm-1pm at Ann Arbor daytime warming centers (rotating locations; see FedUp's website or Google Calendar).\nFedUp's Ypsilanti Wednesday meal is now at First Presbyterian Church, 300 N Washington St (listed separately).",
+  "note": "Free hot meal, paused for winter (last Liberty Plaza meal Nov 4). Winter meals rotate among Ann Arbor warming centers; check FedUp's calendar.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "proof_address": "N",
+   "income_or_eligibility": "N",
+   "bring_note": "Hot meal, no requirements. Paused for winter; check FedUp's calendar for warming-center meals.",
+   "source": "food_resources.json note | https://fedupministries.org/ | https://www.foodgatherers.org/find-food-food-list/ | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "No requirements to get a meal"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "food-gatherers-community-kitchen",
+  "name": "Food Gatherers Community Kitchen",
+  "type": "Hot meal",
+  "address": "312 West Huron",
+  "city": "Ann Arbor",
+  "zip": "48103",
+  "lat": 42.281808,
+  "lon": -83.7516607,
+  "phone": "734-761-2796",
+  "website": "https://www.foodgatherers.org",
+  "hours_text": "Meals:\n• Lunch: Monday-Friday 12:00-1:00pm\n• Dinner: Monday-Friday 5:30-6:30pm\n• Weekend Meals: Saturday & Sunday 3:00-4:00pm\nHolidays: One meal is served from 3:00-4:00pm\nHolidays Include: President’s Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Indigenous Peoples’ Day, Christmas Eve, Christmas Day, New Year’s Eve, New Year’s Day\n**Closed for Thanksgiving**",
+  "note": "Inside the Delonis Center. Closed Thanksgiving.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "open": 720,
+    "close": 780,
+    "kind": "meal"
+   },
+   {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "open": 1050,
+    "close": 1110,
+    "kind": "meal"
+   },
+   {
+    "days": [
+     6,
+     0
+    ],
+    "open": 900,
+    "close": 960,
+    "kind": "meal"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "bring_note": "Inside the Delonis Center; closed for Thanksgiving.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Open to anyone in need"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "a-e-city-of-hope",
+  "name": "A.E. City of Hope",
+  "type": "Pantry",
+  "address": "3011 E Michigan Ave",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.253952,
+  "lon": -83.5521389,
+  "phone": "734-325-9904",
+  "website": "",
+  "hours_text": "Food Pantry:\n• 1st & 3rd Saturday of the month 10:30-11:30 am",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     6
+    ],
+    "open": 630,
+    "close": 690,
+    "kind": "pantry",
+    "weeks": [
+     1,
+     3
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "source": "https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "acce-high-school",
+  "name": "ACCE High School",
+  "type": "Pantry",
+  "address": "1076 Ecorse Rd",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2348854,
+  "lon": -83.5904621,
+  "phone": "(734)221-1686",
+  "website": "",
+  "hours_text": "Food Pantry:\n• Monday-Friday 12:30pm-2:30pm\n• For assistance outside of these hours, please call to make an appointment.\nCLOSED Thu Dec 17 – Thu Jan 14 (winter break)",
+  "note": "Outside these hours, call for an appointment. Closed Dec 17 – Jan 14 for winter break.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "open": 750,
+    "close": 870,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "bring_note": "Outside Mon-Fri 12:30-2:30 PM hours, call to make an appointment. Closed Dec 17 - Jan 14.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/ | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "some_services",
+    "t": "Outside pantry hours: call for an appointment"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "berea-city-of-hope-church",
+  "name": "Berea City of Hope Church",
+  "type": "Pantry",
+  "address": "1070 McCartney Ave",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2307387,
+  "lon": -83.563682,
+  "phone": "734-743-2241",
+  "website": "https://www.bereacityofhope.org/",
+  "hours_text": "Food Pantry:\n• 3rd Saturday of the month 11:00am-2:00pm",
+  "note": "All are welcome.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     6
+    ],
+    "open": 660,
+    "close": 840,
+    "kind": "pantry",
+    "weeks": [
+     3
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "income_or_eligibility": "N",
+   "bring_note": "Not income-based; pre-registration required for USDA products (Berea Cares form). First come, first served.",
+   "source": "food_resources.json note | https://www.bereacares.org | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "All are welcome"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "required",
+    "t": "Pre-register for USDA foods (Berea Cares form)"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "brown-chapel-ame-church",
+  "name": "Brown Chapel AME Church",
+  "type": "Pantry",
+  "address": "1043 West Michigan Ave",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.2352867,
+  "lon": -83.6287061,
+  "phone": "734-482-7050",
+  "website": "http://www.bcamecy.org",
+  "hours_text": "Food Pantry:\n• Fridays 11:00am-12:30pm",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     5
+    ],
+    "open": 660,
+    "close": 750,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "source": "http://www.bcamecy.org | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "christian-love-fellowship-church",
+  "name": "Christian Love Fellowship Church",
+  "type": "Pantry",
+  "address": "1601 Stamford Rd",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2635626,
+  "lon": -83.5790357,
+  "phone": "734-483-7967",
+  "website": "https://www.clfmi.church/outreach",
+  "hours_text": "Food Pantry:\n• 2nd Saturday of the month 10:30am-noon\n• 4th Saturday of the month 10:30am-noon\nCLOSED Sat Dec 26 (Christmas)",
+  "note": "Emergency help: leave a message to arrange an appointment.",
+  "emergency": true,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     6
+    ],
+    "open": 630,
+    "close": 720,
+    "kind": "pantry",
+    "weeks": [
+     2,
+     4
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "bring_note": "For emergency help, leave a message to arrange an appointment.",
+   "source": "food_resources.json note | http://www.clfmi.church | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "some_services",
+    "t": "Emergency help: leave a message to set a time"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "community-church-of-god",
+  "name": "Community Church of God",
+  "type": "Pantry",
+  "address": "565 Jefferson St.",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.2290955,
+  "lon": -83.6195116,
+  "phone": "734-483-1955",
+  "website": "https://www.communitychurchofgod.org/",
+  "hours_text": "Food Pantry:\n• 1st & 3rd Friday of the month 12:00-1:30pm",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     5
+    ],
+    "open": 720,
+    "close": 810,
+    "kind": "pantry",
+    "weeks": [
+     1,
+     3
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "source": "https://www.communitychurchofgod.org/ | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "community-family-life-center-cflc",
+  "name": "Community Family Life Center (CFLC)",
+  "type": "Pantry",
+  "address": "1375 S Harris Rd",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2258084,
+  "lon": -83.5818646,
+  "phone": "734-961-7058",
+  "website": "https://cflcypsi.org/donations/food-pantry/",
+  "hours_text": "Food Pantry:\n• 1st & 2nd Saturday of the month 10:00am-12:30pm\nPlease bring a valid ID.",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     6
+    ],
+    "open": 600,
+    "close": 750,
+    "kind": "pantry",
+    "weeks": [
+     1,
+     2
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "photo_id": "Y",
+   "bring_note": "Bring a valid ID.",
+   "source": "https://cflcypsi.org/ | https://www.foodgatherers.org/find-food-food-list/ | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "emmanuel-lutheran-church",
+  "name": "Emmanuel Lutheran Church",
+  "type": "Pantry",
+  "address": "201 N River St.",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2431003,
+  "lon": -83.6090247,
+  "phone": "734-482-7121",
+  "website": "http://www.emmanuelypsi.org/pantry",
+  "hours_text": "Food Pantry:\n• Wednesdays 3:00pm-5:00pm\nClients can visit the food pantry once per week",
+  "note": "One visit per week.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     3
+    ],
+    "open": 900,
+    "close": 1020,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "limit": "Once per week",
+   "bring_note": "No referral required; a friend or family member may pick up for you.",
+   "source": "food_resources.json note | http://www.emmanuelypsi.org/pantry | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Open to any family needing food"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "Once per week"
+   }
+  }
+ },
+ {
+  "id": "emu-swoops-pantry",
+  "name": "EMU Swoops Pantry",
+  "type": "Pantry",
+  "address": "100 Pierce Hall",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.2516657,
+  "lon": -83.6274141,
+  "phone": "734-487-4173",
+  "website": "https://www.emich.edu/swoops-food-pantry/",
+  "hours_text": "Food Pantry:\n• Monday through Thursday Noon-5:00 PM",
+  "note": "For EMU students and staff with an EMU ID who have filled out this year's intake form. Others can get a one-time community box. Generally closed when classes are not in session.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "open": 720,
+    "close": 1020,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "Y",
+   "limit": "One-time community box for non-EMU visitors",
+   "bring_note": "EMU students and staff: valid EMU ID and this year's intake form. Food Gatherers lists a one-time box for others. Closed when classes are not in session.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/ | https://www.emich.edu/swoops-food-pantry/index.php | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "EMU students, staff and alumni with ID; others get one box",
+    "tag": "EMU ID"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "required",
+    "t": "EMU shoppers fill out an intake form first",
+    "url": "https://www.emich.edu/swoops-food-pantry/forms-resources/index.php",
+    "lt": "Find the intake form"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "Non-EMU visitors: one box, one time"
+   }
+  }
+ },
+ {
+  "id": "fedup-ministries-s-washington-st",
+  "name": "FedUp Ministries – N Washington St",
+  "type": "Hot meal",
+  "address": "300 N Washington St",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.244889,
+  "lon": -83.614472,
+  "phone": "865-300-7078",
+  "website": "https://fedupministries.org/",
+  "hours_text": "Free hot meal every Wednesday, 5:00 – 6:00 PM, at First Presbyterian Church, 300 N Washington St (year round; CLOSED Wed Dec 30).\nFedUp's own site lists 5:00 – 7:00 PM, with worship. Call or check FedUp's calendar before you go.",
+  "note": "Free hot meal at First Presbyterian Church, year round. Moved from 16 S Washington St in 2026.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     3
+    ],
+    "open": 1020,
+    "close": 1080,
+    "kind": "meal"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "N",
+   "bring_note": "No requirements to receive a meal; no need to prove residency or income. Closed Wed Dec 30.",
+   "source": "https://fedupministries.org/ | https://www.foodgatherers.org/find-food-food-list/ | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Open to anyone, no proof needed"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_required",
+    "t": "No sign-up or proof needed"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "greater-faith-mission",
+  "name": "Greater Faith Mission",
+  "type": "Pantry",
+  "address": "670 Onandaga",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.236499,
+  "lon": -83.569867,
+  "phone": "734-217-9014",
+  "website": "",
+  "hours_text": "Food Pantry:\n• Tuesdays 1:00-3:00pm",
+  "note": "All are welcome. Delivery available for neighbors who can't pick up.",
+  "emergency": true,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     2
+    ],
+    "open": 780,
+    "close": 900,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "income_or_eligibility": "N",
+   "bring_note": "Delivery available for neighbors who can't pick up.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "All are welcome"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "hope-clinic",
+  "name": "Hope Clinic",
+  "type": "Pantry + meals",
+  "address": "518 Harriet St.",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.2340114,
+  "lon": -83.6187962,
+  "phone": "734-484-2989",
+  "website": "http://www.thehopeclinic.org",
+  "hours_text": "Carry-Out Meals:\nServed every day except Wednesday, 5-6pm. No appointment needed.\nFood Pantry: APPOINTMENTS ONLY – call 734-484-2989\n• Tuesdays 12:30-2:30pm\n• Wednesdays 4:00-6:00pm\n• Fridays 9:30-11:30am\n• Saturdays 10:00-11:30am\nGrocery Delivery: RESERVATION REQUIRED\nFor homebound community members – Limited to 1 grocery delivery per week per client. Call 734-484-2989\nCLOSED Thu Dec 24 – Sun Jan 3 (winter break)",
+  "note": "Carry-out meals need no appointment. Food pantry is by appointment only. Closed Dec 24 – Jan 3.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6
+    ],
+    "open": 1020,
+    "close": 1080,
+    "kind": "meal"
+   },
+   {
+    "days": [
+     2
+    ],
+    "open": 750,
+    "close": 870,
+    "kind": "pantry",
+    "appt": true
+   },
+   {
+    "days": [
+     3
+    ],
+    "open": 960,
+    "close": 1080,
+    "kind": "pantry",
+    "appt": true
+   },
+   {
+    "days": [
+     5
+    ],
+    "open": 570,
+    "close": 690,
+    "kind": "pantry",
+    "appt": true
+   },
+   {
+    "days": [
+     6
+    ],
+    "open": 600,
+    "close": 690,
+    "kind": "pantry",
+    "appt": true
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "appointment": "Y",
+   "limit": "One pantry appointment per month",
+   "bring_note": "Pantry by appointment only (call 734-484-2989); carry-out meals need no sign-up.",
+   "source": "food_resources.json note | https://www.thehopeclinic.org/food-pantry | https://www.thehopeclinic.org/meals | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "some_services",
+    "t": "Pantry: book by phone 734-484-2989"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "One pantry appointment a month"
+   }
+  }
+ },
+ {
+  "id": "hope-clinic-farm-stand",
+  "name": "Hope Clinic Farm Stand",
+  "type": "Groceries",
+  "address": "454 Harriet St.",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.234009,
+  "lon": -83.6184007,
+  "phone": "734-484-2989",
+  "website": "https://thehopeclinic.org/get-food",
+  "hours_text": "Farm Stand produce (APPOINTMENT NEEDED – call 734-484-2989 weekdays to reserve a spot; once a week):\n• Mondays, Wednesdays & Fridays 4-6pm (Food Gatherers lists Mon, Tue & Fri; call to confirm the day)\nWalk-up Groceries (no appointment; staple items only):\n• Mondays: 9:30am-12pm\n• Thursdays: 12:30-3pm\n• Saturdays: 11am-12:30pm\nCLOSED Thu Dec 24 – Sun Jan 3 (winter break)",
+  "note": "Walk-up groceries need no appointment but are staples only; dairy, meat and personal care items need a Hope Clinic pantry appointment. Farm Stand produce needs a reserved spot. Closed Dec 24 – Jan 3.",
+  "emergency": true,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     1
+    ],
+    "open": 570,
+    "close": 720,
+    "kind": "grocery"
+   },
+   {
+    "days": [
+     4
+    ],
+    "open": 750,
+    "close": 900,
+    "kind": "grocery"
+   },
+   {
+    "days": [
+     6
+    ],
+    "open": 660,
+    "close": 750,
+    "kind": "grocery"
+   },
+   {
+    "days": [
+     1,
+     3,
+     5
+    ],
+    "open": 960,
+    "close": 1080,
+    "kind": "grocery",
+    "appt": true
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "appointment": "Y",
+   "limit": "Pantry once a month; Farm Stand produce once a week",
+   "bring_note": "Pantry shopping needs an appointment; walk-up staples need none; Farm Stand produce needs a reserved spot.",
+   "source": "food_resources.json note | https://thehopeclinic.org/get-food | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "some_services",
+    "t": "Farm Stand and pantry need booking; walk-up groceries do not"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "Pantry once a month; Farm Stand once a week"
+   }
+  }
+ },
+ {
+  "id": "islamic-association-of-ypsilanti",
+  "name": "Islamic Association of Ypsilanti",
+  "type": "Pantry",
+  "address": "295 S Ford Blvd.",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2391052,
+  "lon": -83.5797637,
+  "phone": "734-604-1592",
+  "website": "",
+  "hours_text": "Food Pantry:\n• 2nd & 4th Thursdays of every month 1:00- 3:00pm",
+  "note": "Open to everyone. Emergency help available.",
+  "emergency": true,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     4
+    ],
+    "open": 780,
+    "close": 900,
+    "kind": "pantry",
+    "weeks": [
+     2,
+     4
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "income_or_eligibility": "N",
+   "bring_note": "Emergency help available.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Open to everyone"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "joyful-treats-community-development-corp",
+  "name": "Joyful Treats Community Development Corp.",
+  "type": "Pantry",
+  "address": "103 Ecorse Rd.",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2393526,
+  "lon": -83.5968811,
+  "phone": "734-485-4367",
+  "website": "",
+  "hours_text": "Food Pantry:\n• Every other week on Tuesdays 11:00am-1:00pm\n**Call 734-485-4367 to see if open**",
+  "note": "Every other Tuesday. Call to see if it's open this week.",
+  "emergency": true,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     2
+    ],
+    "open": 660,
+    "close": 780,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "bring_note": "Every other Tuesday; call to see if it's open this week.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "messias-temple-church",
+  "name": "Messias Temple Church",
+  "type": "Pantry",
+  "address": "200 Harriet St.",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.2339206,
+  "lon": -83.6150957,
+  "phone": "734-483-8092",
+  "website": "http://www.messiastemple.org",
+  "hours_text": "Food Pantry:\n• Mondays 2:30-4:00pm\nHot Meal (October to March only):\n• 1st & 3rd Mondays 2:30-4:00pm",
+  "note": "Hot meal on 1st and 3rd Mondays, October to March.",
+  "emergency": true,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     1
+    ],
+    "open": 870,
+    "close": 960,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     1
+    ],
+    "open": 870,
+    "close": 960,
+    "kind": "meal",
+    "weeks": [
+     1,
+     3
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "bring_note": "Hot meal 1st and 3rd Mondays, October to March.",
+   "source": "food_resources.json note | http://www.messiastemple.org | http://www.messiastemple.org/our-services | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   },
+   "kind": {
+    "t": "Groceries to take home, plus a hot meal 1st & 3rd Mondays (Oct–Mar)"
+   }
+  }
+ },
+ {
+  "id": "new-arbor-bible-church",
+  "name": "New Arbor Bible Church",
+  "type": "Pantry",
+  "address": "8318 Carpenter Rd.",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.165981,
+  "lon": -83.6803184,
+  "phone": "734-434-4044",
+  "website": "https://newarbor.com/food-pantry",
+  "hours_text": "Food Pantry:\n• 2nd & 4th Saturdays 9:30-11:30am\nDecember: OPEN Sat Dec 19, CLOSED Sat Dec 26 (Christmas)",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     6
+    ],
+    "open": 570,
+    "close": 690,
+    "kind": "pantry",
+    "weeks": [
+     2,
+     4
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "bring_note": "Open to anyone in need.",
+   "source": "https://newarbor.com/food-pantry | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Open to anyone in need"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "packard-health-ypsilanti",
+  "name": "Packard Health – Ypsilanti",
+  "type": "Pantry",
+  "address": "200 Arnet St., Suite 110",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2375236,
+  "lon": -83.6004525,
+  "phone": "(734) 985-7200",
+  "website": "https://packardhealth.org/services/food-pantry/",
+  "hours_text": "*NOTE* Hours are subject to change depending on staff availability – Please call 734-985-7200 in advance.\n**All Packard Health pantries closed during lunch hour (noon-1 pm) everyday.**\nLimited to one visit per week at a Packard Health pantry (Main, West, or Ypsilanti).\n• Mondays: 1-4pm\n• Tuesdays: 1-4pm\n• Wednesdays: CLOSED\n• Thursdays:  9am-noon & 1-4 pm\n• Fridays: CLOSED",
+  "note": "Hours depend on staffing; call ahead. One visit per week across Packard Health pantries. Closed Thu Dec 24.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     1,
+     2
+    ],
+    "open": 780,
+    "close": 960,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     4
+    ],
+    "open": 540,
+    "close": 720,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     4
+    ],
+    "open": 780,
+    "close": 960,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "N",
+   "appointment": "N",
+   "limit": "One visit per week across Packard pantries; one person per household",
+   "bring_note": "Adults 18+, patients and non-patients. One meat and one dairy item per household; first come, first served. Closed noon-1 PM. Hours depend on staffing; call ahead.",
+   "source": "food_resources.json note | https://packardhealth.org/new-pantry-hours/ | https://www.foodgatherers.org/find-food-food-list/ | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Shoppers must be 18 or older. Patients or not.",
+    "tag": "18+"
+   },
+   "appt": {
+    "a": "not_required",
+    "t": "No appointment needed"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "One pantry visit per week, one person per household"
+   }
+  }
+ },
+ {
+  "id": "peace-hub-community-resource-center",
+  "name": "Peace HUB Community Resource Center",
+  "type": "Pantry + meals",
+  "address": "1515 South Harris Road",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.22406,
+  "lon": -83.58162,
+  "phone": "734-714-8800",
+  "website": "https://peaceneighborhoodcenter.org/about-us/hub-center/",
+  "hours_text": "Choice Walk-in Pantry:\n• Mondays 11am-1pm\n• Thursdays 3-6pm\nCommunity Dinners:  Tuesdays 5-6:30pm",
+  "note": "Choice walk-in pantry.",
+  "emergency": true,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     1
+    ],
+    "open": 660,
+    "close": 780,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     4
+    ],
+    "open": 900,
+    "close": 1080,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     2
+    ],
+    "open": 1020,
+    "close": 1110,
+    "kind": "meal"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "appointment": "N",
+   "limit": "One household member, once a week",
+   "source": "food_resources.json note | https://peaceneighborhoodcenter.org/about-us/hub-center/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_required",
+    "t": "Walk-in pantry"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "One household member, once a week"
+   }
+  }
+ },
+ {
+  "id": "restore-world-church-ypsilanti",
+  "name": "Restore World Church – Ypsilanti",
+  "type": "Pantry",
+  "address": "2146 Moeller Ave",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.21436,
+  "lon": -83.55089,
+  "phone": "",
+  "website": "",
+  "hours_text": "Food Pantry:\n• 2nd & 4th Fridays of the month 4:30-6:00 PM",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     5
+    ],
+    "open": 990,
+    "close": 1080,
+    "kind": "pantry",
+    "weeks": [
+     2,
+     4
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "source": "https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "second-baptist-church-care-share-ministry",
+  "name": "Second Baptist Church- Care & Share Ministry",
+  "type": "Pantry",
+  "address": "301 S Hamilton St.",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.2371429,
+  "lon": -83.6171331,
+  "phone": "734-483-4342",
+  "website": "http://sbcypsi.org",
+  "hours_text": "Food Pantry:\n• Mondays 11:30am-12:30pm",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     1
+    ],
+    "open": 690,
+    "close": 750,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "source": "http://sbcypsi.org | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "sos-community-services",
+  "name": "SOS Community Services",
+  "type": "Pantry",
+  "address": "114 North River St.",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2426138,
+  "lon": -83.6082138,
+  "phone": "734-484-9945",
+  "website": "https://soscs.org/food-pantry/",
+  "hours_text": "Food Pantry (sign up ahead for a pickup time):\n• Tuesdays 1:00-6:30pm\n• Wednesdays 9:00am-1:00pm\nThe pickup order form opens Mondays 5pm and closes Tuesdays noon; or call 734-484-9945 Tuesdays 9am-noon for help.\nWalk-ins get prepacked items.",
+  "note": "Sign up ahead for a pickup time.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     2
+    ],
+    "open": 780,
+    "close": 1110,
+    "kind": "pantry",
+    "appt": true
+   },
+   {
+    "days": [
+     3
+    ],
+    "open": 540,
+    "close": 780,
+    "kind": "pantry",
+    "appt": true
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "languages": "Arabic, English, Spanish",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "appointment": "Y",
+   "limit": "Once a week per family or individual",
+   "bring_note": "Open to everyone, no residency rule; picking up for another family needs a photo of that household's ID.",
+   "source": "food_resources.json note | https://soscs.org/food-pantry/ | https://www.foodgatherers.org/find-food-food-list/ | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Everyone welcome, no residency rule"
+   },
+   "appt": {
+    "a": "some_services",
+    "t": "Book a pickup time; walk-ins get prepacked items"
+   },
+   "signup": {
+    "a": "required",
+    "t": "Fill out the online pickup form first (open Mon 5 PM to Tue noon)",
+    "url": "https://bit.ly/sospantrysignup"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "Once a week"
+   }
+  }
+ },
+ {
+  "id": "st-john-the-baptist-church-st-vincent-de-paul-fo",
+  "name": "St. John the Baptist Church & St. Vincent De Paul- Food Cupboard",
+  "type": "Pantry",
+  "address": "411 Florence",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.2463738,
+  "lon": -83.6183129,
+  "phone": "734-483-3360",
+  "website": "https://www.ypsicatholic.org/food-pantry",
+  "hours_text": "Food Pantry:\n• Thursdays 6:00-7:30pm",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     4
+    ],
+    "open": 1080,
+    "close": 1170,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "bring_note": "Open to anyone in need; hours may vary on holidays, call the office.",
+   "source": "http://www.ypsilanticatholic.com/food-pantry | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Anyone in need"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "the-farm-at-trinity-health",
+  "name": "The Farm at Trinity Health",
+  "type": "Pantry",
+  "address": "5557 McAuley Dr.",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.2606549,
+  "lon": -83.647,
+  "phone": "(734) 712-4667",
+  "website": "https://www.trinityhealthmichigan.org/services/the-farm/food-assistance",
+  "hours_text": "Food Pantry:\n• Wednesdays 2-6pm, through Dec 9, 2026\n• CLOSED Dec 16 – Dec 30 (winter break)\n• Winter: every other Wednesday 2-5pm, Jan 6 – Mar 31, 2027 (Food Gatherers says through Apr 14)",
+  "note": "Last weekly Wednesday is Dec 9. Closed Dec 16–30. Winter hours: every other Wednesday 2–5 PM from Jan 6.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     3
+    ],
+    "open": 840,
+    "close": 1080,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "bring_note": "Weekly through Dec 9; closed Dec 16-30; every other Wednesday 2-5 PM from Jan 6.",
+   "source": "food_resources.json note | https://www.trinityhealthmichigan.org/find-a-service-or-specialty/the-farm/food-assistance | https://www.foodgatherers.org/find-food-food-list/ | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "victorious-life-church-of-god",
+  "name": "Victorious Life Church of God",
+  "type": "Pantry",
+  "address": "860 East Clark Rd.",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2605154,
+  "lon": -83.5972554,
+  "phone": "734-482-4293",
+  "website": "https://www.vlcog.org/",
+  "hours_text": "Food Pantry:\n• 2nd & 3rd Tuesdays of every month 6:00-7:30pm",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     2
+    ],
+    "open": 1080,
+    "close": 1170,
+    "kind": "pantry",
+    "weeks": [
+     2,
+     3
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "source": "https://www.vlcog.org/ | https://www.vlcog.org/the-community/ | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "word-of-deliverance-church",
+  "name": "Word of Deliverance Church",
+  "type": "Pantry",
+  "address": "1005 Midway Rd.",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2542272,
+  "lon": -83.5751852,
+  "phone": "734-829-9381",
+  "website": "",
+  "hours_text": "Food Pantry:\n• 2nd Tuesday of every month 11:30am-1:00pm",
+  "note": "",
+  "emergency": true,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     2
+    ],
+    "open": 690,
+    "close": 780,
+    "kind": "pantry",
+    "weeks": [
+     2
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "source": "https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "ypsilanti-church-of-christ",
+  "name": "Ypsilanti Church of Christ",
+  "type": "Pantry",
+  "address": "1070 E Cross St.",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2457103,
+  "lon": -83.5918483,
+  "phone": "734-483-1864",
+  "website": "https://ypsichurchofchrist.org/",
+  "hours_text": "Food Pantry:\n• 4th Saturday of every month 11:00am-1:00pm\nDecember: distribution is Sat Dec 19 (CLOSED Sat Dec 26)",
+  "note": "All are welcome.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     6
+    ],
+    "open": 660,
+    "close": 780,
+    "kind": "pantry",
+    "weeks": [
+     4
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "N",
+   "source": "food_resources.json note | https://ypsichurchofchrist.org/ | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "All are welcome"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "ypsilanti-evangelical-friends-church",
+  "name": "Ypsilanti Evangelical Friends Church",
+  "type": "Pantry",
+  "address": "7890 Tuttle Hill Rd",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.1742371,
+  "lon": -83.5828598,
+  "phone": "734-483-6380",
+  "website": "",
+  "hours_text": "Food Pantry:\n• 3rd Thursday of every month 2:00-3:00pm\n• Saturday following the 3rd Thursday 10:30-11:30am",
+  "note": "All are welcome.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     4
+    ],
+    "open": 840,
+    "close": 900,
+    "kind": "pantry",
+    "weeks": [
+     3
+    ]
+   },
+   {
+    "days": [
+     6
+    ],
+    "open": 630,
+    "close": 690,
+    "kind": "pantry",
+    "rule": "after3rdThu"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "income_or_eligibility": "N",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Any person or family is welcome"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "ypsilanti-health-center",
+  "name": "Ypsilanti Health Center",
+  "type": "Pantry",
+  "address": "300 W Michigan Ave",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.2414949,
+  "lon": -83.6167173,
+  "phone": "(734) 482-6221",
+  "website": "",
+  "hours_text": "Shopping hours:\nMonday and Friday – 10:30am – 4pm\nHours may vary. Pre-packed bags will be distributed as needed.",
+  "note": "Maggie's Marketplace, 4th floor by Family Medicine. Hours may vary.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     1,
+     5
+    ],
+    "open": 630,
+    "close": 960,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "",
+  "bring": {
+   "bring_note": "Maggie's Marketplace, 4th floor by Family Medicine; hours may vary.",
+   "source": "food_resources.json note"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "active-faith-community-services",
+  "name": "Active Faith Community Services",
+  "type": "Pantry",
+  "address": "553 S Lafayette St",
+  "city": "South Lyon",
+  "zip": "48178",
+  "lat": 42.4576331,
+  "lon": -83.6524855,
+  "phone": "248-437-9790",
+  "website": "https://www.activefaithcs.org/get-help/",
+  "hours_text": "Food Pantry (APPOINTMENT ONLY-call 248-437-9790):\n• Mondays: 10:30am-6:30pm either inside the pantry or for curbside pickup.",
+  "note": "Appointment only. For South Lyon School District residents.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     1
+    ],
+    "open": 630,
+    "close": 1110,
+    "kind": "pantry",
+    "appt": true
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "residency": "South Lyon School District (required)",
+   "appointment": "Y",
+   "bring_note": "First visit: call Case Manager Diane at 248-437-9790 to schedule. Orders are placed online for curbside pickup or inside shopping.",
+   "source": "food_resources.json note | http://www.activefaithcs.org/ | https://www.foodgatherers.org/find-food-food-list/ | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "South Lyon School District residents only",
+    "tag": "South Lyon schools"
+   },
+   "appt": {
+    "a": "required",
+    "t": "Call 248-437-9790 to sign up, then book shopping online",
+    "url": "https://fs11.formsite.com/fgzaQC/x0vfwh0vva/index.html"
+   },
+   "signup": {
+    "a": "required",
+    "t": "Call Diane to sign up, then order online"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "aid-in-milan",
+  "name": "Aid in Milan",
+  "type": "Pantry",
+  "address": "89 West Main St.",
+  "city": "Milan",
+  "zip": "48160",
+  "lat": 42.0856096,
+  "lon": -83.6855753,
+  "phone": "734-439-8420",
+  "website": "http://www.aidinmilan.org",
+  "hours_text": "Food Pantry:\nTuesdays 5:00-7:00 PM\nWednesdays 10:00 am –2:00 pm\nThursdays 10:00 am–6:00 pm\nClosed:\nMondays",
+  "note": "Open to anyone in need.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     2
+    ],
+    "open": 1020,
+    "close": 1140,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     3
+    ],
+    "open": 600,
+    "close": 840,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     4
+    ],
+    "open": 600,
+    "close": 1080,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "N",
+   "bring_note": "Open to anyone in need. Book an in-person shopping slot online, pre-order Grab & Go, or walk in.",
+   "source": "food_resources.json note | http://www.aidinmilan.org | https://www.foodgatherers.org/find-food-food-list/ | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Anyone in need"
+   },
+   "appt": {
+    "a": "some_services",
+    "t": "In-person shopping: book a time online",
+    "url": "https://calendly.com/aim89wmain/in-person-shopping"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "compassion-ministry-of-milan",
+  "name": "Compassion Ministry of Milan",
+  "type": "Pantry",
+  "address": "120 Hack St.",
+  "city": "Milan",
+  "zip": "48160",
+  "lat": 42.0847745,
+  "lon": -83.6746096,
+  "phone": "734-731-9758",
+  "website": "http://compassionministry.org",
+  "hours_text": "Food Pantry:\n• 1st, 2nd, 3rd, & 4th Saturdays of the month 9:30 -11:30am.\n**Always closed on the 5th Saturday if there is one.**",
+  "note": "Serves the Milan area.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     6
+    ],
+    "open": 570,
+    "close": 690,
+    "kind": "pantry",
+    "weeks": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "residency": "Milan Area Schools and/or Washtenaw County",
+   "bring_note": "Closed on the 5th Saturday of a month if there is one.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/ | https://www.compassionministry.org (search snippet only) | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Milan Area Schools or Washtenaw County residents",
+    "tag": "Milan area"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "faith-in-action-dexter",
+  "name": "Faith in Action – Dexter",
+  "type": "Pantry",
+  "address": "7651 Dan Hoey Rd",
+  "city": "Dexter",
+  "zip": "48130",
+  "lat": 42.3266007,
+  "lon": -83.882316,
+  "phone": "7344267002",
+  "website": "https://www.faithinaction1.org",
+  "hours_text": "Food Pantry:\n• Mondays 9:00 am-4:00 pm\n• Tuesdays 9:00 am-4:00 pm\n• Wednesdays 12:00 pm-7:00 pm\n• Thursdays 9:00 am-4:00 pm\n• Fridays 11:00 am-4:00 pm",
+  "note": "Serves Dexter and Chelsea.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     1,
+     2,
+     4
+    ],
+    "open": 540,
+    "close": 960,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     3
+    ],
+    "open": 720,
+    "close": 1140,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     5
+    ],
+    "open": 660,
+    "close": 960,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "income_or_eligibility": "Y",
+   "residency": "Chelsea or Dexter school district",
+   "limit": "Shop as often as once a week",
+   "bring_note": "Register first; qualify by income and where you live. Usually by appointment. Emergency food for any household.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/ | https://faithinaction1.org/programs-services/ | https://faithinaction1.org/contact-faith-in-action/"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Chelsea or Dexter school district",
+    "tag": "Chelsea/Dexter"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "required",
+    "t": "Register first; qualify by income and address"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "Shop as often as once a week"
+   }
+  }
+ },
+ {
+  "id": "faith-in-action-chelsea",
+  "name": "Faith in Action- Chelsea",
+  "type": "Pantry",
+  "address": "603 S. Main St.",
+  "city": "Chelsea",
+  "zip": "48118",
+  "lat": 42.3131556,
+  "lon": -84.0187665,
+  "phone": "734-475-3305",
+  "website": "http://www.faithinaction1.org",
+  "hours_text": "Food Pantry:\n• Mondays 9:00 am-4:00 PM\n• Tuesdays 9:00 am-4:00 PM\n• Wednesday 9:00 am-7:00 PM\n• Thursday 9:00 am-4:00 PM\n• Friday 9:00 am-4:00 PM",
+  "note": "Serves Dexter and Chelsea.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "open": 540,
+    "close": 960,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     3
+    ],
+    "open": 540,
+    "close": 1140,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "income_or_eligibility": "Y",
+   "residency": "Chelsea or Dexter school district",
+   "limit": "Shop as often as once a week",
+   "bring_note": "Register first; qualify by income and where you live. Usually by appointment. Emergency food for any household.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/ | https://faithinaction1.org/programs-services/ | https://faithinaction1.org/contact-faith-in-action/"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Chelsea or Dexter school district",
+    "tag": "Chelsea/Dexter"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "required",
+    "t": "Register first; qualify by income and address"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "Shop as often as once a week"
+   }
+  }
+ },
+ {
+  "id": "harvest-baptist-church",
+  "name": "Harvest Baptist Church",
+  "type": "Pantry",
+  "address": "17999 Washburn Rd.",
+  "city": "Grass Lake",
+  "zip": "49240",
+  "lat": 42.22056,
+  "lon": -84.0740741,
+  "phone": "734-428-7222",
+  "website": "",
+  "hours_text": "• Wednesdays 8:15-8:45pm\n• Sundays 12:30-1:00pm",
+  "note": "Call for details.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     3
+    ],
+    "open": 1215,
+    "close": 1245,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     0
+    ],
+    "open": 750,
+    "close": 780,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "bring_note": "Call the church for details.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "manchester-community-resource-center",
+  "name": "Manchester Community Resource Center",
+  "type": "Pantry",
+  "address": "710 East Main St.",
+  "city": "Manchester",
+  "zip": "48158",
+  "lat": 42.1555047,
+  "lon": -84.0294768,
+  "phone": "734-428-7722",
+  "website": "https://www.manchestercrc.org/our-food-pantry",
+  "hours_text": "Food Pantry (call 734-428-7722 or text 734-433-6707 for an appointment):\n• Mondays, Wednesdays, Thursdays: 9:00am-4:00pm\n• Tuesdays: 12:00-7:00pm\nCLOSED Thu Dec 24 – Sun Jan 3 (emergency bags at Manchester District Library during the break)",
+  "note": "Manchester school district residents (48158). By appointment. Closed Dec 24 – Jan 3.",
+  "emergency": true,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     1,
+     3,
+     4
+    ],
+    "open": 540,
+    "close": 960,
+    "kind": "pantry",
+    "appt": true
+   },
+   {
+    "days": [
+     2
+    ],
+    "open": 720,
+    "close": 1140,
+    "kind": "pantry",
+    "appt": true
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "Y",
+   "residency": "Manchester School District (48158)",
+   "appointment": "Y",
+   "bring_note": "Call 734-428-7722 or text 734-433-6707 for an appointment. Full pantry needs proof of income and residency; USDA foods need only a self-declaration form.",
+   "source": "food_resources.json note | https://www.manchestercrc.org/our-food-pantry | https://www.foodgatherers.org/find-food-food-list/ | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Full pantry: Manchester school district, income limits",
+    "tag": "Manchester schools"
+   },
+   "appt": {
+    "a": "required",
+    "t": "Call 734-428-7722 or text 734-433-6707"
+   },
+   "signup": {
+    "a": "required",
+    "t": "Show proof of income; USDA foods need a short form"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "manchester-family-service",
+  "name": "Manchester Family Service",
+  "type": "Pantry",
+  "address": "210 W Main St.",
+  "city": "Manchester",
+  "zip": "48158",
+  "lat": 42.1489551,
+  "lon": -84.0426382,
+  "phone": "734-428-7183",
+  "website": "",
+  "hours_text": "Food Pantry:\n• 3rd Wednesday of every month 1:00-3:00pm**Pantry addresses change frequently. Please call 734-428-7183 for information.**",
+  "note": "Location changes monthly. Call for this month's address.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     3
+    ],
+    "open": 780,
+    "close": 900,
+    "kind": "pantry",
+    "weeks": [
+     3
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "bring_note": "Location changes monthly; call for this month's address.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "saline-area-social-serivce",
+  "name": "Saline Area Social Service",
+  "type": "Pantry",
+  "address": "1259 Industrial Dr",
+  "city": "Saline",
+  "zip": "48176",
+  "lat": 42.1839726,
+  "lon": -83.7597931,
+  "phone": "734-429-4570",
+  "website": "http://www.salinesocialservice.com",
+  "hours_text": "Food Pantry:\n• Mondays 10:00am-noon and 1:00-6:00pm (CLOSED noon-1:00pm)\n• Tuesdays & Wednesdays 10:00am-12:00pm and 1:00-4:00pm (CLOSED noon-1:00pm)\n• Thursdays 10:00am-noon",
+  "note": "Families in the Saline Area School District.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     1
+    ],
+    "open": 600,
+    "close": 720,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     1
+    ],
+    "open": 780,
+    "close": 1080,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     2,
+     3
+    ],
+    "open": 600,
+    "close": 720,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     2,
+     3
+    ],
+    "open": 780,
+    "close": 960,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     4
+    ],
+    "open": 600,
+    "close": 720,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "photo_id": "Y",
+   "proof_address": "Y",
+   "residency": "Saline Area Schools district (live there or child attends)",
+   "limit": "Outside the district: one to-go bag a week",
+   "bring_note": "Register in person: photo ID for every adult, a lease or bill, and kids' school report cards.",
+   "source": "food_resources.json note | http://www.salinesocialservice.com | https://www.foodgatherers.org/find-food-food-list/ | https://salinesocialservice.com/find-help/eligibility-registration/ | https://salinesocialservice.com/find-help/"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Saline Area Schools district households",
+    "tag": "Saline schools"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "required",
+    "t": "Register in the office with ID and proof of address",
+    "url": "https://salinesocialservice.com/wp-content/uploads/2026/02/2026-CLIENT-INFORMATION-FORM.pdf",
+    "pdf": true
+   },
+   "visits": {
+    "a": "limit",
+    "t": "Outside district: one to-go bag a week"
+   }
+  }
+ },
+ {
+  "id": "van-buren-estates",
+  "name": "Van Buren Estates",
+  "type": "Pantry",
+  "address": "16800 Lohr Rd",
+  "city": "Belleville",
+  "zip": "48111",
+  "lat": 42.1784551,
+  "lon": -83.5196809,
+  "phone": "734-697-4655",
+  "website": "",
+  "hours_text": "Food Pantry:\n• 4th Tuesday of every month, 3:30-5:30pm",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     2
+    ],
+    "open": 930,
+    "close": 1050,
+    "kind": "pantry",
+    "weeks": [
+     4
+    ]
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "source": "https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "whitmore-lake-area-human-services",
+  "name": "Whitmore Lake Area Human Services",
+  "type": "Pantry",
+  "address": "9075 Brookside Dr.",
+  "city": "Whitmore Lake",
+  "zip": "48189",
+  "lat": 42.4156502,
+  "lon": -83.7615342,
+  "phone": "734-492-1717",
+  "website": "https://wlahs.org/",
+  "hours_text": "Food Pantry:\n• Tuesdays 10am-5pm (Food Gatherers lists 10am-6pm)\nGrocery Delivery on Mondays (by APPOINTMENT ONLY-call 734-449-0110)",
+  "note": "Northfield Township and the Whitmore Lake area.",
+  "emergency": false,
+  "snap_help": true,
+  "sched": [
+   {
+    "days": [
+     2
+    ],
+    "open": 600,
+    "close": 1020,
+    "kind": "pantry"
+   }
+  ],
+  "source": "foodgatherers.org food list",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "N",
+   "bring_note": "Website says all neighbors are welcome, whatever their address or income.",
+   "source": "food_resources.json note | https://wlahs.org/ | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Neighbors in need, any address or income"
+   },
+   "appt": {
+    "a": "some_services",
+    "t": "Grocery delivery by appointment: 734-449-0110"
+   },
+   "signup": {
+    "a": "required",
+    "t": "Register at the pantry (Tuesdays)"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "packard-health-west-pantry",
+  "name": "Packard Health – West Pantry",
+  "type": "Pantry",
+  "address": "1915 Pauline Blvd",
+  "city": "Ann Arbor",
+  "zip": "48103",
+  "lat": 42.2673643,
+  "lon": -83.7720368,
+  "phone": "734-971-1073",
+  "website": "https://packardhealth.org/services/food-pantry/",
+  "hours_text": "Thursday 10:00 AM – 4:00 PM",
+  "who": "Adults 18+. Patients and non-patients welcome.",
+  "note": "One visit per week across all Packard Health pantries. Call before you go. Closed Thu Dec 24.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     4
+    ],
+    "open": 600,
+    "close": 960,
+    "kind": "pantry"
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "N",
+   "appointment": "N",
+   "limit": "One visit per week across all Packard Health pantries",
+   "bring_note": "Adults 18+; one meat and one dairy item per household; call to confirm open.",
+   "source": "food_resources.json note | https://packardhealth.org/new-pantry-hours/ | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Shoppers must be 18 or older. Patients or not.",
+    "tag": "18+"
+   },
+   "appt": {
+    "a": "not_required",
+    "t": "No appointment needed"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "One Packard pantry visit per week"
+   }
+  }
+ },
+ {
+  "id": "packard-health-carpenter-pantry",
+  "name": "Packard Health – Carpenter Pantry",
+  "type": "Pantry",
+  "address": "2650 Carpenter Rd",
+  "city": "Ann Arbor",
+  "zip": "48108",
+  "lat": 42.2499674,
+  "lon": -83.6802942,
+  "phone": "734-971-1073",
+  "website": "https://packardhealth.org/services/food-pantry/",
+  "hours_text": "Monday 10:00 AM – 4:00 PM (closed 12–1)\nTuesday 1:00 – 4:00 PM\nWednesday 8:00 AM – 12:00 PM\nFriday 1:00 – 4:00 PM",
+  "who": "Adults 18+. Patients and non-patients welcome.",
+  "note": "One visit per week across all Packard Health pantries. Closed 12–1 on Mondays. Friday check-in starts at 12:30. Closed Fri Dec 25 and Fri Jan 1. Call before you go.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     1
+    ],
+    "open": 600,
+    "close": 720,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     1
+    ],
+    "open": 780,
+    "close": 960,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     2,
+     5
+    ],
+    "open": 780,
+    "close": 960,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     3
+    ],
+    "open": 480,
+    "close": 720,
+    "kind": "pantry"
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "N",
+   "appointment": "N",
+   "limit": "One visit per week across Packard pantries; one person per household",
+   "bring_note": "Adults 18+; patients and non-patients welcome. Closed 12-1 on Mondays; call before you go.",
+   "source": "food_resources.json note | https://packardhealth.org/new-pantry-hours/ | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Shoppers must be 18 or older. Patients or not.",
+    "tag": "18+"
+   },
+   "appt": {
+    "a": "not_required",
+    "t": "No appointment needed"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "One pantry visit per week, one person per household"
+   }
+  }
+ },
+ {
+  "id": "jfs-specialty-food-pantry",
+  "name": "JFS Specialty Food Pantry",
+  "type": "Pantry",
+  "address": "2245 S State St",
+  "city": "Ann Arbor",
+  "zip": "48104",
+  "lat": 42.2540862,
+  "lon": -83.7393074,
+  "phone": "734-769-0209",
+  "website": "https://www.jfsannarbor.org/nourish.html",
+  "hours_text": "Thursday 11:00 AM – 4:00 PM\nArrive by last name: A–M 11:00 AM – 1:00 PM, N–Z 2:00 – 4:00 PM",
+  "who": "Washtenaw County residents, up to twice a month.",
+  "note": "Halal, kosher, and allergy-friendly options. Curbside pickup, no appointment. You can also order ahead online.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     4
+    ],
+    "open": 660,
+    "close": 960,
+    "kind": "pantry"
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "residency": "Washtenaw County",
+   "appointment": "N",
+   "limit": "Up to twice a month",
+   "bring_note": "Halal, kosher, and allergy-friendly options. Curbside pickup; order ahead online.",
+   "source": "food_resources.json note | https://www.jfsannarbor.org/nourish.html | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Washtenaw County residents"
+   },
+   "appt": {
+    "a": "not_required",
+    "t": "No appointment needed for pickup"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "Up to twice a month"
+   }
+  }
+ },
+ {
+  "id": "community-action-network-brick-community-center",
+  "name": "Community Action Network – Brick Community Center",
+  "type": "Pantry",
+  "address": "8970 Whittaker Rd",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.1580143,
+  "lon": -83.6019728,
+  "phone": "734-263-1629",
+  "website": "https://www.canwashtenaw.org/brick",
+  "hours_text": "Monday – Wednesday 10:00 AM – 2:00 PM\nThursday 11:00 AM – 3:00 PM\n(CAN's food page lists only Thursday 11–3; call to confirm)",
+  "who": "Washtenaw County residents.",
+  "note": "",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     1,
+     2,
+     3
+    ],
+    "open": 600,
+    "close": 840,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     4
+    ],
+    "open": 660,
+    "close": 900,
+    "kind": "pantry"
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "residency": "Washtenaw County",
+   "bring_note": "Pantry closed Mondays.",
+   "source": "food_resources.json note | https://www.canwashtenaw.org/food-assistance"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Washtenaw County residents"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "required",
+    "t": "Use the online order form; contact Libby 734-263-1629"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "salvation-army-ann-arbor",
+  "name": "Salvation Army – Ann Arbor",
+  "type": "Pantry",
+  "address": "100 Arbana Dr",
+  "city": "Ann Arbor",
+  "zip": "48103",
+  "lat": 42.2822178,
+  "lon": -83.7617943,
+  "phone": "734-668-8353",
+  "website": "https://www.salvationarmyusa.org/mi/ann-arbor/arbana-dr-corps/hunger/",
+  "hours_text": "Tuesday 9:30 AM – 3:00 PM (closed 11:45–1:15)\nThird Thursday 9:00 AM – 4:00 PM",
+  "who": "Anyone in need.",
+  "note": "Weekly pantry on Tuesdays (closed 11:45–1:15). Bags of non-perishables on the third Thursday. Families can get a food basket once a month.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     2
+    ],
+    "open": 570,
+    "close": 705,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     2
+    ],
+    "open": 795,
+    "close": 900,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     4
+    ],
+    "open": 540,
+    "close": 960,
+    "kind": "pantry",
+    "weeks": [
+     3
+    ]
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "limit": "Families: food basket once a month",
+   "bring_note": "Open to anyone in need. Tuesday closed 11:45-1:15. Non-perishable bags third Thursday.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Anyone in need (some sites may have rules)"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "required",
+    "t": "Intake usually happens on distribution day"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "Families: one food basket per month"
+   }
+  }
+ },
+ {
+  "id": "ann-arbor-community-center",
+  "name": "Ann Arbor Community Center",
+  "type": "Pantry",
+  "address": "625 N Main St",
+  "city": "Ann Arbor",
+  "zip": "48104",
+  "lat": 42.2867854,
+  "lon": -83.748194,
+  "phone": "734-662-3128",
+  "website": "https://annarbor-communitycenter.org/community-services/",
+  "hours_text": "Monday & Tuesday 9:00 AM – 12:00 PM",
+  "who": "Singles, families, and people experiencing homelessness.",
+  "note": "Call first with your address, phone number, and the names and ages of your household.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     1,
+     2
+    ],
+    "open": 540,
+    "close": 720,
+    "kind": "pantry"
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "appointment": "Y",
+   "bring_note": "Call first with your address, phone, and names and ages of household members.",
+   "source": "food_resources.json note | https://annarbor-communitycenter.org/community-services/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Singles, families, and people experiencing homelessness"
+   },
+   "appt": {
+    "a": "required",
+    "t": "Book by phone: 734-662-3128"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "masjid-at-taqwa-food-pantry",
+  "name": "Masjid At-Taqwa Food Pantry",
+  "type": "Pantry",
+  "address": "2680 Golfside Rd",
+  "city": "Ann Arbor",
+  "zip": "48108",
+  "lat": 42.2490604,
+  "lon": -83.6613284,
+  "phone": "734-277-5683",
+  "website": "https://masjidattaqwa.org/",
+  "hours_text": "Last Saturday of the month, 3:00 – 5:00 PM",
+  "who": "Michigan residents.",
+  "note": "Last Saturday of the month only.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     6
+    ],
+    "open": 900,
+    "close": 1020,
+    "kind": "pantry",
+    "weeks": [
+     -1
+    ]
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "residency": "Michigan residents",
+   "bring_note": "Last Saturday of the month only. The mosque is moving to 272 N Hewitt Rd, Ypsilanti; call to confirm where.",
+   "source": "food_resources.json note | https://www.foodgatherers.org/find-food-food-list/ | https://masjidattaqwa.org/ | https://www.halalopenings.com/upcoming-events/masjid-at-taqwa-fundraising-dinner"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Michigan residents"
+   },
+   "appt": {
+    "a": "some_services",
+    "t": "Outside regular hours: call 734-277-5683"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "new-progressive-missionary-baptist-church",
+  "name": "New Progressive Missionary Baptist Church",
+  "type": "Pantry",
+  "address": "5055 Platt Rd",
+  "city": "Ann Arbor",
+  "zip": "48108",
+  "lat": 42.2150993,
+  "lon": -83.6987991,
+  "phone": "734-973-2740",
+  "website": "https://www.npmbcannarbor.com/food-gatherers",
+  "hours_text": "Third Wednesday, 11:00 AM – 1:00 PM",
+  "who": "Anyone in need.",
+  "note": "Food and clothing. Third Wednesday of the month only.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     3
+    ],
+    "open": 660,
+    "close": 780,
+    "kind": "pantry",
+    "weeks": [
+     3
+    ]
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "income_or_eligibility": "N",
+   "bring_note": "Pantry open to everyone in need of food.",
+   "source": "food_resources.json note | https://www.npmbcannarbor.com/food-gatherers | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Open to everyone in need of food"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "wcc-student-emergency-food-pantry",
+  "name": "WCC Student Emergency Food Pantry",
+  "type": "Pantry",
+  "address": "4800 E Huron River Dr",
+  "city": "Ann Arbor",
+  "zip": "48105",
+  "lat": 42.2631875,
+  "lon": -83.6650462,
+  "phone": "734-677-5105",
+  "website": "https://www.wccnet.edu/succeed/personal/food-pantry/index.php",
+  "hours_text": "Monday – Thursday 8:00 AM – 5:00 PM\nFriday 10:00 AM – 5:00 PM",
+  "who": "Students enrolled in credit classes at Washtenaw Community College.",
+  "note": "Student Center, room SC 206. For enrolled WCC students: fill out the online request form first; staff reply within 24–48 business hours.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "open": 480,
+    "close": 1020,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     5
+    ],
+    "open": 600,
+    "close": 1020,
+    "kind": "pantry"
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "Y",
+   "appointment": "Y",
+   "limit": "Two bags, twice a semester",
+   "bring_note": "Enrolled WCC students: fill out the food cupboard request form first; staff reply within 24-48 business hours.",
+   "source": "food_resources.json note | https://www.wccnet.edu/succeed/personal/food-pantry/index.php | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Currently enrolled WCC students only",
+    "tag": "WCC students"
+   },
+   "appt": {
+    "a": "required",
+    "t": "Pickup is arranged after your request form"
+   },
+   "signup": {
+    "a": "required",
+    "t": "Fill out the online food request form first",
+    "url": "https://washtenawcommunitycollege.formstack.com/forms/fndcoreq_food_cupboard_form"
+   },
+   "visits": {
+    "a": "limit",
+    "t": "Two bags, twice a semester"
+   }
+  }
+ },
+ {
+  "id": "maize-blue-cupboard",
+  "name": "Maize & Blue Cupboard",
+  "type": "Pantry",
+  "address": "417 Maynard St",
+  "city": "Ann Arbor",
+  "zip": "48109",
+  "lat": 42.2775419,
+  "lon": -83.7418776,
+  "phone": "734-936-2794",
+  "website": "https://mbc.studentlife.umich.edu/",
+  "hours_text": "Sunday 2:00 – 6:00 PM\nMonday 3:00 – 7:00 PM\nTuesday 10:00 AM – 12:00 PM and 3:00 – 7:00 PM\nWednesday & Thursday 3:00 – 7:00 PM\nFriday 12:00 – 7:00 PM\nSaturday closed\nCLOSED Dec 19 – Jan 10 (winter break)",
+  "who": "University of Michigan community. Valid U-M ID required.",
+  "note": "Shopping is by appointment (book online); bring your MCard. Basement of Betsy Barbour; use the Maynard entrance. Closed Dec 19 – Jan 10.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     0
+    ],
+    "open": 840,
+    "close": 1080,
+    "kind": "pantry",
+    "appt": true
+   },
+   {
+    "days": [
+     1,
+     3,
+     4
+    ],
+    "open": 900,
+    "close": 1140,
+    "kind": "pantry",
+    "appt": true
+   },
+   {
+    "days": [
+     2
+    ],
+    "open": 600,
+    "close": 720,
+    "kind": "pantry",
+    "appt": true
+   },
+   {
+    "days": [
+     2
+    ],
+    "open": 900,
+    "close": 1140,
+    "kind": "pantry",
+    "appt": true
+   },
+   {
+    "days": [
+     5
+    ],
+    "open": 720,
+    "close": 1140,
+    "kind": "pantry",
+    "appt": true
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "photo_id": "Y",
+   "appointment": "Y",
+   "bring_note": "Valid U-M ID required. Emergency bags need no appointment. Use Maynard entrance to Betsy Barbour basement.",
+   "source": "food_resources.json note | https://mbc.studentlife.umich.edu/ | https://www.foodgatherers.org/find-food-food-list/"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "U-M community only",
+    "tag": "U-M only"
+   },
+   "appt": {
+    "a": "required",
+    "t": "Book a time online",
+    "url": "https://calendly.com/mbcappointments/mbc-shopping-appointments"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "ozone-house-drop-in-center",
+  "name": "Ozone House Drop-In Center",
+  "type": "Pantry + meals",
+  "address": "102 N Hamilton St",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.2423446,
+  "lon": -83.6173931,
+  "phone": "734-485-2222",
+  "website": "https://ozonehouse.org/how-we-help/eat-drop-in/",
+  "hours_text": "Drop-in: Tuesday – Thursday 12:00 – 2:30 PM and 3:00 – 6:00 PM\nHot meals, food, showers and other services during drop-in hours.",
+  "who": "Youth ages 13–21.",
+  "note": "Hot meals, food pantry, showers, laundry, and phone/internet during drop-in hours (meal times not posted; ask staff).",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     2,
+     3,
+     4
+    ],
+    "open": 720,
+    "close": 870,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     2,
+     3,
+     4
+    ],
+    "open": 900,
+    "close": 1080,
+    "kind": "pantry"
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "appointment": "N",
+   "bring_note": "Drop in Tue–Thu during open hours.",
+   "source": "food_resources.json note | https://ozonehouse.org/how-we-help/eat-drop-in/ | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "Ages 13–21 only",
+    "tag": "Ages 13–21"
+   },
+   "appt": {
+    "a": "not_required",
+    "t": "Just drop in"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "mission-jimmy-hill-house-purple-house",
+  "name": "MISSION – Jimmy Hill House (Purple House)",
+  "type": "Pantry",
+  "address": "3501 Stone School Rd",
+  "city": "Ann Arbor",
+  "zip": "48108",
+  "lat": 42.237593,
+  "lon": -83.7202075,
+  "phone": "734-263-1838",
+  "website": "https://themissionnonprofit.org",
+  "hours_text": "Sunday 12:00 – 8:00 PM\nWednesday – Friday 10:00 AM – 5:00 PM",
+  "who": "People experiencing homelessness.",
+  "note": "Drop-in food, clothing, laundry, and showers. A group meal at 5:45 PM includes free rides home in the Ann Arbor–Ypsi area.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     0
+    ],
+    "open": 720,
+    "close": 1200,
+    "kind": "pantry"
+   },
+   {
+    "days": [
+     3,
+     4,
+     5
+    ],
+    "open": 600,
+    "close": 1020,
+    "kind": "pantry"
+   }
+  ],
+  "source": "Trinity Health Community Resources (findhelp.org)",
+  "copied": "2026-10-28",
+  "last_verified": "",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "bring_note": "For people experiencing homelessness. Free rides home after the 5:45 PM group meal. Call 734-263-1838.",
+   "source": "food_resources.json note | https://themissionnonprofit.org"
+  },
+  "door": {
+   "who": {
+    "a": "restricted",
+    "t": "For people experiencing homelessness"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   },
+   "kind": {
+    "t": "Both: Sunday meals and food to take home"
+   }
+  }
+ },
+ {
+  "id": "st-andrew-s-church-breakfast-at-st-andrew-s",
+  "name": "St. Andrew's Church – Breakfast at St. Andrew's",
+  "type": "Hot meal",
+  "address": "306 N Division St",
+  "city": "Ann Arbor",
+  "zip": "48104",
+  "lat": 42.2833949,
+  "lon": -83.7432184,
+  "phone": "734-663-0518",
+  "website": "https://breakfastatstandrews.org",
+  "hours_text": "Breakfast daily 7:30 – 8:30 AM",
+  "who": "All are welcome.",
+  "note": "Free breakfast every day.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "open": 450,
+    "close": 510,
+    "kind": "meal"
+   }
+  ],
+  "source": "Food Gatherers food list (re-checked 2026-11-22)",
+  "copied": "2026-11-22",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "N",
+   "source": "Food Gatherers food list"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "Anyone in need"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "peace-neighborhood-center",
+  "name": "Peace Neighborhood Center",
+  "type": "Pantry",
+  "address": "1111 N Maple Rd",
+  "city": "Ann Arbor",
+  "zip": "48103",
+  "lat": 42.2922725,
+  "lon": -83.7814805,
+  "phone": "734-662-3564",
+  "website": "https://peaceneighborhoodcenter.org/",
+  "hours_text": "Food pantry: Friday 10:00 AM – 12:00 PM (September – May)",
+  "who": "",
+  "note": "Open September to May only.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     5
+    ],
+    "open": 600,
+    "close": 720,
+    "kind": "pantry"
+   }
+  ],
+  "source": "Food Gatherers food list (re-checked 2026-11-22)",
+  "copied": "2026-11-22",
+  "last_verified": "2026-12-03",
+  "bring": {
+   "source": "Food Gatherers food list"
+  },
+  "door": {
+   "who": {
+    "a": "not_posted"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "first-united-methodist-church-of-ypsilanti",
+  "name": "First United Methodist Church of Ypsilanti",
+  "type": "Hot meal",
+  "address": "209 Washtenaw Ave",
+  "city": "Ypsilanti",
+  "zip": "48197",
+  "lat": 42.2435797,
+  "lon": -83.6148008,
+  "phone": "734-482-8374",
+  "website": "https://www.fumcypsi.org/",
+  "hours_text": "Community meal: Monday – Wednesday 11:30 AM – 1:00 PM",
+  "who": "All are welcome.",
+  "note": "Free community meal.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     1,
+     2,
+     3
+    ],
+    "open": 690,
+    "close": 780,
+    "kind": "meal"
+   }
+  ],
+  "source": "Food Gatherers food list (re-checked 2026-11-22)",
+  "copied": "2026-11-22",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-11-22 web re-check",
+  "bring": {
+   "income_or_eligibility": "N",
+   "source": "Food Gatherers food list"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "All are welcome"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ },
+ {
+  "id": "fedup-ministries-hub-center-thursday-meal",
+  "name": "FedUp Ministries – HUB Center Thursday Meal",
+  "type": "Hot meal",
+  "address": "1515 S Harris Rd",
+  "city": "Ypsilanti",
+  "zip": "48198",
+  "lat": 42.2239561,
+  "lon": -83.5822176,
+  "phone": "",
+  "website": "https://fedupministries.org/",
+  "hours_text": "Thursday 3:00 – 4:30 PM",
+  "who": "Anyone in need.",
+  "note": "Free hot meal at the Peace HUB Center. Check FedUp's calendar before you go.",
+  "emergency": false,
+  "snap_help": false,
+  "sched": [
+   {
+    "days": [
+     4
+    ],
+    "open": 900,
+    "close": 990,
+    "kind": "meal"
+   }
+  ],
+  "source": "fedupministries.org (checked 2026-11-22)",
+  "copied": "2026-11-22",
+  "last_verified": "2026-12-03",
+  "location_checked": "2026-12-03 web audit",
+  "bring": {
+   "income_or_eligibility": "N",
+   "bring_note": "No requirements to receive a meal; no need to prove residency or income.",
+   "source": "fedupministries.org | web audit 2026-12-03"
+  },
+  "door": {
+   "who": {
+    "a": "open",
+    "t": "No requirements; anyone in need gets a meal"
+   },
+   "appt": {
+    "a": "not_posted"
+   },
+   "signup": {
+    "a": "not_posted"
+   },
+   "visits": {
+    "a": "not_posted"
+   }
+  }
+ }
+]

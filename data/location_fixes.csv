@@ -1,0 +1,34 @@
+id,status,name,address,city,zip,phone,website,hours_text,lat,lon,checked,source,note
+saline-area-social-serivce,ok,,1259 Industrial Dr,,,,,,42.1839726,-83.7597931,2026-11-22 web re-check,Google Maps + Census geocoder,Pin was ~2 mi off
+community-action-network-brick-community-center,ok,,,,,,,,42.1580143,-83.6019728,2026-11-22 web re-check,Google Maps + Census geocoder,"Pin was the middle of Whittaker Rd, ~2.6 mi off"
+new-progressive-missionary-baptist-church,ok,,,,,,,,42.2150993,-83.6987991,2026-11-22 web re-check,Google Maps + Census geocoder,Pin was ~0.9 mi off
+a-e-city-of-hope,ok,,,,,,,,42.253952,-83.5521389,2026-11-22 web re-check,Google Maps (address) + Census geocoder,"Pin was ~1 mi off; Food Gatherers once listed 235 Spencer Ln, call to confirm"
+masjid-at-taqwa-food-pantry,ok,,,,,,,,42.2490604,-83.6613284,2026-11-22 web re-check,Google Maps (address) + Census geocoder,"Pin was the middle of Golfside; mosque opened 272 N Hewitt Rd Nov 21, pantry location unconfirmed"
+maize-blue-cupboard,moved,,417 Maynard St,,48109,,,,42.2775419,-83.7418776,2026-11-22 web re-check,mbc.studentlife.umich.edu + Census geocoder,"Moved to Betsy Barbour basement, Maynard entrance"
+emu-swoops-pantry,ok,,100 Pierce Hall,,,,https://www.emich.edu/swoops-food-pantry/,,,,2026-11-22 web re-check,emich.edu,
+journey-of-faith-homelessness-services,closed,,,,,,,,,,2026-11-22 web re-check,journeyoffaitha2.org redirects to jofdisciples.com; no food program listed; not on Food Gatherers list,"Pantry paused in 2021 per old site; church moved to 2310 Packard Rd Ste 3, Ypsilanti, (734) 829-8357. Re-add if a call confirms it runs"
+mission-jimmy-hill-house-purple-house,ok,,,,,734-263-1838,https://themissionnonprofit.org,,,,2026-11-22 web re-check,themissionnonprofit.org,
+compassion-ministry-of-milan,ok,,,,,734-731-9758,http://compassionministry.org,,,,2026-11-22 web re-check,compassionministry.org,Food Gatherers still lists 734-681-0799
+new-arbor-bible-church,ok,,,,,734-434-4044,,,,,2026-11-22 web re-check,newarbor.com,
+peace-hub-community-resource-center,ok,,,,,734-714-8800,,,,,2026-11-22 web re-check,peaceneighborhoodcenter.org HUB page,Food Gatherers lists 734-209-7002
+whitmore-lake-area-human-services,ok,,,,,734-492-1717,,,,,2026-11-22 web re-check,wlahs.org,
+joyful-treats-community-development-corp,ok,,,,,734-485-4367,,,,,2026-11-22 web re-check,Food Gatherers listing,
+st-john-the-baptist-church-st-vincent-de-paul-fo,ok,,,,,,https://www.ypsicatholic.org/food-pantry,,,,2026-11-22 web re-check,ypsicatholic.org,
+harvest-baptist-church,ok,,,,,,-,,,,2026-11-22 web re-check,hbcgrasslake.com is a blank placeholder,"In Sharon Twp, Washtenaw; Grass Lake is the mailing address"
+packard-health-west-pantry,ok,,,,,,https://packardhealth.org/services/food-pantry/,,,,2026-11-22 web re-check,packardhealth.org,
+packard-health-ypsilanti,ok,,,,,,https://packardhealth.org/services/food-pantry/,,,,2026-11-22 web re-check,packardhealth.org,
+packard-health-carpenter-pantry,ok,,,,,,https://packardhealth.org/services/food-pantry/,,,,2026-11-22 web re-check,packardhealth.org,
+first-united-methodist-church-of-ypsilanti,ok,,,,,,https://www.fumcypsi.org/,,,,2026-11-22 web re-check,fumcypsi.org,
+catholic-charities-washtenaw-northside-food-pant,ok,,,,,,https://ccwcwashtenaw.org/family-children/cssw-food-pantry/,,,,2026-11-22 web re-check,ccwcwashtenaw.org,
+the-farm-at-trinity-health,ok,,,,,,https://www.trinityhealthmichigan.org/services/the-farm/food-assistance,,,,2026-11-22 web re-check,trinityhealthmichigan.org,
+active-faith-community-services,ok,,,,,,https://www.activefaithcs.org/get-help/,,,,2026-11-22 web re-check,activefaithcs.org,"South Lyon, Oakland County: outside TheRide's area"
+faith-in-action-dexter,ok,,,,,,https://www.faithinaction1.org,,,,2026-11-22 web re-check,Food Gatherers listing; site blocks scripts but loads in a browser,
+salvation-army-ann-arbor,ok,,,,,,https://www.salvationarmyusa.org/mi/ann-arbor/arbana-dr-corps/hunger/,,,,2026-11-22 web re-check,salvationarmyusa.org,
+community-action-network-bryant-community-center,ok,,,,,,https://www.canwashtenaw.org/bryant,,,,2026-11-22 web re-check,canwashtenaw.org,
+community-family-life-center-cflc,ok,,1375 S Harris Rd,,,,https://cflcypsi.org/donations/food-pantry/,,,,2026-11-22 web re-check,cflcypsi.org,
+sos-community-services,ok,,,,48198,,,,,,2026-11-22 web re-check,soscs.org,
+wcc-student-emergency-food-pantry,ok,,,,,,https://www.wccnet.edu/succeed/personal/food-pantry/index.php,,,,2026-11-22 web re-check,wccnet.edu,"Student Center, room SC 206"
+jfs-specialty-food-pantry,ok,,,,,,https://www.jfsannarbor.org/nourish.html,,,,2026-11-22 web re-check,jfsannarbor.org,
+christian-love-fellowship-church,ok,,1601 Stamford Rd,,,,,,,,2026-11-22 web re-check,Google Maps confirmed existing pin,
+fedup-ministries-s-washington-st,ok,,,,,,,"Free hot meal every Wednesday, 5:00 – 6:00 PM, at First Presbyterian Church, 300 N Washington St (year round).
+FedUp's own site lists 5:00 – 7:00 PM, with worship. Call or check FedUp's calendar before you go.",,,2026-12-01 dry run,Food Gatherers list (5–6 PM) | fedupministries.org (5–7 PM), Phone 865-300-7078 is the number both FedUp and Food Gatherers list.

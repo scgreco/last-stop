@@ -1,0 +1,1545 @@
+<title>Last Stop: Food</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: one centered column (max 520px, full height) on desktop; full screen on phones.
+   Style: "calm glass". One hue as atmosphere (near-black to navy blue), no second accent color, translucent tiles,
+   big light numbers, sentence-case muted labels. */
+/* Arial sized to Inter's measured width and line metrics (per weight), so text doesn't reflow when Inter arrives on a slow connection. */
+@font-face { font-family: "Inter Fallback"; font-weight: 300; src: local("Arial"), local("ArialMT"); size-adjust: 104.52%; ascent-override: 92.71%; descent-override: 23.06%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"); size-adjust: 106.25%; ascent-override: 91.20%; descent-override: 22.68%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; font-weight: 500; src: local("Arial"), local("ArialMT"); size-adjust: 107.29%; ascent-override: 90.32%; descent-override: 22.46%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 101.5%; ascent-override: 95.47%; descent-override: 23.74%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 102.48%; ascent-override: 94.56%; descent-override: 23.52%; line-gap-override: 0%; }
+:root {
+  --ease-out: cubic-bezier(.23, 1, .32, 1); /* the one entrance curve: fast start, soft landing */
+  --paper: #F1F5FB;
+  --surface: rgba(255, 255, 255, .64);
+  --surface2: rgba(255, 255, 255, .44);
+  --solid: #FFFFFF;
+  --ink: #0A1B33;
+  --muted: #4A5B74;
+  --line: rgba(10, 27, 51, .11);
+  --sign: #00274C;
+  --sign-ink: #FFFFFF;
+  --accent: #00274C;
+  --go: #137A4A;
+  --go-bg: rgba(19, 122, 74, .11);
+  --warn: #8A5A00;
+  --warn-bg: rgba(200, 140, 20, .15);
+  --stop: #B03A2E;
+  --stop-bg: rgba(176, 58, 46, .10);
+  --later: #3A5F93;
+  --later-bg: rgba(58, 95, 147, .11);
+  --land: #E6EDF6;
+  --street: #CFDAE8;
+  --water: #A9C6E0;
+  --reach: #1D5FBF;
+  --frame: #050B16;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 10px 24px -18px rgba(0, 39, 76, .35);
+  --glass: rgba(241, 245, 251, .74);
+  --board: rgba(255, 255, 255, .55);
+  --board-ink: #0A1B33;
+  --board-dim: #4A5B74;
+  --primary-bg: #00274C;
+  --primary-ink: #F3F6FB;
+  --bg: linear-gradient(180deg, #F8FAFD 0%, #E8EEF7 42%, #CFDCEF 82%, #B2C7E6 100%);
+  --glow: radial-gradient(closest-side, rgba(60, 120, 220, .22), transparent);
+  --rA: #0E7C86;
+  --rB: #6B4BB8;
+  --rC: #D2602A;
+  --rD: #2F6FD6;
+  --rE: #7E8A1E;
+  --rS: #C2185B;
+  --display: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Inter", "Inter Fallback", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #03060D; --surface: rgba(255, 255, 255, .055); --surface2: rgba(255, 255, 255, .085); --solid: #0B1426;
+    --ink: #EEF3FA; --muted: rgba(238, 243, 250, .62); --line: rgba(255, 255, 255, .09);
+    --sign: #7FB0FF; --sign-ink: #02050B; --accent: #7FB0FF;
+    --go: #7BE8AE; --go-bg: rgba(123, 232, 174, .12); --warn: #F4CB72; --warn-bg: rgba(244, 203, 114, .12); --stop: #FF9A8F; --stop-bg: rgba(255, 154, 143, .12);
+    --later: #A9C6FF; --later-bg: rgba(169, 198, 255, .12);
+    --land: #0B1322; --street: #18233A; --water: #14304F; --reach: #5B9BFF;
+    --frame: #000000; --shadow: inset 0 1px 0 rgba(255, 255, 255, .05); --glass: rgba(5, 10, 22, .64);
+    --board: rgba(255, 255, 255, .05); --board-ink: #F3F6FB; --board-dim: rgba(238, 243, 250, .62);
+    --primary-bg: #F3F6FB; --primary-ink: #00274C;
+    --bg: linear-gradient(180deg, #02050B 0%, #040B19 36%, #07193A 68%, #0C2C60 90%, #12397A 100%);
+    --glow: radial-gradient(closest-side, rgba(80, 140, 255, .24), transparent);
+    --rA: #33B5BF; --rB: #A78BEA; --rC: #F08A55; --rD: #6EA0F2; --rE: #B5C24A; --rS: #F06292;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #03060D; --surface: rgba(255, 255, 255, .055); --surface2: rgba(255, 255, 255, .085); --solid: #0B1426;
+  --ink: #EEF3FA; --muted: rgba(238, 243, 250, .62); --line: rgba(255, 255, 255, .09);
+  --sign: #7FB0FF; --sign-ink: #02050B; --accent: #7FB0FF;
+  --go: #7BE8AE; --go-bg: rgba(123, 232, 174, .12); --warn: #F4CB72; --warn-bg: rgba(244, 203, 114, .12); --stop: #FF9A8F; --stop-bg: rgba(255, 154, 143, .12);
+  --later: #A9C6FF; --later-bg: rgba(169, 198, 255, .12);
+  --land: #0B1322; --street: #18233A; --water: #14304F; --reach: #5B9BFF;
+  --frame: #000000; --shadow: inset 0 1px 0 rgba(255, 255, 255, .05); --glass: rgba(5, 10, 22, .64);
+  --board: rgba(255, 255, 255, .05); --board-ink: #F3F6FB; --board-dim: rgba(238, 243, 250, .62);
+  --primary-bg: #F3F6FB; --primary-ink: #00274C;
+  --bg: linear-gradient(180deg, #02050B 0%, #040B19 36%, #07193A 68%, #0C2C60 90%, #12397A 100%);
+  --glow: radial-gradient(closest-side, rgba(80, 140, 255, .24), transparent);
+  --rA: #33B5BF; --rB: #A78BEA; --rC: #F08A55; --rD: #6EA0F2; --rE: #B5C24A; --rS: #F06292;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+/* Phone basics: no tap flash or font inflation, no pull-to-refresh behind the app's own scroller, no double-tap wait, no text selection on controls. */
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+body { overscroll-behavior: none; }
+button, a, select, summary, [role="button"] { touch-action: manipulation; }
+button, .btnlink, .chipbtn, summary, .tab { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 0.9375rem; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s var(--ease-out), border-color .15s ease, background-color .15s ease; }
+button:active:not(:disabled) { transform: scale(.97); }
+.cardmain:active, .big:active, .fix:active { transform: scale(.985); }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.12; }
+p { margin: 0; }
+
+.page { margin: 0; }
+/* ---------- App column ---------- */
+.phone { position: fixed; inset: 0; width: min(100%, 520px); margin: 0 auto; overflow: hidden; background: transparent; }
+.top { position: absolute; top: 0; left: 0; right: 0; z-index: 4; background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); transition: box-shadow .2s; }
+.top.scrolled { box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 70%, transparent), 0 8px 18px -14px rgba(0, 0, 0, .4); }
+.banner { background: repeating-linear-gradient(135deg, var(--sign) 0 14px, #E5A800 14px 28px); color: var(--sign-ink);
+  font-family: var(--display); font-weight: 800; font-size: 0.6875rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: 7px 14px; display: flex; justify-content: space-between; gap: 8px; }
+.banner span:last-child { font-weight: 600; letter-spacing: .04em; }
+.bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; min-height: 52px; }
+.bar h2 { font-size: 1.0625rem; font-weight: 800; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand { display: flex; align-items: center; gap: 8px; flex: 1; }
+.brand-mark { width: 26px; height: 26px; border-radius: 6px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-family: var(--display); font-weight: 900; font-size: 0.8125rem; }
+.brand b { font-family: var(--display); font-weight: 900; font-size: 1.125rem; letter-spacing: -.01em; }
+.iconbtn { margin-left: auto; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface2); display: grid; place-items: center; }
+.iconbtn svg { width: 18px; height: 18px; }
+html.theming, html.theming * { transition: background-color .3s ease, color .3s ease, border-color .3s ease !important; }
+.back { border: 1px solid var(--line); background: var(--surface2); border-radius: 999px; padding: 4px 12px 4px 8px; font-size: 0.8125rem; font-weight: 600; }
+.scr { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, currentColor 25%, transparent) transparent; display: flex; flex-direction: column; gap: 16px;
+  padding: calc(var(--top, 90px) + 18px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.scr > * { flex: none; }
+.scr::after { content: ""; flex: none; height: calc(var(--bot, 64px) + 8px); } /* keeps the last item clear of the tab bar (Safari ignores bottom padding here) */
+.scr.in-fwd { animation: inFwd .28s var(--ease-out); }
+.scr.in-back { animation: inBack .28s var(--ease-out); }
+.scr.in-fade { animation: inFade .2s var(--ease-out); }
+@keyframes inFwd { from { opacity: 0; transform: translateX(28px); } }
+@keyframes inBack { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes inFade { from { opacity: 0; } }
+.tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: 0 -1px 0 color-mix(in srgb, var(--line) 70%, transparent); }
+.tab { border: 0; background: none; padding: 8px 2px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.6875rem; font-weight: 600; color: var(--muted); }
+.tab svg { width: 22px; height: 22px; transition: transform .12s var(--ease-out); }
+.tab:active svg { transform: scale(.88); }
+.tab[aria-current="page"] { color: var(--ink); }
+.tab[aria-current="page"] .tab-dot { background: var(--sign); }
+.tab-dot { width: 26px; height: 3px; border-radius: 3px; background: transparent; margin-top: 2px; }
+.toast { position: absolute; left: 14px; right: 14px; bottom: 74px; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 10px; font-size: 0.8125rem;
+  opacity: 0; transform: translateY(8px); transition: opacity .25s var(--ease-out), transform .25s var(--ease-out); pointer-events: none; z-index: 5; }
+.toast:not(.on) { transition-duration: .18s; } /* leaves faster than it arrives */
+.toast.on { opacity: 1; transform: none; }
+
+.eyebrow { font-family: var(--display); font-weight: 800; font-size: 0.6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--muted); }
+.hero h1 { font-size: 1.875rem; font-weight: 900; letter-spacing: -.015em; margin-top: 6px; }
+.hero .lede { margin-top: 8px; }
+
+.bigbtns { display: grid; gap: 10px; }
+.big { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; text-align: left; padding: 14px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+@media (hover: hover) and (pointer: fine) { .big:hover { border-color: var(--ink); } }
+.big .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--surface2); display: grid; place-items: center; }
+.big .ico svg { width: 24px; height: 24px; }
+.big b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.0625rem; }
+.big small { color: var(--muted); font-size: 0.8125rem; }
+.chev { color: var(--muted); font-size: 1.25rem; }
+.primary { border: 0; background: var(--ink); color: var(--paper); border-radius: 12px; padding: 13px 16px; font-family: var(--display); font-weight: 800; font-size: 1rem; width: 100%; }
+.primary:disabled { opacity: .4; cursor: default; }
+.secondary { border: 1.5px solid var(--ink); background: transparent; border-radius: 12px; padding: 11px 16px; font-family: var(--display); font-weight: 800; font-size: 0.9375rem; width: 100%; }
+.callout { border-radius: 14px; background: var(--surface2); padding: 14px; display: grid; gap: 8px; }
+.callout b { font-family: var(--display); font-weight: 800; }
+.linkbtn { border: 0; background: none; padding: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.note { font-size: 0.75rem; color: var(--muted); }
+
+/* map */
+.mapslot { position: relative; height: 15rem; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--land); }
+.mapslot.pin { height: 22rem; }
+.mapslot.reach { height: 21rem; }
+.mapslot .realmap { position: absolute; inset: 0; }
+.mapfallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; }
+.mk { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-family: var(--mono); font-weight: 700; font-size: 11px;
+  border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); cursor: pointer; }
+.mk.go { background: var(--go); } .mk.later { background: var(--later); } .mk.neutral { background: var(--ink); width: 14px; height: 14px; border-radius: 5px; }
+.mk.stop { background: var(--stop); width: 14px; height: 14px; border-radius: 5px; opacity: .85; }
+.maplibregl-ctrl-attrib { font-size: 10px; }
+.searchrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.inwrap { position: relative; min-width: 0; }
+.inwrap .input { width: 100%; padding-right: 44px; }
+.inwrap input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.clearx { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.clearx svg { width: 20px; height: 20px; }
+.clearx:active { transform: translateY(-50%) scale(0.92); }
+.homepick { display: grid; gap: 8px; margin: 0 0 14px; }
+.homepick .row { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; }
+.homepick .row .k { color: var(--muted); }
+.homepick .row .v { flex: 1; min-width: 0; font-weight: 700; }
+.homepick .sugg { margin: 0; }
+.searchrow .primary { width: auto; padding-inline: 18px; }
+a.btnlink { display: grid; place-items: center; text-decoration: none; text-align: center; }
+.srctext { white-space: pre-line; font-size: 0.875rem; background: var(--surface2); border-radius: 12px; padding: 12px 14px; }
+.where { display: flex; gap: 10px; align-items: center; padding: 12px 14px; background: var(--surface2); border-radius: 12px; }
+.where svg { flex: none; width: 20px; height: 20px; }
+.where b { font-family: var(--display); font-weight: 800; display: block; }
+.where small { color: var(--muted); }
+
+/* address */
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; font-size: 0.8125rem; }
+.input { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; }
+.sugg { display: grid; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.sugg button { text-align: left; border: 0; border-bottom: 1px solid var(--line); background: var(--surface); padding: 12px 14px; display: flex; gap: 10px; align-items: center; }
+.sugg button:last-child { border-bottom: 0; }
+@media (hover: hover) and (pointer: fine) { .sugg button:hover { background: var(--surface2); } }
+.sugg small { color: var(--muted); margin-left: auto; font-size: 0.75rem; }
+
+/* results */
+.ctx { display: grid; gap: 8px; }
+.ctxrow { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; }
+.ctxrow .k { color: var(--muted); width: 58px; flex: none; }
+.ctxrow .v { font-weight: 600; flex: 1; min-width: 0; }
+.chipbtn { border: 1px solid var(--line); background: var(--surface2); border-radius: 999px; padding: 3px 10px; font-size: 0.75rem; font-weight: 600; }
+.whenpanel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; background: var(--surface2); border-radius: 12px; }
+.whenpanel select { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+.whenpanel .row2 { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+.whenpanel .row2 .linkbtn { white-space: nowrap; flex: none; }
+.whenpanel .row2 { gap: 12px; }
+.summary { font-family: var(--display); font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+.summary em { font-style: normal; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--sign) 55%, transparent) 62%); }
+.list { display: grid; gap: 10px; }
+.card { text-align: left; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; width: 100%; }
+@media (hover: hover) and (pointer: fine) { .card:hover { border-color: var(--ink); } }
+.card.dim { background: var(--surface2); box-shadow: none; }
+.cardmain { border: 0; background: none; padding: 0; text-align: left; display: grid; gap: 8px; width: 100%; }
+.moretog { border: 0; border-top: 1px solid var(--line); background: none; padding: 9px 0 0; width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 0.8125rem; font-weight: 700; }
+.moretog:active:not(:disabled) { transform: none; opacity: .6; }
+.moretog .chev { font-size: 1.125rem; line-height: 1; }
+.moretog[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.more { display: grid; gap: 10px; }
+.btnrow.one { grid-template-columns: 1fr; }
+.moredetails { width: 100%; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.moredetails span { font-size: 1.125rem; line-height: 1; }
+/* Entrances for things the user just opened: short, from just above, on the screen transition's curve. */
+.entering { animation: enterIn .18s var(--ease-out); }
+@keyframes enterIn { from { opacity: 0; transform: translateY(-4px); } }
+a.btnlink { transition: transform .12s var(--ease-out); }
+a.btnlink:active { transform: scale(.97); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 0.8125rem; margin: 0; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; min-width: 0; }
+.muted { color: var(--muted); }
+.warnx { color: var(--stop); font-weight: 600; }
+.fall { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.875rem; }
+.cardtop { display: flex; gap: 10px; align-items: flex-start; }
+.rank { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--go); color: var(--surface); font-family: var(--mono); font-weight: 700; font-size: 0.75rem; display: grid; place-items: center; }
+.rank.x { background: var(--muted); }
+.cardtop h3 { font-size: 1rem; font-weight: 800; }
+.meta { font-size: 0.78125rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78125rem; font-weight: 600; padding: 3px 9px; border-radius: 6px; width: fit-content; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.go { color: var(--go); background: var(--go-bg); }
+.pill.warn { color: var(--warn); background: var(--warn-bg); }
+.pill.stop { color: var(--stop); background: var(--stop-bg); }
+.pill.later { color: var(--later); background: var(--later-bg); }
+.answers { display: grid; gap: 3px; margin: 0; font-size: 0.8125rem; }
+.ansrow { display: flex; gap: 8px; align-items: baseline; }
+.ansrow .dt { color: var(--muted); font-weight: 600; flex: none; width: 66px; }
+.ansrow .dd { margin: 0; min-width: 0; flex: 1; }
+button.homerow { border: 0; background: none; padding: 8px 0; margin: -8px 0; width: 100%; text-align: left; font: inherit; color: inherit; }
+button.homerow .chev { flex: none; color: var(--muted); font-size: 1.125rem; line-height: 1; }
+button.homerow:active:not(:disabled) { transform: none; opacity: .6; }
+.seg.dirseg { grid-template-columns: 1fr 1fr; position: relative; }
+.seg.dirseg button { font-size: 0.875rem; padding: 9px 4px; position: relative; transition: color .2s var(--ease-out); }
+.seg.dirseg button[aria-pressed="true"] { background: transparent; color: var(--primary-ink); }
+.dirpill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px); border-radius: 999px; background: var(--primary-bg); transition: transform .22s var(--ease-out); }
+.dirseg.back .dirpill { transform: translateX(calc(100% + 4px)); }
+/* There / Back swap: the big time leads, the strip and tiles follow in one short wave, from the side you're heading. */
+.dirbody.swap > * { --dx: 4px; animation: swapIn .18s var(--ease-out) .07s both; }
+.dirbody.swap > .herostat, .dirbody.swap > .empty { --dx: 12px; animation-duration: .22s; animation-delay: 0s; }
+.dirbody.swap > .flow { --dx: 6px; animation-duration: .2s; animation-delay: .04s; }
+.dirbody.swap > .sec { --dx: 0px; }
+.dirbody.rev > * { --dir: -1; }
+@keyframes swapIn { from { opacity: 0; transform: translateX(calc(var(--dx) * var(--dir, 1))); } }
+.dirbody { display: grid; gap: inherit; }
+.empty.nobus h3 { color: var(--stop); }
+.tripline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.8125rem; }
+.t { font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+.route { font-family: var(--display); font-weight: 900; font-size: 0.6875rem; color: #fff; padding: 2px 6px; border-radius: 4px; letter-spacing: .02em; }
+.tag { font-size: 0.6875rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.tag.closest { border-color: var(--ink); color: var(--ink); }
+.tag.stop { color: var(--stop); background: var(--stop-bg); border-color: transparent; }
+.tag.warn { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+.req { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 0.875rem; }
+.req li { display: grid; grid-template-columns: 20px 88px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border-top: 1px solid var(--line); }
+.req li:first-child { border-top: 0; }
+.req .ic { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 0.75rem; font-weight: 800; line-height: 1; }
+.req .k { color: var(--muted); padding-top: 1px; }
+.req .v { min-width: 0; }
+.req li.rule { background: var(--warn-bg); }
+.req li.rule .ic { color: var(--warn); box-shadow: inset 0 0 0 1.5px currentColor; }
+.req li.rule .k, .req li.rule .v { color: var(--warn); }
+.req li.rule .v { font-weight: 700; }
+.req li.rule.stop { background: var(--stop-bg); }
+.req li.rule.stop .ic, .req li.rule.stop .k, .req li.rule.stop .v { color: var(--stop); }
+.req li.clear .ic { color: var(--go); background: var(--go-bg); }
+.req li.unk { color: var(--muted); font-size: 0.8125rem; }
+.req li.unk .ic { box-shadow: inset 0 0 0 1.5px var(--line); }
+.req .reqlink { display: block; width: fit-content; margin-top: 6px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; padding: 4px 0; }
+.reqalso { margin: 8px 2px 0; font-size: 0.8125rem; color: var(--muted); }
+.empty { border: 2px dashed var(--stop); border-radius: 14px; padding: 14px; display: grid; gap: 8px; }
+.empty h3 { font-size: 1.125rem; font-weight: 900; }
+
+/* detail */
+.dhead h1 { font-size: 1.5rem; font-weight: 900; }
+.dhead .meta { margin-top: 6px; }
+.go-box { background: var(--board); color: var(--board-dim); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.go-box .lbl { font-family: var(--display); font-size: 0.625rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
+.go-box .big-t { font-family: var(--mono); color: var(--board-ink); font-size: 1.625rem; font-weight: 700; line-height: 1.1; }
+.legs { display: grid; gap: 0; }
+.leg { display: grid; grid-template-columns: 62px 18px 1fr; gap: 10px; align-items: stretch; min-height: 44px; }
+.leg .lt { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; text-align: right; padding-top: 1px; font-variant-numeric: tabular-nums; }
+.leg .rail { position: relative; }
+.leg .rail::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--line); }
+.leg.walk .rail::before { background: repeating-linear-gradient(var(--muted) 0 3px, transparent 3px 7px); width: 3px; left: 7.5px; }
+.leg .rail::after { content: ""; position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 3px solid var(--ink); }
+.leg .lx { font-size: 0.875rem; padding-bottom: 12px; }
+.leg .lx small { color: var(--muted); display: block; font-size: 0.75rem; }
+.leg.end .rail::before { display: none; }
+.leg.ride .rail.rc::before { background: var(--c); }
+.btnrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hours { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.hours td { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; font-family: var(--mono); font-size: 0.75rem; }
+.hours tr.today td { font-weight: 700; }
+.week { background: var(--surface2); border: 1px solid var(--line); border-radius: 16px; padding: 4px; }
+.wd { display: grid; grid-template-columns: 4.5rem 1fr; gap: 12px; padding: 10px 12px; border-radius: 12px; font-size: 0.9375rem; line-height: 1.35; }
+.wd { position: relative; }
+.wd + .wd::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--line); }
+.wd.sel::before, .wd.sel + .wd::before { display: none; }
+.wd.sel { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.wd .dn { font-weight: 600; display: flex; flex-direction: column; gap: 3px; }
+.wd.shut .dn, .slot.closed { color: var(--muted); font-weight: 400; }
+.dtag { font-size: 0.6875rem; font-weight: 700; color: var(--accent); }
+.ds { display: grid; gap: 6px; min-width: 0; }
+.slot { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.slot .t { font-weight: 600; }
+.slot .lab { color: var(--muted); font-size: 0.8125rem; }
+.slot small { flex-basis: 100%; color: var(--muted); font-size: 0.75rem; }
+.slot.off .t { text-decoration: line-through; color: var(--muted); }
+.sec.fine { display: grid; gap: 8px; }
+.srcd summary { cursor: pointer; font-size: 0.8125rem; font-weight: 600; padding: 10px 0; min-height: 44px; display: flex; align-items: center; }
+.srcd .srctext { margin-top: 4px; }
+.sec h3 { font-size: 0.8125rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+
+.fixes { display: grid; gap: 8px; }
+.fix { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 12px; }
+.fix b { font-family: var(--display); font-weight: 800; }
+.fix small { color: var(--muted); font-size: 0.78125rem; grid-column: 1; }
+.fix[aria-checked="true"] { border-color: var(--reach); background: color-mix(in srgb, var(--reach) 9%, var(--surface)); }
+.switch { grid-row: 1 / span 2; grid-column: 2; width: 42px; height: 24px; border-radius: 12px; background: var(--line); position: relative; transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.fix[aria-checked="true"] .switch { background: var(--reach); }
+.fix[aria-checked="true"] .switch::after { transform: translateX(18px); }
+/* reach map */
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--surface2); padding: 4px; border-radius: 12px; }
+.seg button { border: 0; background: transparent; border-radius: 9px; padding: 7px 2px; font-size: 0.75rem; font-weight: 600; line-height: 1.2; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.stat { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.stat .n { font-family: var(--display); font-size: 2.875rem; font-weight: 900; line-height: 1; color: var(--stop); font-variant-numeric: tabular-nums; }
+.stat p { font-weight: 600; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); align-items: center; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -3px; margin-right: 4px; border: 1px solid var(--line); }
+
+.prose { display: grid; gap: 10px; font-size: 0.875rem; }
+.prose h3 { font-size: 0.9375rem; font-weight: 800; margin-top: 6px; }
+.prose ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.prose .req { border-left: 3px solid var(--sign); padding: 6px 10px; background: var(--surface2); font-size: 0.8125rem; }
+
+.top { padding-top: env(safe-area-inset-top, 0px); }
+@media (prefers-reduced-motion: reduce) {
+  .toast, .toast.on { transform: none; }
+  button:active:not(:disabled), .cardmain:active, .big:active, .fix:active { transform: none; }
+  .scr.in-fwd, .scr.in-back, .scr.in-fade { animation: inFade .2s ease-out; }
+  .entering { animation: inFade .15s ease-out; }
+  .dirbody.swap > *, .dirbody.swap > .herostat, .dirbody.swap > .flow { animation: inFade .15s ease-out both; }
+  .dirpill, .seg.dirseg button { transition: none; }
+  a.btnlink:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .top, .tabs { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --line: var(--ink); --muted: var(--ink); --glass: var(--surface); }
+  .top, .tabs { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* ================= Glass skin ================= */
+/* Film grain: an SVG noise tile layered over the gradient. Glass tiles blur it (backdrop-filter), which is what reads as frosted glass. */
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.1 0 0 0 0 0.2 0.15 0 0 0 -0.055'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.12 0 0 0 -0.045'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"); } }
+:root[data-theme="dark"] { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.12 0 0 0 -0.045'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"); }
+body { background: var(--grain), var(--bg); background-color: var(--paper); background-size: 200px 200px, 100% 100%; background-attachment: fixed; font-feature-settings: "tnum" 0, "cv11" 1; letter-spacing: -.005em; }
+.t, .num, .v, .big-t, .lt { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; }
+.hero, .herostat { position: relative; isolation: isolate; }
+.hero::before, .herostat::before { content: ""; position: absolute; left: -10%; right: -10%; top: -60%; bottom: -40%; background: var(--glow); z-index: -1; pointer-events: none; }
+.hero h1 { font-size: 2.125rem; font-weight: 300; letter-spacing: -.04em; line-height: 1.06; }
+.eyebrow, .sec h3, .go-box .lbl { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 0.8125rem; color: var(--muted); font-family: var(--body); }
+.t { font-family: var(--display); font-weight: 500; }
+
+/* chrome */
+.top { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.top.scrolled { background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); box-shadow: 0 1px 0 var(--line); }
+.banner { background: none; color: var(--muted); font-family: var(--body); font-weight: 500; font-size: 0.6875rem; letter-spacing: 0; text-transform: none; padding: 8px 16px 0; justify-content: center; gap: 8px; }
+.banner span { padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); white-space: nowrap; }
+@media (max-width: 359px) { .banner { gap: 6px; padding-inline: 10px; } .banner span { padding-inline: 8px; font-size: 0.625rem; } .bar h2 { font-size: 1.0625rem; } }
+.banner span:last-child { color: var(--ink); font-weight: 600; letter-spacing: 0; }
+.bar { position: relative; padding: 8px 14px; min-height: 54px; }
+.bar h2 { position: absolute; left: 76px; right: 76px; text-align: center; font-size: 1.1875rem; font-weight: 500; text-transform: lowercase; letter-spacing: -.025em; pointer-events: none; }
+.brand { position: absolute; left: 60px; right: 60px; justify-content: center; pointer-events: none; }
+.brand-mark { width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(145deg, #4C8DFF, #00274C); color: #fff; font-family: var(--display); font-weight: 700; font-size: 0.6875rem; box-shadow: 0 0 18px -2px rgba(76, 141, 255, .55); }
+.brand b { font-weight: 600; font-size: 1.3125rem; text-transform: lowercase; letter-spacing: -.035em; }
+.iconbtn, .back { background: var(--surface); border: 1px solid var(--line); }
+.back { position: relative; z-index: 1; border-radius: 999px; font-weight: 500; }
+.tabs { left: 50%; right: auto; bottom: max(14px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 6px; padding: 6px;
+  border-radius: 999px; background: var(--glass); border: 1px solid var(--line); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .55); }
+.tab { position: relative; width: 54px; height: 54px; padding: 0; border-radius: 999px; justify-content: center; background: var(--surface); color: var(--muted); }
+.tab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tab svg { width: 21px; height: 21px; }
+.tab[aria-current="page"] { background: var(--primary-bg); color: var(--primary-ink); }
+.scr::after { height: calc(var(--bot, 66px) + 34px); }
+.toast { background: var(--primary-bg); color: var(--primary-ink); border-radius: 999px; bottom: 100px; text-align: center; }
+
+/* surfaces */
+.card, .big, .fix, .callout, .where, .ctx, .flow, .tile, .legs, .srctext, .sugg,
+.insight, .secondary, .seg, .banner span, .iconbtn, .back {
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+.card, .big, .fix, .callout, .where, .ctx, .flow, .tile, .legs, .srctext, .sugg {
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 22px; }
+.card, .big, .fix { padding: 14px 16px; }
+.card.dim { background: var(--surface); box-shadow: none; opacity: .72; }
+@media (hover: hover) and (pointer: fine) { .card:hover, .big:hover { border-color: color-mix(in srgb, var(--ink) 28%, transparent); } }
+.ctx { padding: 10px 14px; }
+.whenpanel { background: var(--surface2); border-radius: 16px; }
+.whenpanel select, .input { background: var(--solid); border-color: var(--line); border-radius: 14px; }
+.sugg button { background: transparent; border-bottom-color: var(--line); }
+@media (hover: hover) and (pointer: fine) { .sugg button:hover { background: var(--surface2); } }
+.big .ico { background: var(--surface2); border-radius: 999px; }
+.big b, .fix b, .callout b, .where b { font-family: var(--display); font-weight: 500; }
+.cardtop h3 { font-weight: 500; font-size: 1.0625rem; }
+.rank { background: var(--go); color: var(--solid); font-family: var(--display); font-weight: 600; }
+.rank.x { background: var(--surface2); color: var(--muted); }
+.pill { border-radius: 999px; padding: 4px 11px; font-weight: 500; }
+.tag { border-color: var(--line); }
+.empty { border: 1px solid color-mix(in srgb, var(--stop) 40%, transparent); background: var(--stop-bg); border-radius: 22px; }
+.empty h3 { font-weight: 500; }
+.mapslot { border-radius: 22px; border-color: var(--line); }
+.moretog { border-top-color: var(--line); font-weight: 500; }
+
+/* buttons */
+.primary { background: var(--primary-bg); color: var(--primary-ink); border-radius: 999px; font-family: var(--display); font-weight: 600; padding: 14px 18px; }
+a.btnlink { color: var(--ink); }
+a.btnlink.primary { color: var(--primary-ink); }
+.secondary { border: 1px solid var(--line); background: var(--surface2); color: var(--ink); border-radius: 999px; font-family: var(--display); font-weight: 500; }
+.chipbtn { background: var(--surface2); border-color: var(--line); font-weight: 500; }
+
+/* hero numbers, insight pills, flow strip, bento */
+.herostat { text-align: center; padding: 10px 0 4px; }
+.herostat .lbl { color: var(--muted); font-size: 0.875rem; }
+.herostat .num { font-family: var(--display); font-size: 4.75rem; font-weight: 300; letter-spacing: -.055em; line-height: 1; margin-top: 4px; }
+.herostat .num small { font-size: 1.125rem; letter-spacing: -.01em; color: var(--muted); font-weight: 400; margin-left: 8px; }
+.herostat .sub { color: var(--muted); font-size: 0.8125rem; margin-top: 8px; }
+.herostat .sub b { color: var(--ink); font-weight: 500; }
+.insight { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); font-size: 0.8125rem; }
+.insight svg { flex: none; width: 16px; height: 16px; color: var(--warn); }
+.insight .m { margin-left: auto; color: var(--muted); white-space: nowrap; }
+.flow { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
+.fs { display: grid; justify-items: center; gap: 3px; text-align: center; }
+.fs .fi svg { width: 20px; height: 20px; color: var(--muted); }
+.fs b { font-weight: 500; font-size: 0.9375rem; white-space: nowrap; }
+.fs small { color: var(--muted); font-size: 0.6875rem; }
+.fa { color: var(--muted); opacity: .55; }
+.bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { padding: 14px 16px; display: grid; gap: 2px; }
+.tile .k { color: var(--muted); font-size: 0.75rem; }
+.tile .v { font-family: var(--display); font-size: 1.5rem; font-weight: 400; letter-spacing: -.03em; line-height: 1.2; }
+.tile .v small { font-size: 0.75rem; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+.tile.bad .v { color: var(--stop); font-size: 1.125rem; }
+
+/* detail */
+.dhead { text-align: center; }
+.dhead h1 { font-weight: 500; font-size: 1.5rem; }
+.dhead .meta { justify-content: center; }
+.dhead + .pill { margin: 0 auto; }
+.legs { padding: 16px 14px 4px; }
+.leg .rail::after { background: var(--solid); }
+.facts dt { font-weight: 400; }
+
+/* map and fixes */
+.go-box { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; color: var(--muted); }
+.go-box .big-t { font-family: var(--display); font-weight: 300; color: var(--ink); }
+.fix[aria-checked="true"] { border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 11%, transparent); }
+.switch { background: var(--surface2); border: 1px solid var(--line); }
+.switch::after { background: #FFFFFF; }
+.fix[aria-checked="true"] .switch { background: var(--accent); }
+.seg { border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.seg button { border-radius: 999px; font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--primary-bg); color: var(--primary-ink); }
+.stat .n { font-family: var(--display); font-weight: 300; font-size: 3.5rem; letter-spacing: -.05em; }
+.stat p { font-weight: 400; }
+.prose .req { border-left-color: var(--accent); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .top.scrolled, .tabs { background: var(--solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body { background-image: var(--bg); }
+  .card, .big, .fix, .tile, .flow, .legs, .ctx, .insight, .secondary, .seg, .callout, .where { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .card, .big, .tile, .flow, .legs, .ctx { border-color: var(--ink); }
+}
+</style>
+
+<div class="page">
+  <div class="phone" id="app" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const H = (h, m = 0) => h * 60 + m;
+/* ================= Data =================
+   site/build.sh sets window.LS_SITES (the Food Gatherers site list) and window.LS_TRANSIT (TheRide's timetable), and loads MapLibre. */
+const SITES = window.LS_SITES;
+const SVC = { s: 42.19, n: 42.33, w: -83.83, e: -83.53 };   // rough Ann Arbor–Ypsilanti bus area: map bounds and the reach grid
+const COUNTY = { s: 42.07, n: 42.44, w: -84.17, e: -83.53 };
+const inBox = (b, [la, lo]) => la >= b.s && la <= b.n && lo >= b.w && lo <= b.e;
+const siteLL = s => [s.lat, s.lon];
+function miles([a, b], [c, d]) {
+  const R = 3958.8, p1 = a * Math.PI / 180, p2 = c * Math.PI / 180, dl = (d - b) * Math.PI / 180;
+  const x = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+const NOFIX = { freq: false, hours: false, shuttle: false };
+
+// Placeholder bus model for real mode: typical headways and speeds, not TheRide's schedule. Labeled as an estimate everywhere.
+function headway(d, t, fx) {
+  if (fx.freq) return t >= 360 && t < 1380 ? 15 : null;
+  if (d === 0) return t >= 480 && t < 1140 ? 60 : null;
+  if (d === 6) return t >= 420 && t < 1200 ? 30 : null;
+  return t >= 360 && t < 1140 ? 15 : t < 1320 && t >= 1140 ? 30 : null;
+}
+function realTrip(from, site, d, t, fx) {
+  const dist = miles(from, siteLL(site)) * 1.25, opts = [];
+  if (dist <= 0.6) { const w = Math.max(2, Math.round(dist * 20)); opts.push({ arrive: t + w, legs: [{ k: "walk", min: w, text: `Walk to ${site.name}`, sub: `About ${dist.toFixed(1)} mi` }], routes: [], transfers: 0 }); }
+  else if (inBox(SVC, from) && inBox(SVC, siteLL(site))) (() => {
+    const t1 = t + 6, h1 = headway(d, t1, fx); if (!h1) return;
+    const two = dist > 3, r1 = Math.round(dist * (two ? 2 : 4)), w1 = Math.round(h1 / 2);
+    const legs = [{ k: "walk", min: 6, text: "Walk to the nearest bus stop", sub: "Estimate" },
+      { k: "wait", min: w1, text: "Wait for the bus", sub: `Buses about every ${h1} min (estimate)` },
+      { k: "ride", min: r1, route: "bus", text: two ? "Ride to your transfer stop" : "Ride the bus", sub: "Estimate" }];
+    let tt = t1 + w1 + r1;
+    if (two) {
+      const h2 = headway(d, tt, fx); if (!h2) return;
+      const w2 = Math.round(h2 / 2), r2 = Math.round(dist * 2);
+      legs.push({ k: "wait", min: w2, text: "Transfer: wait for your second bus", sub: `About every ${h2} min (estimate)` },
+        { k: "ride", min: r2, route: "bus", text: "Ride the second bus", sub: "Estimate" });
+      tt += w2 + r2;
+    }
+    legs.push({ k: "walk", min: 5, text: `Walk to ${site.name}` });
+    opts.push({ arrive: tt + 5, legs, routes: two ? ["bus", "bus"] : ["bus"], transfers: two ? 1 : 0 });
+  })();
+  if (fx.shuttle && d >= 1 && d <= 5 && t >= 540 && t <= 1200 && dist <= 8) {
+    const r = Math.max(6, Math.round(dist * 3));
+    opts.push({ arrive: t + 10 + r, legs: [{ k: "wait", min: 10, text: "Wait for the community shuttle", sub: "Picks up at your door" }, { k: "ride", min: r, route: "S", text: `Shuttle to ${site.name}` }], routes: ["S"], transfers: 0 });
+  }
+  if (!opts.length) return null;
+  opts.sort((p, q) => p.arrive - q.arrive);
+  return { ...opts[0], total: opts[0].arrive - t };
+}
+function upcoming(d, k = 0) {
+  const n = new Date(), x = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  x.setDate(x.getDate() + ((d - x.getDay() + 7) % 7) + k); return x;
+}
+function realWindows(site, date, fx) {
+  const d = date.getDay(), day = date.getDate(), nth = Math.ceil(day / 7);
+  const last = day + 7 > new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  return site.sched.filter(e => e.days.includes(d) && (!e.weeks || e.weeks.includes(nth) || (last && e.weeks.includes(-1))) &&
+      (e.rule !== "after3rdThu" || (day > 2 && Math.ceil((day - 2) / 7) === 3)))
+    .map(e => [e.open, fx.hours && e.close >= H(11) && e.close < H(20) ? H(20) : e.close, !!e.appt])
+    .sort((a, b) => a[0] - b[0]);
+}
+/* ================= Router: Connection Scan on TheRide's timetable =================
+   Times are whole minutes after midnight. Walks are straight-line x 1.25 at 20 min/mile; access and egress are capped at 0.75 mi. */
+const TR = window.LS_TRANSIT || null;
+const walkMin = mi => Math.max(1, Math.ceil(mi * 20));
+const dateOf = d => d instanceof Date ? d : upcoming(d, 0);
+const NET = TR && (() => {
+  const { n: SN, la, lo } = TR.stops, N = SN.length, T = TR.trips, INF = 1 << 29, CAP = 0.75, FOOT = 0.25, WIN = 240;
+  const LA = Float64Array.from(la, v => v / 1e5), LO = Float64Array.from(lo, v => v / 1e5), at = i => [LA[i], LO[i]];
+  // Footpaths between stops (symmetric): walk + 2 min, or transfers.txt's minimum if longer. Staying at a stop costs 2 min.
+  const nb = Array.from({ length: N }, (_, i) => new Map([[i, 2]]));
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+    if (Math.abs(LA[i] - LA[j]) > .0035 || Math.abs(LO[i] - LO[j]) > .0047) continue;
+    const d = miles(at(i), at(j)) * 1.25; if (d <= FOOT) { const b = walkMin(d) + 2; nb[i].set(j, b); nb[j].set(i, b); }
+  }
+  TR.xfer.forEach(([a, b, m]) => { const v = Math.max(m, nb[a].get(b) ?? 2); nb[a].set(b, v); nb[b].set(a, v); });
+  const fs = new Int32Array(N + 1); nb.forEach((m, i) => fs[i + 1] = fs[i] + m.size);
+  const ft = new Int32Array(fs[N]), fb = new Int32Array(fs[N]);
+  nb.forEach((m, i) => { let k = fs[i]; m.forEach((b, j) => { ft[k] = j; fb[k++] = b; }); });
+  // Trips: absolute seconds per stop, pickup/drop-off flags, and which ones run past midnight.
+  const tt = T.map(t => { const a = new Int32Array(t[4].length); let s = a[0] = t[3]; for (let i = 1; i < a.length; i++) a[i] = s += t[5][i - 1]; return a; });
+  const fl = T.map(t => t[6] ? t[6].reduce((f, [p, k]) => (f[p] = k, f), new Uint8Array(t[4].length)) : null);
+  const late = tt.map(a => a[a.length - 1] >= 86400);
+  // transit.json has no direction_id and headsigns vary within a direction, so direction = which way a trip runs along its route's longest end-to-end line.
+  const vec = T.map(t => { const a = t[4][0], b = t[4][t[4].length - 1]; return [LA[b] - LA[a], (LO[b] - LO[a]) * .74]; }), axis = {};
+  vec.forEach((v, i) => { const m = Math.hypot(...v), r = T[i][0]; if (!axis[r] || m > axis[r][0]) axis[r] = [m, v]; });
+  const dir = vec.map((v, i) => v[0] * axis[T[i][0]][1][0] + v[1] * axis[T[i][0]][1][1] >= 0 ? 0 : 1);
+  const bySvc = TR.svc.map(() => []); T.forEach((t, i) => bySvc[t[2]].push(i));
+  const [sy, sm, sd] = TR.cal.start.split("-").map(Number), s0 = Date.UTC(sy, sm - 1, sd);
+  const maskOf = d => TR.cal.m[Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - s0) / 864e5)]; // undefined outside the feed window
+  const csort = key => { let mx = 0; key.forEach(v => v > mx && (mx = v)); const c = new Int32Array(mx + 2), o = new Int32Array(key.length);
+    key.forEach(v => c[v + 1]++); for (let i = 0; i <= mx; i++) c[i + 1] += c[i]; key.forEach((v, i) => o[c[v]++] = i); return o; };
+  const near = ([la0, lo0], cap = CAP) => { const r = [], w = cap / 1.25 / 69 * 1.1;
+    for (let i = 0; i < N; i++) { if (Math.abs(LA[i] - la0) > w) continue; const d = miles([la0, lo0], at(i)) * 1.25; if (d <= cap) r.push([i, d]); } return r; };
+
+  // One service day's connections [depStop, arrStop, dep, arr, trip entry, position, flags], sorted by dep. With freq, adds hypothetical trips.
+  const days = new Map();
+  const dayOf = (date, freq) => {
+    const key = `${+date}|${freq | 0}`, hit = days.get(key); if (hit) return hit;
+    const eT = [], eS = [], mk = maskOf(date), prev = maskOf(new Date(date.getFullYear(), date.getMonth(), date.getDate() - 1)), L = [];
+    bySvc.forEach((l, si) => { if (mk >> si & 1) l.forEach(ti => L.push(ti)); if (prev >> si & 1) l.forEach(ti => late[ti] && (eT.push(ti), eS.push(-1440))); });
+    const hyp = freq && mk !== undefined;
+    if (hyp) { const run = new Set(L.map(ti => T[ti][0])); bySvc[TR.svc.indexOf("3")].forEach(ti => run.has(T[ti][0]) || L.push(ti)); }
+    L.forEach(ti => { eT.push(ti); eS.push(0); });
+    if (hyp) { // every route and direction at least every 15 min, 6 AM to 11 PM: clones of the previous trip fill any longer gap
+      const g = new Map(); L.forEach(ti => { const k = T[ti][0] * 2 + dir[ti]; (g.get(k) || g.set(k, []).get(k)).push(ti); });
+      g.forEach(l => {
+        l.sort((a, b) => T[a][3] - T[b][3]);
+        const m = l.map(ti => T[ti][3] / 60 | 0), clone = (i, x) => { if (x >= 360 && x <= 1380) { eT.push(l[i]); eS.push(x - m[i]); } };
+        for (let x = m[0] - 15; x >= 360; x -= 15) clone(0, x);
+        l.forEach((_, i) => {
+          if (i + 1 === l.length) { for (let x = m[i] + 15; x <= 1380; x += 15) clone(i, x); return; }
+          const gap = m[i + 1] - m[i], k = gap > 15 ? Math.ceil(gap / 15) - 1 : 0;
+          for (let j = 1; j <= k; j++) clone(i, m[i] + Math.round(j * gap / (k + 1)));
+        });
+      });
+    }
+    const R = { D: [], A: [], S: [], Z: [], T: [], P: [], F: [] };
+    eT.forEach((ti, e) => {
+      const st = T[ti][4], times = tt[ti], f = fl[ti], sh = eS[e];
+      for (let p = 0; p + 1 < st.length; p++) {
+        const d = (times[p] / 60 | 0) + sh; if (d < 0) continue;
+        R.D.push(d); R.A.push(Math.ceil(times[p + 1] / 60) + sh); R.S.push(st[p]); R.Z.push(st[p + 1]); R.T.push(e); R.P.push(p); R.F.push(f ? (f[p] & 1) | (f[p + 1] & 2) : 0);
+      }
+    });
+    const o = csort(R.D), pick = (a, C = Int32Array) => C.from(o, i => a[i]);
+    const D = { cD: pick(R.D), cA: pick(R.A), cDS: pick(R.S), cAS: pick(R.Z), cT: pick(R.T), cP: pick(R.P), cF: pick(R.F, Uint8Array), eT: Int32Array.from(eT), nE: eT.length, byArr: null };
+    days.set(key, D); if (days.size > 8) days.delete(days.keys().next().value);
+    return D;
+  };
+
+  // Trips a person would take, not just the fastest: each extra bus has to save more than PEN minutes to win.
+  // Scans keep one set of arrivals per transfer count (0..K-1) so fewer-bus options can be compared.
+  const K = 4, PEN = 10;
+  // Forward scan: earliest bus arrival at every stop, per transfer count. Pointers are triples [alight conn, board conn, pointer it transferred from].
+  const scans = new Map();
+  const scan = (from, date, t, freq) => {
+    const key = `${from}|${+date}|${t}|${freq | 0}`, hit = scans.get(key); if (hit) return hit;
+    const D = dayOf(date, freq), { cD, cA, cDS, cAS, cT, cF } = D, nC = cD.length, nE = D.nE;
+    const arr = new Int32Array(K * N).fill(INF), ap = new Int32Array(K * N).fill(-1), rdy = new Int32Array(K * N).fill(INF), rdyP = new Int32Array(K * N).fill(-1);
+    const tb = new Int32Array(K * nE).fill(-1), tp = new Int32Array(K * nE), P = [];
+    near(from).forEach(([s, d]) => rdy[s] = t + walkMin(d));
+    let lo = 0, hi = nC; while (lo < hi) { const m = lo + hi >> 1; cD[m] < t ? lo = m + 1 : hi = m; }
+    for (let c = lo; c < nC && cD[c] <= t + WIN; c++) {
+      const e = cT[c], s0 = cDS[c], s = cAS[c], a = cA[c], f = cF[c];
+      for (let k = 0; k < K; k++) {
+        const te = k * nE + e; let b = tb[te];
+        if (b < 0) { if ((f & 1) || rdy[k * N + s0] > cD[c]) continue; tb[te] = b = c; tp[te] = rdyP[k * N + s0]; }
+        const i = k * N + s;
+        if (!(f & 2) && a < arr[i]) {
+          arr[i] = a; ap[i] = P.length / 3; P.push(c, b, tp[te]);
+          if (k + 1 < K) for (let q = fs[s]; q < fs[s + 1]; q++) { const v = a + fb[q], j = (k + 1) * N + ft[q]; if (v < rdy[j]) { rdy[j] = v; rdyP[j] = ap[i]; } }
+        }
+        break; // on this bus with k transfers; more transfers would only repeat these arrivals
+      }
+    }
+    const sc = { D, arr, ap, P: Int32Array.from(P) };
+    scans.set(key, sc); if (scans.size > 200) scans.delete(scans.keys().next().value);
+    return sc;
+  };
+  const siteNear = {}, tn = tgt => tgt.id ? (siteNear[tgt.id] ||= near([tgt.lat, tgt.lon])) : near([tgt.lat, tgt.lon]);
+  // Best option at tgt by arrival + PEN per transfer, among those arriving by `by` with at most maxK transfers. Walking straight there (within 0.75 mi) wins ties.
+  const route = (from, tgt, date, t, freq, maxK = K - 1, by = INF) => {
+    const wd = miles(from, [tgt.lat, tgt.lon]) * 1.25, wa = t + walkMin(wd);
+    let best = wd <= CAP && wa <= by ? { arrive: wa, score: wa, k: -1, d: wd } : null, sc = null;
+    for (const [s, d] of tn(tgt)) {
+      sc ||= scan(from, date, t, freq);
+      for (let k = 0; k <= maxK; k++) {
+        const v = sc.arr[k * N + s] + walkMin(d); if (v >= INF || v > by) continue;
+        const score = v + PEN * k; if (!best || score < best.score) best = { arrive: v, score, k, s, d, sc };
+      }
+    }
+    return best;
+  };
+  // Reverse scan: for each transfer count k, the latest minute you can leave `from` and reach tgt by `deadline` (not before `lo`).
+  const latest = (from, tgt, date, deadline, freq, lo, maxK = K - 1) => {
+    const D = dayOf(date, freq), { cD, cA, cDS, cAS, cT, cF } = D, nE = D.nE, NEG = -INF, order = D.byArr ||= csort(cA);
+    const Larr = new Int32Array(K * N).fill(NEG), Ldep = new Int32Array(K * N).fill(NEG), mark = new Uint8Array(K * nE);
+    tn(tgt).forEach(([s, d]) => Larr[s] = deadline - walkMin(d));
+    for (let i = order.length - 1; i >= 0; i--) {
+      const c = order[i]; if (cA[c] < lo) break;
+      const e = cT[c], s = cDS[c], dep = cD[c], f = cF[c];
+      for (let r = 0; r <= maxK; r++) {
+        const me = r * nE + e;
+        if (!mark[me]) { if ((f & 2) || cA[c] > Larr[r * N + cAS[c]]) continue; mark[me] = 1; }
+        if (!(f & 1) && dep > Ldep[r * N + s]) {
+          Ldep[r * N + s] = dep;
+          if (r < maxK) for (let q = fs[s]; q < fs[s + 1]; q++) { const j = (r + 1) * N + ft[q]; if (dep - fb[q] > Larr[j]) Larr[j] = dep - fb[q]; }
+        }
+        break;
+      }
+    }
+    const L = []; let run = NEG;
+    for (let r = 0; r <= maxK; r++) { near(from).forEach(([s, d]) => { if (Ldep[r * N + s] - walkMin(d) > run) run = Ldep[r * N + s] - walkMin(d); }); L.push(run >= lo ? run : null); }
+    return L;
+  };
+  // Leave-by: the latest departure, where each extra transfer has to buy more than PEN minutes. Walking straight there counts too.
+  const leaveBest = (from, tgt, date, deadline, freq, lo) => {
+    let best = null; latest(from, tgt, date, deadline, freq, lo).forEach((l, k) => { if (l != null && (!best || l - PEN * k > best.score)) best = { t: l, score: l - PEN * k }; });
+    const wd = miles(from, [tgt.lat, tgt.lon]) * 1.25, wl = deadline - walkMin(wd);
+    if (wd <= CAP && wl >= lo && (!best || wl >= best.score)) best = { t: wl };
+    return best && best.t;
+  };
+  const trip = (from, tgt, date, t, freq, by = INF) => {
+    let j = route(from, tgt, date, t, freq, K - 1, by); if (!j) return null;
+    if (!j.sc) return { arrive: j.arrive, leave: t, total: j.arrive - t, transfers: 0, routes: [], legs: [{ k: "walk", min: j.arrive - t, text: `Walk to ${tgt.name}`, sub: `${j.d.toFixed(1)} mi` }] };
+    // Same arrival, same or fewer buses, but leave home as late as possible instead of waiting at the first stop.
+    const L = latest(from, tgt, date, j.arrive, freq, t, j.k)[j.k];
+    if (L != null && L > t) { const j2 = route(from, tgt, date, L, freq, j.k, j.arrive); if (j2 && j2.sc) { j = j2; t = L; } }
+    const { D, P, ap } = j.sc, segs = [], legs = [], routes = []; for (let p = ap[j.k * N + j.s]; p >= 0; p = P[3 * p + 2]) segs.unshift(p);
+    let clock = t, here = from, hereStop = -1;
+    segs.forEach((p, i) => {
+      const a = P[3 * p], b = P[3 * p + 1], bs = D.cDS[b], dep = D.cD[b], tr = T[D.eT[D.cT[b]]], r = TR.routes[tr[0]][0];
+      if (bs !== hereStop) { const d = miles(here, at(bs)) * 1.25, m = Math.min(walkMin(d), dep - clock); legs.push({ k: "walk", min: m, text: `Walk to ${SN[bs]}`, sub: `${d.toFixed(1)} mi` }); clock += m; }
+      legs.push({ k: "wait", min: dep - clock, text: i ? `Transfer at ${SN[bs]}: wait for Route ${r}` : `Wait for Route ${r}`, sub: `Departs ${fmt(dep)}` });
+      const as = D.cAS[a];
+      legs.push({ k: "ride", min: D.cA[a] - dep, route: r, text: `Route ${r} toward ${TR.heads[tr[1]]} to ${SN[as]}`, sub: `Departs ${fmt(dep)} · ${D.cP[a] - D.cP[b] + 1} stop${D.cP[a] > D.cP[b] ? "s" : ""}` });
+      clock = D.cA[a]; here = at(as); hereStop = as; routes.push(r);
+    });
+    legs.push({ k: "walk", min: j.arrive - clock, text: `Walk to ${tgt.name}`, sub: `${j.d.toFixed(1)} mi` });
+    return { arrive: j.arrive, leave: t, total: j.arrive - t, transfers: segs.length - 1, routes, legs: legs.filter(l => l.min > 0) };
+  };
+  return { trip, route, leaveBest, INF, PEN };
+})();
+const shuttleOpt = (dist, site, d, t, fx) => {
+  if (!(fx.shuttle && d >= 1 && d <= 5 && t >= 540 && t <= 1200 && dist <= 8)) return null;
+  const r = Math.max(6, Math.round(dist * 3));
+  return { arrive: t + 10 + r, legs: [{ k: "wait", min: 10, text: "Wait for the community shuttle", sub: "Picks up at your door" }, { k: "ride", min: r, route: "S", text: `Shuttle to ${site.name}` }], routes: ["S"], transfers: 0 };
+};
+const humanScore = o => o.arrive + NET.PEN * (o.transfers || 0);
+function gtfsTrip(from, site, d, t, fx, by = Infinity) {
+  const date = dateOf(d), bus = NET.trip(from, site, date, t, fx.freq, by), sh = shuttleOpt(miles(from, siteLL(site)) * 1.25, site, date.getDay(), t, fx);
+  const opts = [bus, sh && sh.arrive <= by && sh].filter(Boolean); if (!opts.length) return null;
+  opts.sort((p, q) => humanScore(p) - humanScore(q));
+  const o = opts[0], leave = o.leave ?? t;
+  return { ...o, leave, total: o.arrive - leave };
+}
+// Arrival time only (no legs): what the reach map and result ranking need. Same choice rule as gtfsTrip.
+function arriveLite(from, site, d, t, fx) {
+  const date = dateOf(d), j = NET.route(from, site, date, t, fx.freq), sh = shuttleOpt(miles(from, siteLL(site)) * 1.25, site, date.getDay(), t, fx);
+  const a = j && sh ? (j.score <= sh.arrive ? j.arrive : sh.arrive) : j ? j.arrive : sh ? sh.arrive : null;
+  return a != null ? { arrive: a, total: a - t } : null;
+}
+function leaveBy(from, site, day, deadline, lo, fx) {
+  const date = dateOf(day); let best = NET.leaveBest(from, site, date, deadline, fx.freq, lo);
+  if (fx.shuttle) { const l = Math.min(deadline - 10 - Math.max(6, Math.round(miles(from, siteLL(site)) * 1.25 * 3)), 1200); if (l >= lo && l > (best ?? -1) && shuttleOpt(miles(from, siteLL(site)) * 1.25, site, date.getDay(), l, fx)) best = l; }
+  return best;
+}
+function planTrip(from, site, d, t, fx, by) {
+  return TR ? gtfsTrip(from, site, d, t, fx, by) : realTrip(from, site, d, t, fx);
+}
+function windowsFor(site, d, fx, k = 0) { return realWindows(site, upcoming(d, k), fx); }
+function nextOpen(site, d, t, fx) {
+  for (let k = 0; k < 36; k++) {
+    const dd = (d + k) % 7;
+    for (const w of windowsFor(site, d, fx, k)) if (k > 0 || w[0] > t) return { k, d: dd, t: w[0], date: upcoming(d, k) };
+  }
+  return null;
+}
+function evaluate(from, site, d, t, fx, lite) {
+  const trip = lite && TR ? arriveLite(from, site, d, t, fx) : planTrip(from, site, d, t, fx), wins = windowsFor(site, d, fx);
+  const r = { site, trip, dist: miles(from, siteLL(site)) };
+  if (!trip) { r.status = "nobus"; r.next = nextOpen(site, d, t, fx); return r; }
+  const a = trip.arrive; r.arrive = a;
+  if (!wins.length) { r.status = "closedtoday"; r.next = nextOpen(site, d, t, fx); return r; }
+  const w = wins.find(([, c]) => a < c - 5);
+  if (!w) { r.status = "closed"; r.next = nextOpen(site, d, t, fx); return r; }
+  r.win = w;
+  if (a < w[0]) { r.wait = w[0] - a; r.status = r.wait <= 45 ? "early" : "later"; }
+  else r.status = w[1] - a <= 20 ? "tight" : "open";
+  return r;
+}
+const GROUP = { open: 0, tight: 0, early: 0, later: 1, closed: 2, closedtoday: 2, nobus: 2 };
+const reachable = r => GROUP[r.status] === 0;
+function rankAll(from, d, t, fx) {
+  const rs = SITES.map(s => evaluate(from, s, d, t, fx));
+  rs.sort((p, q) => GROUP[p.status] - GROUP[q.status] ||
+    (GROUP[p.status] === 0 ? p.arrive - q.arrive : GROUP[p.status] === 1 ? p.win[0] - q.win[0] : p.dist - q.dist));
+  const minD = Math.min(...rs.map(r => r.dist));
+  rs.forEach(r => r.closest = r.dist === minD);
+  return rs;
+}
+
+/* ================= Getting there and back ================= */
+const SPARE = 15, VISIT = 20; // arrive at least 15 min before closing; plan a 20 min visit before heading home
+// "Getting home" goes back to where you started unless the rider set a different home address (S.homeTo).
+const homeLL = () => S.homeTo ? S.homeTo.ll : S.pin;
+const homeName = () => S.homeTo ? S.homeTo.label : "where you started";
+const homeTrip = (site, from, d, t, fx) => {
+  const x = planTrip(siteLL(site), { lat: from[0], lon: from[1], name: homeName() }, d, t, fx);
+  return x && x.leave == null ? { ...x, leave: t, total: x.arrive - t } : x; // the fallback estimate carries no leave time
+};
+// Latest departure that still makes the window (today's, or the next day it opens), and the bus back.
+function tripPlan(r, from, d, fx) {
+  let day = d, win = r.win, when = "";
+  if (!win && r.next) {
+    day = TR ? upcoming(d, r.next.k) : r.next.d;
+    win = windowsFor(r.site, d, fx, r.next.k).find(w => w[0] === r.next.t);
+    when = r.next.k === 0 ? "later today" : r.next.k === 1 ? "tomorrow" : "on " + r.next.date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  }
+  if (!win) return null;
+  let leave = null;
+  if (TR) {
+    const t = leaveBy(from, r.site, day, win[1] - SPARE, win[0] - 180, fx), trip = t != null && planTrip(from, r.site, day, t, fx, win[1] - SPARE);
+    if (trip && trip.arrive <= win[1] - SPARE) leave = { t: trip.leave ?? t, trip }; else if (trip) console.error("leave-by missed its deadline", t, trip.arrive);
+  } else for (let t = win[1] - SPARE; t >= win[0] - 180; t -= 5) {
+    const trip = planTrip(from, r.site, day, t, fx);
+    if (trip && trip.arrive <= win[1] - SPARE) { leave = { t, trip }; break; }
+  }
+  const arrive = !when && r.trip && reachable(r) ? r.arrive : leave && leave.trip.arrive;
+  const depart = arrive != null ? Math.max(arrive, win[0]) + VISIT : null;
+  return { when, today: !when, leave, depart, home: depart != null ? homeTrip(r.site, from === S.pin ? homeLL() : from, day, depart, fx) : null };
+}
+function transitRows(p, now) {
+  if (!p) return [["Getting there", "No upcoming hours listed."]];
+  if (!p.leave) return [["Getting there", `No bus gets there before it closes${p.when ? " " + p.when : ""}.`]];
+  const late = p.today && p.leave.t < now;
+  return [
+    ["Leave by", late ? `<b>Now</b> <span class="muted">· it's tight</span>` : `<span class="t">${fmt(p.leave.t)}</span>${p.when ? " " + p.when : ""} <span class="muted">· ${dur(p.leave.trip.total)} trip</span>`],
+    ["Bus home", p.home ? `Leave about <span class="t">${fmt(p.depart)}</span>, home by <span class="t">${fmt(p.home.arrive)}</span>` : `<span class="warnx">No bus back after your visit. Line up a ride first.</span>`],
+  ];
+}
+// Essentials only. Anything longer lives on the site's own website.
+function infoRows(site) {
+  return [
+    site.who && !site.door && ["Who qualifies", esc(site.who)],
+    ...bringRows(site),
+    site.languages && ["Languages", esc(site.languages)],
+    ["Cost", "Free"],
+    site.note && ["Good to know", esc(site.note)],
+  ].filter(Boolean);
+}
+// "What to bring" from data/requirements.csv (pipeline/05). Blank fields mean the source didn't say, so we never fill them in.
+const BRING = [["photo_id", "Photo ID"], ["proof_address", "Proof of address"], ["income_or_eligibility", "Proof you qualify"], ["snap_card", "SNAP / Bridge card"], ["bring_bags", "Your own bags"]];
+const bringList = b => BRING.filter(([k]) => b[k] === "Y").map(([, l]) => l);
+function bringShort(site) {
+  const b = site.bring || {}, need = bringList(b);
+  if (need.length) return need.join(" · ");
+  return b.photo_id === "N" ? "No ID needed" : b.income_or_eligibility === "N" ? "Open to all. Nothing listed to bring" : "Not listed: call to ask";
+}
+const squash = t => (t || "").toLowerCase().replace(/[^a-z0-9]/g, "").replace(/closedfor/g, "closed");
+function bringRows(site) {
+  const b = site.bring || {}, need = bringList(b), no = BRING.filter(([k]) => b[k] === "N").map(([, l]) => l.toLowerCase());
+  return [
+    ["Bring", need.length ? esc(need.join(", ")) : no.length ? `No ${esc(no.join(" or "))} needed` : `<span class="muted">Not listed. Ask when you call.</span>`],
+    !site.door && b.residency && ["Area", esc(b.residency)],
+    !site.door && b.appointment === "Y" && ["Appointment", "Needed. Call first."],
+    !site.door && b.limit && ["Visits", esc(b.limit)],
+    b.bring_note && squash(b.bring_note) !== squash(site.note) && ["Also", esc(b.bring_note)],
+  ].filter(Boolean);
+}
+// Requirements: what can turn you away at the door (data/door.csv via pipeline/05b, "what to bring" via pipeline/05).
+// Red = may rule you out (who qualifies). Amber = something to do first (appointment, sign-up, what to bring, visit limit).
+// Green = a source says there's no rule. Anything no source mentions is folded into one "Not posted" line, never left blank.
+const KIND = { "Hot meal": "Hot meal you eat there", "Pantry": "Pantry · groceries to take home", "Groceries": "Groceries to take home", "Pantry + meals": "Meals there and groceries to take home" };
+const kindTxt = site => (site.door && site.door.kind && site.door.kind.t) || KIND[site.type] || site.type;
+function reqItems(site) {
+  const D = site.door || {}, b = site.bring || {}, need = bringList(b), no = BRING.filter(([k]) => b[k] === "N").map(([, l]) => l.toLowerCase());
+  const st = (q, rule) => !q || q.a === "not_posted" ? "unk" : rule.includes(q.a) ? "rule" : "clear";
+  return [
+    { k: "Who qualifies", s: st(D.who, ["restricted"]), v: D.who && D.who.t, stop: true },
+    { k: "Appointment", s: st(D.appt, ["required", "some_services"]), v: D.appt && D.appt.t, u: D.appt && D.appt.url, lt: "Book online" },
+    { k: "Sign-up", s: st(D.signup, ["required"]), v: D.signup && D.signup.t, u: D.signup && D.signup.url, lt: D.signup && (D.signup.lt || (D.signup.pdf ? "Open the form (PDF)" : "Open the sign-up form")) },
+    { k: "Bring", s: need.length ? "rule" : no.length ? "clear" : "unk", v: need.length ? need.join(", ") : no.length ? `No ${no.join(" or ")} needed` : "" },
+    { k: "Visits", s: st(D.visits, ["limit"]), v: D.visits && D.visits.t },
+  ];
+}
+function reqHTML(site) {
+  const it = reqItems(site), unk = it.filter(x => x.s === "unk").map(x => x.k.toLowerCase());
+  const ic = { rule: "!", clear: "✓" };
+  const rows = it.filter(x => x.s !== "unk").sort((a, b) => (a.s === "rule" ? 0 : 1) - (b.s === "rule" ? 0 : 1))
+    .map(x => `<li class="${x.s}${x.s === "rule" && x.stop ? " stop" : ""}"><span class="ic" aria-hidden="true">${ic[x.s]}</span><span class="k">${x.k}</span><span class="v">${esc(x.v)}${x.u ? `<a class="reqlink" href="${esc(x.u)}" target="_blank" rel="noopener">${x.lt}<span aria-hidden="true"> ↗</span></a>` : ""}</span></li>`).join("");
+  const b = site.bring || {}, also = b.bring_note && squash(b.bring_note) !== squash(site.note) ? `<p class="reqalso">${esc(b.bring_note)}</p>` : "";
+  return `<section class="sec"><h3>Requirements</h3><ul class="req">${rows}${unk.length ? `<li class="unk"><span class="ic" aria-hidden="true">?</span><span class="k">Not posted</span><span class="v">${unk.join(", ")}. Ask when you call.</span></li>` : ""}</ul>${also}</section>`;
+}
+const factsHTML = rows =>`<dl class="facts">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+// Weekly hours, built from the structured schedule (pipeline/02), so riders scan a day instead of reading the pasted listing.
+const ORD = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th", "-1": "last" };
+function spanTxt(o, c) {
+  const a = fmt(o).replace(":00 ", " "), b = fmt(c).replace(":00 ", " ");
+  return a.slice(-2) === b.slice(-2) ? `${a.slice(0, -3)}–${b}` : `${a}–${b}`;
+}
+function weekQual(e, d) {
+  const day = DAYS[d].slice(0, 3);
+  if (e.rule === "after3rdThu") return `Only the ${day} after the 3rd Thursday`;
+  if (!e.weeks) return "";
+  const w = [...e.weeks].sort((a, b) => (a < 0 ? 9 : a) - (b < 0 ? 9 : b));
+  if (w.join() === "1,2,3,4") return `Not on a 5th ${day}`;
+  return `${w.map(n => ORD[n]).join(" & ")} ${day} of the month only`;
+}
+function weekHTML(site) {
+  const kinds = new Set(site.sched.map(e => e.kind));
+  const label = e => e.kind === "meal" ? (e.open < H(10, 30) ? "Breakfast" : e.open < H(14) ? "Lunch" : e.open >= H(16, 30) ? "Dinner" : "Meal")
+    : kinds.size > 1 ? (e.kind === "grocery" ? "Groceries" : "Pantry") : "";
+  const tripDate = dateOf(S.day), live = realWindows(site, tripDate, NOFIX).map(w => w[0]);
+  const tag = S.day === new Date().getDay() ? "Today" : tripDate.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const rows = [1, 2, 3, 4, 5, 6, 0].map(d => {
+    const slots = site.sched.filter(e => e.days.includes(d)).sort((a, b) => a.open - b.open);
+    const sel = d === S.day;
+    const body = slots.length ? slots.map(e => {
+      const q = weekQual(e, d), off = sel && (e.weeks || e.rule) && !live.includes(e.open);
+      const sub = [q, e.appt && "By appointment", off && `Not on ${tripDate.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`].filter(Boolean);
+      return `<div class="slot${off ? " off" : ""}"><span class="t">${spanTxt(e.open, e.close)}</span>${label(e) ? `<span class="lab">${label(e)}</span>` : ""}${sub.length ? `<small>${esc(sub.join(" · "))}</small>` : ""}</div>`;
+    }).join("") : `<div class="slot closed">Closed</div>`;
+    return `<div class="wd${sel ? " sel" : ""}${slots.length ? "" : " shut"}"><div class="dn">${DAYS[d].slice(0, 3)}${sel ? `<span class="dtag">${tag}</span>` : ""}</div><div class="ds">${body}</div></div>`;
+  }).join("");
+  return `<div class="week">${rows}</div>`;
+}
+const checkedTxt = site => site.bring && site.bring.verified ? `Checked by phone ${esc(site.bring.verified)}.`
+  : `From ${/food ?gatherers/i.test(site.source) ? "the Food Gatherers food list" : /trinity/i.test(site.source) ? "the Trinity Health resource directory" : site.source.replace(/\s*\(.*\)$/, "")}, copied ${longDate(site.copied)}.${site.last_verified ? ` Checked against the site's own web page and Food Gatherers ${longDate(site.last_verified)}.` : ""} Not yet checked by phone.`;
+const webBtn = site => /^https?:\/\//i.test(site.website || "") ? `<a class="secondary btnlink" href="${esc(site.website)}" target="_blank" rel="noopener">Visit website</a>` : "";
+const callBtn = site => site.phone ? `<a class="secondary btnlink" href="tel:${site.phone.replace(/[^\d]/g, "")}">Call</a>` : "";
+function moreHTML(r) {
+  const btns = [webBtn(r.site), callBtn(r.site)].filter(Boolean);
+  return `<div class="more${enterCls("more-" + r.site.id)}" id="more-${r.site.id}">
+    ${factsHTML(transitRows(tripPlan(r, S.pin, S.day, NOFIX), S.time).concat(infoRows(r.site)))}
+    ${reachable(r) ? "" : `<p class="note">Can't make the trip? Call or text <b>211</b>, or open trip details for delivery and ride options.</p>`}
+    <p class="note">${checkedTxt(r.site)}</p>
+    ${btns.length ? `<div class="btnrow${btns.length < 2 ? " one" : ""}">${btns.join("")}</div>` : ""}
+    <button class="primary moredetails" data-action="site" data-id="${r.site.id}">Trip details<span aria-hidden="true">›</span></button></div>`;
+}
+const fallbackHTML = () => `<section class="sec"><h3>Can't make the trip?</h3><ul class="fall">
+  <li><b>Call or text 211.</b> A specialist can find food near you, 24/7.</li>
+  <li><b>Food delivery</b> for older adults and people who can't leave home: Meals on Wheels (Ann Arbor, Ypsilanti, Saline, Chelsea, Dexter, Milan) and Jewish Family Services food delivery. 211 can connect you.</li>
+  <li><b>Rides:</b> A-Ride for riders with disabilities, and Washtenaw Rides for Older Adults (55+).</li></ul></section>`;
+
+/* ================= Formatting ================= */
+function fmt(m) { m = Math.round(m); let h = Math.floor(m / 60) % 24; const mm = m % 60, ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return `${h}:${String(mm).padStart(2, "0")} ${ap}`; }
+const dur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ""}`;
+const nextTxt = n => !n ? "No upcoming hours listed" : `${n.k === 0 ? "Later today" : n.k === 1 ? "Tomorrow" : n.date ? n.date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : DAYS[n.d]} ${fmt(n.t)}`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function statusPill(r) {
+  switch (r.status) {
+    case "open": return `<span class="pill go">Open when you arrive</span>`;
+    case "tight": return `<span class="pill warn">Closes ${r.win[1] - r.arrive} min after you arrive</span>`;
+    case "early": return `<span class="pill go">Opens ${fmt(r.win[0])}, you'd wait ${r.wait} min</span>`;
+    case "later": return `<span class="pill later">Opens later today, ${fmt(r.win[0])}</span>`;
+    case "closed": return `<span class="pill stop">Closes before you get there</span>`;
+    case "closedtoday": return `<span class="pill stop">Closed today</span>`;
+    case "nobus": return `<span class="pill stop">No bus gets you there now</span>`;
+  }
+}
+// TheRide's route colors; text is white unless that fails contrast, then whichever of white or dark reads better.
+const lum = h => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(h.substr(i, 2), 16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+// Colors come from the GTFS feed: keep only #rrggbb so a bad value can't break out of a style attribute.
+const HEX = c => /^#[0-9a-f]{6}$/i.test(c) ? c : "#5A6B85";
+const RCOL = TR && Object.fromEntries(TR.routes.map(([id, , b, f]) => [id, HEX(b), HEX(f)]).map(([id, bg, fg]) => [id, [bg, contrast(bg, fg) >= 4.5 || contrast(bg, fg) >= contrast(bg, "#0A1B33") ? fg : "#0A1B33"]]));
+const routeChip = id => RCOL && RCOL[id] ? `<span class="route" style="background:${RCOL[id][0]};color:${RCOL[id][1]}">${esc(id)}</span>`
+  : `<span class="route" style="background:${id === "bus" ? "var(--ink);color:var(--paper)" : `var(--r${id})`}">${id === "S" ? "Shuttle" : id === "bus" ? "Bus" : esc(id)}</span>`;
+const railAttr = id => RCOL && RCOL[id] ? `class="rail rc" style="--c:${RCOL[id][0]}"` : `class="rail" ${id ? `style="--c:var(--r${id})"` : ""}`;
+// Holiday and feed-window notes for the day being planned.
+const LEGEND = "Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide.";
+const legendNote = () => TR ? `<p class="note">${LEGEND}</p>` : "";
+const longDate = iso => new Date(iso + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+function dateNote(day) {
+  if (!TR) return "";
+  const dt = dateOf(day), iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+  const msg = TR.flags[iso.replace(/-/g, "")] || (iso > TR.end ? `TheRide's schedule data ends ${longDate(TR.end)}.` : iso < TR.start ? `TheRide's schedule data starts ${longDate(TR.start)}.` : "");
+  return msg ? `<div class="insight">${I.alert}<span>${esc(msg)}</span></div>` : "";
+}
+
+/* ================= State ================= */
+// The app opens at the real day and time, rounded up to the next half hour (the time picker's step).
+const nowSlot = () => {
+  const n = new Date(); let t = Math.ceil((n.getHours() * 60 + n.getMinutes()) / 30) * 30, day = n.getDay();
+  if (t >= 1440) { t -= 1440; day = (day + 1) % 7; }
+  return { day, time: t };
+};
+const S = {
+  screen: "home", pin: [42.2411, -83.6130], pinSet: false, pinLabel: null, ...nowSlot(), whenOpen: false,
+  siteId: null, dir: "there",
+  fixes: { freq: false, hours: false, shuttle: false }, slot: 1, addrQ: "",
+  last: { find: "home", map: "map", about: "about" }, showAll: false, geo: null, more: new Set(),
+};
+const SLOTS = [
+  { d: 2, t: H(10), label: "Tue\n10 AM" }, { d: 2, t: H(17, 30), label: "Tue\n5:30 PM" },
+  { d: 2, t: H(18, 30), label: "Tue\n6:30 PM" }, { d: 6, t: H(11), label: "Sat\n11 AM" },
+];
+const GROUPS = { home: "find", pin: "find", address: "find", results: "find", detail: "find", map: "map", about: "about" };
+const BACK = { pin: "home", address: "home", results: "home", detail: "results" };
+const ROOTS = { find: "home", map: "map", about: "about" };
+const TITLES = { pin: "Drop a pin", address: "Type an address", results: "Food you can reach", detail: "Trip details", map: "The whole county", about: "About" };
+function nearestTown(ll) { let b = null; SITES.forEach(s => { const d = miles(ll, siteLL(s)); if (!b || d < b.d) b = { d, city: s.city }; }); return b ? b.city : "Washtenaw County"; }
+const placeLabel = () => S.pinLabel || `Dropped pin · ${nearestTown(S.pin)}`;
+
+/* ================= Icons ================= */
+const I = {
+  locate: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>`,
+  pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
+  type: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M7 14h10"/></svg>`,
+  food: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.5 10h-13z"/><path d="M8 10l2-6M16 10l-2-6"/></svg>`,
+  race: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>`,
+  map: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>`,
+  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,
+  moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`,
+  info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>`,
+  walk: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.6"/><path d="M10 21l2-6 3 3v3M9 10l3-2 3 3 3 1M12 8l-1 5"/></svg>`,
+  bus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21v-3M16 21v-3"/><circle cx="8.5" cy="14.5" r=".6"/><circle cx="15.5" cy="14.5" r=".6"/></svg>`,
+  arrive: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.5 10h-13zM8 10l2-6M16 10l-2-6"/></svg>`,
+  alert: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>`,
+};
+
+/* ================= Map drawing ================= */
+const reachCache = {};
+function realReach(slot, fx) {
+  const key = `r${slot}-${fx.freq}-${fx.hours}-${fx.shuttle}`;
+  if (reachCache[key]) return reachCache[key];
+  const { d, t } = SLOTS[slot], cells = [], DY = 0.012, DX = 0.016;
+  for (let la = SVC.s; la < SVC.n - 1e-9; la += DY) for (let lo = SVC.w; lo < SVC.e - 1e-9; lo += DX) {
+    const c = [la + DY / 2, lo + DX / 2];
+    if (!SITES.some(st => miles(c, siteLL(st)) <= 1.5)) continue; // skip farmland and parks with no food site nearby
+    cells.push({ s: la, north: la + DY, w: lo, e: lo + DX, n: SITES.filter(st => { const r = evaluate(c, st, d, t, fx, true); return r.win && r.win[0] <= t + 60; }).length });
+  }
+  return reachCache[key] = cells;
+}
+/* ================= Screens ================= */
+const V = {};
+V.home = () => `
+  <section class="hero">
+    <p class="eyebrow">Free food, by bus</p>
+    <h1>Where are you starting from?</h1>
+    <p class="lede">We'll show the free food you can reach by bus while it's still open.</p>
+  </section>
+  <div class="bigbtns">
+    <button class="big" data-action="go" data-to="address"><span class="ico">${I.type}</span><span><b>Type an address</b><small>Street address or intersection</small></span><span class="chev">›</span></button>
+    <button class="big" data-action="go" data-to="pin"><span class="ico">${I.pin}</span><span><b>Drop a pin</b><small>Tap where you are on the map</small></span><span class="chev">›</span></button>
+    <button class="big" data-action="locate"><span class="ico">${I.locate}</span><span><b>Use my location</b><small>Stays on your phone. Never saved.</small></span><span class="chev">›</span></button>
+  </div>
+  ${S.pinSet ? `<div class="where">${I.pin}<div><small>Last search</small><b>${esc(placeLabel())}</b></div><button class="chipbtn" data-action="go" data-to="results" style="margin-left:auto">Open</button></div>` : ""}
+  <p class="note">Need food right now? Call or text <b>211</b> any time.</p>`;
+
+V.pin = () => `
+  <p class="lede">Tap the map where you are, or drag the pin. Squares are free food sites.</p>
+  ${mapSlot("pin")}
+  <div class="where">${I.pin}<div><small>${S.pinTouched ? "Your pin" : "No pin yet"}</small><b>${S.pinTouched ? esc(placeLabel()) : "Tap anywhere on the map"}</b></div></div>
+  <button class="primary" data-action="findpin" ${S.pinTouched ? "" : "disabled"}>Find food from here</button>`;
+
+V.address = () => `
+  <form class="field" id="addrform"><label for="addr">Street address or intersection</label>
+    <div class="searchrow"><div class="inwrap"><input class="input" id="addr" type="search" autocomplete="street-address" enterkeyhint="search" placeholder="e.g. Michigan & Hamilton, Ypsilanti" value="${esc(S.addrQ)}"><button type="button" class="clearx" data-action="clearaddr" data-for="addr" aria-label="Clear" ${S.addrQ ? "" : "hidden"}>${XICON}</button></div>
+    <button class="primary" type="submit">Search</button></div></form>
+  <div class="sugg" id="sugg" ${S.geo ? "" : "hidden"}>${geoHTML()}</div>
+  <p class="note">Searches Washtenaw County addresses with OpenStreetMap. What you type is sent to their search service. Nothing is saved.</p>`;
+const XICON = `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--muted)"/><path d="M7 7l6 6M13 7l-6 6" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/></svg>`;
+function geoHTML() {
+  if (!S.geo) return "";
+  if (S.geo === "busy") return `<p class="note" style="padding:12px 14px">Searching…</p>`;
+  if (S.geo === "error") return `<p class="note" style="padding:12px 14px">Search isn't working right now. Drop a pin instead.</p>`;
+  return S.geo.length ? S.geo.map((g, i) => `<button data-action="geo" data-i="${i}">${I.pin.replace("<svg", '<svg width="18" height="18"')}<span>${esc(g.label)}</span></button>`).join("")
+    : `<p class="note" style="padding:12px 14px">No match in Washtenaw County. Try a nearby address or landmark, or drop a pin.</p>`;
+}
+// Intersections first, from TheRide's own stop names ("Packard & Platt"): instant, offline, and it spares
+// OpenStreetMap a roomful of identical searches. Nominatim can't read "A & B", so it's the fallback.
+const SUFX = /\b(street|st|avenue|ave|av|road|rd|drive|dr|boulevard|blvd|parkway|pkwy|trail|trl|tr|court|ct|lane|ln|place|pl|highway|hwy)\b\.?/g;
+const street = x => x.toLowerCase().replace(/\(\d+\)/g, "").replace(/^(eb|wb|nb|sb|[nsew]-)\s+/, "").replace(SUFX, "")
+  .replace(/^(n|s|e|w|north|south|east|west)\s+/, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const CROSS = /\s+(?:&|and|at|@|\/|x)\s+/i;
+const STOPX = TR ? TR.stops.n.map((n, i) => { const [a, b] = n.split(/ & | at /); return b ? { i, a: street(a), b: street(b) } : null; }).filter(Boolean) : [];
+const sameSt = (x, y) => x && y && (x === y || (x.length > 3 && y.length > 3 && (x.startsWith(y + " ") || y.startsWith(x + " "))));
+function localCross(q) {
+  const [a0, b0] = q.split(",")[0].split(CROSS); if (!b0) return [];
+  const a = street(a0), b = street(b0), hits = STOPX.filter(x => (sameSt(x.a, a) && sameSt(x.b, b)) || (sameSt(x.a, b) && sameSt(x.b, a)));
+  const groups = [];  // a corner has a stop on each side; group stops within a few blocks
+  hits.forEach(h => { const ll = [TR.stops.la[h.i] / 1e5, TR.stops.lo[h.i] / 1e5], g = groups.find(g => miles(g.ll, ll) < 0.3);
+    if (g) g.all.push(ll); else groups.push({ ll, all: [ll] }); });
+  return groups.map(g => { const ll = [0, 1].map(k => g.all.reduce((s, p) => s + p[k], 0) / g.all.length);
+    return { ll, label: `${a0.trim()} & ${b0.trim()} · ${nearestTown(ll)}` }; });
+}
+// Nominatim fallback for corners with no bus stop: fetch both streets' lines and find where they meet.
+const nomi = (q, more = "") => fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=us&bounded=1&viewbox=${COUNTY.w},${COUNTY.n},${COUNTY.e},${COUNTY.s}${more}${q ? "&q=" + encodeURIComponent(q) : ""}`, { headers: { Accept: "application/json" } }).then(r => r.json());
+async function osmCross(q) {
+  const [st, city] = q.split(/,\s*/), [a, b] = st.split(CROSS); if (!b) return [];
+  const pts = js => js.flatMap(g => { const c = g.geojson || {}; return c.type === "LineString" ? c.coordinates : c.type === "MultiLineString" ? c.coordinates.flat() : []; }).map(([lo, la]) => [la, lo]);
+  const look = x => `&limit=40&polygon_geojson=1&layer=address&state=Michigan${city ? "&city=" + encodeURIComponent(city) : ""}&street=${encodeURIComponent(street(x))}`;
+  const [A, B] = await Promise.all([a, b].map(x => nomi("", look(x)).then(pts)));
+  let best = null;
+  for (const p of A) for (const r of B) { const d = miles(p, r); if (!best || d < best.d) best = { d, ll: p }; }
+  return best && best.d < 0.05 ? [{ ll: best.ll, label: `${a.trim()} & ${b.trim()} · ${nearestTown(best.ll)}` }] : [];
+}
+// One line per place: "410 E William St, Ann Arbor". OSM's display_name leads with neighborhoods ("Germantown",
+// "Historic Southside"), so build the label from the address parts and use the city. Same label twice = one entry.
+const ABBR = { North: "N", South: "S", East: "E", West: "W", Street: "St", Avenue: "Ave", Road: "Rd", Drive: "Dr", Boulevard: "Blvd", Court: "Ct", Lane: "Ln", Place: "Pl", Trail: "Trl", Parkway: "Pkwy", Highway: "Hwy" };
+const abbr = x => x.split(" ").map(w => ABBR[w] || w).join(" ");
+function geoLabel(g) {
+  const a = g.address || {}, town = a.city || a.town || a.village || a.hamlet || (a.township || "").replace(/ Township$/, " Twp") || nearestTown([+g.lat, +g.lon]);
+  const road = a.road ? abbr(a.road) : "", num = a.house_number ? a.house_number.split(/[;,]/)[0] : "";
+  const head = num && road ? `${num} ${road}` : road || g.name || g.display_name.split(", ")[0];
+  const name = g.name && !/^\d/.test(g.name) && g.name !== a.road ? g.name : "";
+  return [name && !num ? name : "", head, town].filter((x, i, arr) => x && arr.indexOf(x) === i).join(", ");
+}
+async function geoLookup(q) {
+  const js = await nomi(q, "&limit=6&addressdetails=1"), seen = new Set();
+  let out = js.map(g => ({ ll: [+g.lat, +g.lon], label: geoLabel(g) })).filter(g => !seen.has(g.label) && seen.add(g.label));
+  if (!out.length && CROSS.test(q)) out = await osmCross(q);
+  return out;
+}
+async function geoSearch(q) {
+  S.addrQ = q; document.getElementById("sugg").hidden = false;
+  const local = localCross(q);
+  S.geo = local.length ? local : "busy"; document.getElementById("sugg").innerHTML = geoHTML();
+  if (local.length) return;
+  try {
+    S.geo = await geoLookup(q);
+  } catch { S.geo = "error"; }
+  const el = document.getElementById("sugg"); if (el) el.innerHTML = geoHTML();
+}
+function timeOptions(sel) {
+  const ts = []; for (let m = H(6); m <= H(23, 30); m += 30) ts.push(m);
+  if (!ts.includes(sel)) { ts.push(sel); ts.sort((a, b) => a - b); }
+  return ts.map(m => `<option value="${m}" ${m === sel ? "selected" : ""}>${fmt(m)}</option>`).join("");
+}
+V.results = () => {
+  const rs = rankAll(S.pin, S.day, S.time, NOFIX);
+  const ok = rs.filter(reachable), later = rs.filter(r => GROUP[r.status] === 1), closest = rs.find(r => r.closest);
+  let summary;
+  summary = `<div class="herostat"><span class="lbl">You can reach</span><div class="num">${ok.length}<small>place${ok.length === 1 ? "" : "s"}</small></div><p class="sub">open when you'd arrive, by bus</p></div>${!reachable(closest) ? `<div class="insight">${I.alert}<span>Closest site won't be open by then</span><span class="m">${closest.dist.toFixed(1)} mi</span></div>` : ""}`;
+  let empty = "";
+  if (!ok.length) {
+    const nexts = rs.filter(r => r.next || r.win).map(r => ({ r, n: r.win ? { k: 0, d: S.day, t: r.win[0] } : r.next })).filter(x => x.n).sort((a, b) => a.n.k - b.n.k || a.n.t - b.n.t);
+    const first = nexts.slice(0, 15).find(x => { const p = tripPlan(x.r, S.pin, S.day, NOFIX); return p && p.leave; });
+    empty = `<div class="empty"><h3>Nothing you can reach is open ${S.time >= H(17) ? "tonight" : "right now"}.</h3>
+      ${first ? `<p>Next option: <b>${esc(first.r.site.name)}</b>, ${nextTxt(first.n)}.</p>` : ""}
+      <p>Hungry now? Call or text <b>211</b>. A specialist can find food tonight, 24/7.</p>
+      <button class="secondary" data-action="tomorrow">Show tomorrow morning</button></div>`;
+  }
+  return `
+  <div class="ctx">
+    <div class="ctxrow"><span class="k">From</span><span class="v">${esc(placeLabel())}</span><button class="chipbtn" data-action="go" data-to="address">Change</button></div>
+    <div class="ctxrow"><span class="k">Leaving</span><span class="v">${DAYS[S.day].slice(0, 3)} ${fmt(S.time)}</span><button class="chipbtn" data-action="when">${S.whenOpen ? "Done" : "Change"}</button></div>
+    ${S.whenOpen ? `<div class="whenpanel${enterCls("when")}">
+      <select id="sel-day" aria-label="Day">${DAYS.map((d, i) => `<option value="${i}" ${i === S.day ? "selected" : ""}>${d}</option>`).join("")}</select>
+      <select id="sel-time" aria-label="Time">${timeOptions(S.time)}</select>
+      <div class="row2"><button class="linkbtn" data-action="now">Back to now</button></div></div>` : ""}
+  </div>
+  ${summary}
+  ${dateNote(S.day)}
+  ${mapSlot("results")}
+  ${empty}
+  <div class="list">
+    ${(S.showAll ? rs : rs.filter(r => GROUP[r.status] < 2).concat(rs.filter(r => GROUP[r.status] === 2).slice(0, 5))).map((r, i) => {
+      const n = ok.indexOf(r), open = S.more.has(r.site.id);
+      return `<div class="card ${reachable(r) || GROUP[r.status] === 1 ? "" : "dim"}"><button class="cardmain" data-action="site" data-id="${r.site.id}">
+        <div class="cardtop"><span class="rank ${n < 0 ? "x" : ""}">${n < 0 ? "–" : n + 1}</span><div style="min-width:0;flex:1"><h3>${esc(r.site.name)}</h3>
+          <div class="meta"><span>${r.site.type}</span><span>${r.dist.toFixed(2).replace(/0$/, "")} mi away</span>${r.closest ? `<span class="tag closest">Closest</span>` : ""}${r.site.flag ? `<span class="tag">${r.site.flag}</span>` : ""}${r.site.door && r.site.door.who && r.site.door.who.tag ? `<span class="tag stop">${esc(r.site.door.who.tag)}</span>` : ""}${r.win && r.win[2] ? `<span class="tag warn">By appointment</span>` : ""}</div></div></div>
+        ${statusPill(r)}
+        ${r.trip && GROUP[r.status] < 2 ? `<div class="tripline">${r.trip.leave > S.time ? `<span>Leave</span><span class="t">${fmt(r.trip.leave)}</span><span>·</span>` : ""}<span>Arrive</span><span class="t">${fmt(r.arrive)}</span><span>·</span><span>${dur(r.trip.total)}</span>${r.trip.routes.length ? "<span>·</span>" + r.trip.routes.map(routeChip).join("") : `<span>·</span><span>walk</span>`}${r.trip.transfers ? `<span class="tag">${r.trip.transfers} transfer${r.trip.transfers > 1 ? "s" : ""}</span>` : ""}</div>` : ""}
+        ${GROUP[r.status] === 2 ? `<div class="meta"><span>Next open: ${nextTxt(r.next)}</span></div>` : ""}
+      </button>
+      ${GROUP[r.status] < 2 ? answersHTML(r) : ""}
+      <button class="moretog" data-action="more" data-id="${r.site.id}" aria-expanded="${open}" aria-controls="more-${r.site.id}">More info<span class="chev" aria-hidden="true">›</span></button>
+      ${open ? moreHTML(r) : ""}</div>`; }).join("")}
+  </div>
+  ${!S.showAll && rs.filter(r => GROUP[r.status] === 2).length > 5 ? `<button class="secondary" data-action="showall">Show all ${rs.length} sites</button>` : ""}
+  <p class="note">This list of ${SITES.length} places is still being checked and may be missing some. Call 211 for more.</p>
+  <p class="note">${TR ? "Trips follow TheRide's published schedule, not live bus times. Walks are estimates. Always call before you go." : "Trip times are rough estimates until we add TheRide's real schedules. Always call before you go."}</p>${legendNote()}`;
+};
+
+// The way home and what to bring, on the card itself: is there a bus home, and what to bring.
+const homeCache = {};
+function cardHome(r) {
+  if (!r.trip || !r.win) return null;
+  const k = [S.pin, homeLL(), S.day, S.time, r.site.id].join("|");
+  if (!(k in homeCache)) { const dep = Math.max(r.arrive, r.win[0]) + VISIT; homeCache[k] = { dep, trip: homeTrip(r.site, homeLL(), S.day, dep, NOFIX) }; }
+  return homeCache[k];
+}
+function answersHTML(r) {
+  const h = cardHome(r);
+  return `<div class="answers">
+    ${h ? `<button class="ansrow homerow" data-action="sitehome" data-id="${r.site.id}" aria-label="Way home: ${h.trip ? `home by ${fmt(h.trip.arrive)}` : "no bus back"}. Show the trip home."><span class="dt">Way home</span><span class="dd">${h.trip ? `Yes, home by <span class="t">${fmt(h.trip.arrive)}</span>` : `<span class="warnx">No bus back</span>`}</span><span class="chev" aria-hidden="true">›</span></button>` : ""}
+    <div class="ansrow"><span class="dt">Bring</span><span class="dd">${esc(bringShort(r.site))}${r.site.bring && r.site.bring.bring_note ? ` <span class="muted">· more inside</span>` : ""}</span></div></div>`;
+}
+// The last bus home from a site that night: the latest you can leave and still ride home (not a walk).
+const backCache = {};
+function lastBack(site, h) {
+  if (!h || !h.trip || !h.trip.routes.length) return null;
+  const k = [homeLL(), S.day, site.id, h.dep].join("|");
+  if (k in backCache) return backCache[k];
+  let best = null;
+  if (TR) {
+    const t = NET.leaveBest(siteLL(site), { lat: homeLL()[0], lon: homeLL()[1] }, dateOf(S.day), H(28), NOFIX.freq, h.dep);
+    const tr = t != null && homeTrip(site, homeLL(), S.day, t, NOFIX);
+    if (tr && tr.routes.length) best = tr;
+    else for (let u = (t ?? h.dep) - 5; u >= h.dep; u -= 5) { const x = homeTrip(site, homeLL(), S.day, u, NOFIX); if (x && x.routes.length) { best = x; break; } }
+  } else for (let u = h.dep; u <= H(26); u += 5) { const x = homeTrip(site, homeLL(), S.day, u, NOFIX); if (!x) break; if (x.routes.length) best = x; }
+  if (best && best.leave < h.trip.leave) best = h.trip;
+  return backCache[k] = best;
+}
+
+// Glass layout pieces: one hero number, a trip flow strip, and bento tiles.
+const split = m => { const [a, b] = fmt(m).split(" "); return `${a}<small>${b}</small>`; };
+function tripHero(r) {
+  const spare = r.win ? r.win[1] - r.arrive : null;
+  const sub = r.status === "early" ? `Opens ${fmt(r.win[0])}, a ${r.wait} min wait`
+    : r.status === "later" ? `Opens later, at ${fmt(r.win[0])}`
+    : r.status === "closedtoday" ? "Closed today"
+    : spare > 0 ? `<b>${dur(spare)}</b> before it closes` : "Closes before you get there";
+  return `<div class="herostat"><span class="lbl">Arrive</span><div class="num">${split(r.arrive)}</div><p class="sub">${sub} · ${dur(r.trip.total)} trip</p></div>`;
+}
+function flowHTML(trip, end = "Arrive") {
+  const sum = k => trip.legs.filter(l => l.k === k).reduce((a, l) => a + l.min, 0);
+  const ride = trip.routes.includes("S") ? "Shuttle" : !TR ? (trip.routes.length > 1 ? "2 buses" : "Bus") : `Route ${trip.routes.join(" + ")}`;
+  const steps = [[I.walk, sum("walk"), "Walk"], [I.race, sum("wait"), "Wait"], [I.bus, sum("ride"), ride]].filter(x => x[1] > 0)
+    .map(([ic, m, l]) => `<div class="fs"><span class="fi">${ic}</span><b>${m} min</b><small>${l}</small></div>`);
+  steps.push(`<div class="fs"><span class="fi">${I.arrive}</span><b>${fmt(trip.arrive)}</b><small>${end}</small></div>`);
+  return `<div class="flow" aria-label="Trip summary">${steps.join(`<span class="fa" aria-hidden="true">→</span>`)}</div>`;
+}
+function legsHTML(trip, end) {
+  let t = trip.leave != null ? trip.leave : S.time;
+  return trip.legs.map(l => { const row = `<div class="leg ${l.k}"><span class="lt">${fmt(t)}</span><span ${railAttr(l.route)}></span><div class="lx">${l.route ? routeChip(l.route) + " " : ""}${esc(l.text)}<small>${l.k === "wait" ? "Wait " : ""}${l.min} min${l.sub ? " · " + esc(l.sub) : ""}</small></div></div>`; t += l.min; return row; }).join("")
+    + `<div class="leg end"><span class="lt">${fmt(t)}</span><span class="rail"></span><div class="lx">${end}</div></div>`;
+}
+const swapCls = () => S.enter === "dir" ? ` swap ${S.dir === "back" ? "fwd" : "rev"}` : "";
+const dirSeg = () => `<div class="seg dirseg${S.dir === "back" ? " back" : ""}"${S.enter === "dir" ? ` data-from="${S.dir === "back" ? "there" : "back"}"` : ""} role="group" aria-label="Which way"><span class="dirpill" aria-hidden="true"></span>${[["there", "Getting there"], ["back", "Getting home"]].map(([k, l]) => `<button data-action="dir" data-d="${k}" data-f="dir-${k}" aria-pressed="${S.dir === k}">${l}</button>`).join("")}</div>`;
+// "Getting home": leave the site after the visit, ride back to where you started.
+function homePickHTML() {
+  const row = `<div class="row"><span class="k">Going to</span><span class="v">${esc(S.homeTo ? S.homeTo.label : "Where you started")}</span><button class="chipbtn" data-action="homeedit">${S.homeEdit ? "Cancel" : "Change"}</button></div>`;
+  if (!S.homeEdit) return `<div class="homepick">${row}</div>`;
+  const list = !S.homeGeo ? "" : S.homeGeo === "busy" ? `<p class="note" style="padding:12px 14px">Searching…</p>` : S.homeGeo === "error" ? `<p class="note" style="padding:12px 14px">Search isn't working right now.</p>`
+    : S.homeGeo.length ? S.homeGeo.map((g, i) => `<button data-action="homegeo" data-i="${i}">${I.pin.replace("<svg", '<svg width="18" height="18"')}<span>${esc(g.label)}</span></button>`).join("") : `<p class="note" style="padding:12px 14px">No match in Washtenaw County.</p>`;
+  return `<div class="homepick">${row}
+    <form id="homeform" class="searchrow"><div class="inwrap"><input class="input" id="homeaddr" type="search" enterkeyhint="search" placeholder="Street address or intersection" aria-label="Home address" value="${esc(S.homeQ || "")}"><button type="button" class="clearx" data-action="clearaddr" data-for="homeaddr" aria-label="Clear" ${S.homeQ ? "" : "hidden"}>${XICON}</button></div><button class="primary" type="submit">Search</button></form>
+    <div class="sugg" id="homesugg">${list}</div>
+    ${S.homeTo ? `<button class="linkbtn" data-action="homereset">Use where I started</button>` : ""}</div>`;
+}
+function backHTML(r, site, h) {
+  const tile = (k, v, cls = "") => `<div class="tile ${cls}"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  const call = site.phone ? `<a class="secondary btnlink" href="tel:${site.phone.replace(/[^\d]/g, "")}">Call first</a>` : `<span class="secondary btnlink" style="opacity:.5">No phone listed</span>`;
+  const dirs = `<a class="primary btnlink" href="https://www.google.com/maps/dir/?api=1&origin=${site.lat},${site.lon}&destination=${homeLL()[0]},${homeLL()[1]}&travelmode=transit" target="_blank" rel="noopener">Directions home</a>`;
+  if (!h.trip) return `${homePickHTML()}<div class="empty nobus"><h3>No bus back.</h3><p>Leaving here at ${fmt(h.dep)}, after a ${VISIT}-minute visit, there's no bus home tonight. Set up a ride home before you go.</p></div>
+    <div class="btnrow">${dirs}${call}</div>${fallbackHTML()}`;
+  const last = lastBack(site, h), walk = !h.trip.routes.length;
+  return `${homePickHTML()}<div class="herostat"><span class="lbl">Home by</span><div class="num">${split(h.trip.arrive)}</div><p class="sub">Leave here <b>${fmt(h.trip.leave)}</b> · ${dur(h.trip.total)} trip</p></div>
+    ${flowHTML(h.trip, "Home")}
+    <div class="bento">
+      ${tile("Arrive there", split(r.arrive))}
+      ${walk ? tile("Walk home", `${h.trip.total}<small>min</small>`) : tile("Last bus back", last ? split(last.leave) : "—")}
+    </div>
+    <div class="btnrow">${dirs}${call}</div>
+    <section class="sec"><h3>Step by step home</h3><div class="legs">${legsHTML(h.trip, `<b>Home</b> ${esc(homeName())}`)}</div></section>`;
+}
+function bentoHTML(r) {
+  const p = tripPlan(r, S.pin, S.day, NOFIX), late = p && p.leave && p.today && p.leave.t < S.time;
+  const tile = (k, v, cls = "") => `<div class="tile ${cls}"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  return `<div class="bento">
+    ${tile(`Leave by${p && p.when ? " · " + p.when : ""}`, p && p.leave ? (late ? "Now" : split(p.leave.t)) : "—")}
+    ${(h => h ? tile("Home by", h.trip ? split(h.trip.arrive) : "No bus back", h.trip ? "" : "bad") : tile("Home by", p && p.home ? split(p.home.arrive) : "No bus back", p && p.leave && !p.home ? "bad" : ""))(cardHome(r))}
+    ${tile("Closes", r.win ? split(r.win[1]) : "—")}
+    ${tile("Distance", `${r.dist.toFixed(1)}<small>mi</small>`)}
+  </div>`;
+}
+
+V.detail = () => {
+  const site = SITES.find(s => s.id === S.siteId);
+  const r = evaluate(S.pin, site, S.day, S.time, NOFIX);
+  const h = r.trip ? cardHome(r) : null, back = !!h && S.dir === "back";
+  return `
+  <div class="dhead"><p class="eyebrow">${esc(kindTxt(site))}</p><h1>${esc(site.name)}</h1>
+    <div class="meta"><span>${esc(`${site.address}, ${site.city}`)}</span><span>${r.dist.toFixed(2).replace(/0$/, "")} mi away</span></div></div>
+  ${statusPill(r)}
+  ${reqHTML(site)}
+  ${dateNote(S.day)}
+  ${h ? dirSeg() : ""}
+  ${back ? `<div class="dirbody${swapCls()}">${backHTML(r, site, h)}</div>` : `<div class="dirbody${swapCls()}">
+  ${r.trip ? `${tripHero(r)}${flowHTML(r.trip)}${bentoHTML(r)}` : `<div class="empty"><h3>No bus trip right now.</h3><p>Next open: ${nextTxt(r.next)}</p></div>`}
+  <div class="btnrow">
+    <a class="primary btnlink" href="https://www.google.com/maps/dir/?api=1&destination=${site.lat},${site.lon}&travelmode=transit" target="_blank" rel="noopener">Get directions</a>
+    ${site.phone ? `<a class="secondary btnlink" href="tel:${site.phone.replace(/[^\d]/g, "")}">Call first</a>` : `<span class="secondary btnlink" style="opacity:.5">No phone listed</span>`}
+  </div></div>`}
+  ${r.trip ? "" : `<section class="sec"><h3>Getting there and back</h3>${factsHTML(transitRows(tripPlan(r, S.pin, S.day, NOFIX), S.time))}</section>`}
+  ${reachable(r) ? "" : fallbackHTML()}
+  <section class="sec"><h3>Hours</h3>${weekHTML(site)}
+    <p class="note" style="margin-top:8px">Holiday hours may differ. Call before you go.</p></section>
+  <section class="sec"><h3>About this place</h3>${factsHTML([
+      ...infoRows(site).filter(([k]) => !["Bring", "Area", "Appointment", "Visits", "Also"].includes(k)),
+      site.phone && ["Phone", `<span class="t">${esc(site.phone)}</span>`],
+    ].filter(Boolean))}
+    ${webBtn(site) ? `<div style="margin-top:12px">${webBtn(site)}</div>` : ""}</section>
+  ${r.trip && !back ? `<section class="sec"><h3>Step by step</h3><div class="legs">${legsHTML(r.trip, `<b>Arrive</b> at ${esc(site.name)}`)}</div></section>` : ""}
+  <section class="sec fine">
+    ${r.trip ? `<p class="note">"Leave by" gets you there ${SPARE} min before closing. "Home by" assumes a ${VISIT}-minute visit.${TR ? " Trips follow TheRide's published schedule, not live bus times. Walks are estimates." : " All trip times are estimates."}</p>` : ""}
+    <p class="note">${checkedTxt(site)}</p>
+    ${site.hours_text ? `<details class="srcd"><summary>Hours as published</summary><p class="srctext">${esc(site.hours_text)}</p></details>` : ""}
+    ${legendNote()}
+  </section>
+  ${reachable(r) && !(back && !h.trip) ? fallbackHTML() : ""}`;
+};
+
+function fixesHTML() {
+  const F = [
+    { k: "freq", b: "More frequent buses", s: TR ? "Hypothetical: what if every route ran every 15 min, 6 AM to 11 PM" : "Every 15 min, 6 AM to 11 PM, 7 days a week" },
+    { k: "hours", b: "Later pantry hours", s: "Evening hours run until 8 PM" },
+    { k: "shuttle", b: "Community shuttle", s: "Door to door, weekdays 9 AM to 8 PM" },
+  ];
+  return `<div class="fixes">${F.map(f => `<button class="fix" role="switch" aria-checked="${S.fixes[f.k]}" data-action="fix" data-k="${f.k}"><b>${f.b}</b><small>${f.s}</small><span class="switch"></span></button>`).join("")}</div>`;
+}
+V.map = () => {
+  const flat = realReach(S.slot, S.fixes).map(c => c.n), zero = flat.filter(n => n === 0).length;
+  return `
+  <section class="hero"><p class="eyebrow">Reachability</p><h1 style="font-size:24px">Where can you reach free food by bus while it's open?</h1></section>
+  <div class="seg" role="group" aria-label="Day and time">${SLOTS.map((s, i) => `<button data-action="slot" data-i="${i}" aria-pressed="${i === S.slot}">${s.label.replace("\n", "<br>")}</button>`).join("")}</div>
+  <div class="herostat"><span class="lbl">Cut off at ${SLOTS[S.slot].label.replace("\n", " ")}</span><div class="num">${zero}<small>of ${flat.length} areas</small></div><p class="sub">can't reach any free food by bus while it's open</p></div>
+  ${mapSlot("reach")}
+  <div class="legend"><span><i style="background:color-mix(in srgb, var(--stop) 30%, var(--land))"></i>None</span><span><i style="background:color-mix(in srgb, var(--reach) 16%, var(--land))"></i>1</span><span><i style="background:color-mix(in srgb, var(--reach) 34%, var(--land))"></i>2</span><span><i style="background:color-mix(in srgb, var(--reach) 55%, var(--land))"></i>3+ sites</span></div>
+  <section class="sec"><h3>What if…</h3>${fixesHTML()}</section>
+  <p class="note">${TR ? "Real food sites and TheRide's published schedule, for the Ann Arbor–Ypsilanti bus area. Each area is tested from its center. Shaded by how many sites are open an hour or less after you'd arrive. Schedule-based, not live." : "Real food sites and estimated bus trips, for the Ann Arbor–Ypsilanti bus area."}</p>${legendNote()}`;
+};
+
+V.about = () => `
+  <div class="prose">
+    <p class="eyebrow">About</p>
+    <h1 style="font-size:24px">Free food you can reach by bus.</h1>
+    <p>Last Stop shows free food in Washtenaw County that you can actually get to by bus while it's still open. It started as a student project at the University of Michigan School of Social Work.</p>
+    <h3>Appearance</h3>
+    <div class="seg" style="grid-template-columns: repeat(3, 1fr)" role="group" aria-label="Appearance">${[["auto", "Match phone"], ["light", "Light"], ["dark", "Dark"]].map(([k, l]) => `<button data-action="themeset" data-k="${k}" aria-pressed="${themePref() === k}">${l}</button>`).join("")}</div>
+    <h3>How it works</h3>
+    <ul><li>Bus schedules come from TheRide's public schedule data.</li><li>Food sites and hours come from the Food Gatherers food list and the Trinity Health resource directory. Hours and rules change. Call ahead when you can.</li><li>${TR ? "Trips are worked out on your phone from TheRide's timetable, so there's no server and your location never leaves it." : "Trips are estimated on your phone, so there's no server and your location never leaves it."}</li><li>Directions hand off to Google or Apple Maps for live times.</li></ul>
+    <h3>Limits</h3>
+    <ul><li>Site list and bus schedules are a snapshot from December 2026, so some details may be out of date.</li><li>${TR ? "Trips follow TheRide's published schedule, not live bus times. Walks are estimates: straight-line distance plus 25%, at 3 mph." : "Trip times are schedule estimates, not live arrivals."}</li><li>Hours change. Always call first.</li><li>The food list isn't complete yet. We're still adding and checking places.</li></ul>
+    <h3>Privacy</h3><p>Your location stays on your phone. We don't collect, store, or send it anywhere. Map images load from OpenFreeMap, and typed addresses are looked up with OpenStreetMap.</p>
+    <h3>AI use</h3><p>Code was written with AI help (Claude). The food-site research and checking were done by people.</p>
+    <p class="req">${TR ? LEGEND + " " : ""}Not affiliated with TheRide or Food Gatherers.</p>
+    <p class="req">Food sites and hours come from the Food Gatherers food list and the Trinity Health resource directory (copied Oct 28, 2026), plus sites added from Food Gatherers and FedUp on Nov 22, 2026. The list has ${SITES.length} sites. It is still being checked and may be missing places. Call 211 for the full picture. ${TR ? `Bus schedules: TheRide schedule feed ${esc(TR.v)}, downloaded ${longDate(TR.fetched)}.` : "Trip times are rough estimates until TheRide's schedules are added."} Map © OpenStreetMap contributors, OpenFreeMap.</p>
+  </div>`;
+
+/* ================= Real map (MapLibre + OpenFreeMap) =================
+   One map instance is kept alive and moved into whichever screen shows a map. */
+let MAP = null, mapEl = null, mapReady = false, mapMode = null, markers = [], pinMarker = null, lastFit = "";
+const mapSlot = mode => `<div class="mapslot ${mode}" data-mode="${mode}"><div class="mapfallback note">Loading map…</div></div>`;
+const darkUI = () => document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+const themePref = () => document.documentElement.dataset.theme || "auto";
+const mapStyleUrl = () => "https://tiles.openfreemap.org/styles/positron"; // one light street map in both themes: the dark style hid streets and parks
+// The phone's status bar and browser chrome follow the app's theme (the toggle overrides the OS setting).
+function syncChrome() { let m = document.querySelector('meta[name="theme-color"]'); if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); } m.content = darkUI() ? "#03060D" : "#F1F5FB"; }
+function setTheme(pref) {
+  const root = document.documentElement;
+  root.classList.add("theming"); setTimeout(() => root.classList.remove("theming"), 350);
+  if (pref === "auto") delete root.dataset.theme; else root.dataset.theme = pref;
+  try { pref === "auto" ? localStorage.removeItem("ls-theme") : localStorage.setItem("ls-theme", pref); } catch {}
+  syncChrome(); render();
+}
+try { const t = localStorage.getItem("ls-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+syncChrome();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (themePref() === "auto") { syncChrome(); render(); } });
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function mountMap() {
+  const slot = document.querySelector(".mapslot"); if (!slot) return;
+  if (!window.maplibregl) { slot.querySelector(".mapfallback").textContent = "The map couldn't load. Everything else still works."; return; }
+  if (!MAP) {
+    mapEl = document.createElement("div"); mapEl.className = "realmap"; slot.appendChild(mapEl);
+    MAP = new maplibregl.Map({ container: mapEl, style: mapStyleUrl(),
+      bounds: [[SVC.w, SVC.s], [SVC.e, SVC.n]], cooperativeGestures: true, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
+    MAP.touchZoomRotate.disableRotation();
+    MAP.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    MAP.on("load", () => { mapReady = true; updateMap(); });
+    MAP.on("click", e => { if (mapMode === "pin") { S.pin = [e.lngLat.lat, e.lngLat.lng]; S.pinTouched = true; S.pinLabel = null; render(); } });
+  } else { slot.appendChild(mapEl); MAP.resize(); }
+  slot.querySelector(".mapfallback")?.remove();
+  mapMode = slot.dataset.mode; if (mapReady) updateMap();
+}
+function marker(cls, txt, ll, onClick, title) {
+  const el = document.createElement("div"); el.className = "mk " + cls; el.textContent = txt || ""; if (title) el.title = title;
+  if (onClick) el.addEventListener("click", ev => { ev.stopPropagation(); onClick(); });
+  markers.push(new maplibregl.Marker({ element: el }).setLngLat([ll[1], ll[0]]).addTo(MAP));
+}
+function updateMap() {
+  markers.forEach(m => m.remove()); markers = [];
+  if (pinMarker) { pinMarker.remove(); pinMarker = null; }
+  const showReach = mapMode === "reach";
+  if (MAP.getLayer("reach")) MAP.setLayoutProperty("reach", "visibility", showReach ? "visible" : "none");
+  const openSite = id => { S.siteId = id; go("detail"); };
+  if (mapMode === "results") {
+    const rs = rankAll(S.pin, S.day, S.time, NOFIX); let n = 0;
+    rs.slice().reverse().forEach(r => { if (GROUP[r.status] === 2) marker("stop", "", siteLL(r.site), () => openSite(r.site.id), r.site.name); });
+    rs.forEach(r => { if (GROUP[r.status] === 1) marker("later", "", siteLL(r.site), () => openSite(r.site.id), r.site.name); });
+    rs.forEach(r => { if (reachable(r)) marker("go", ++n, siteLL(r.site), () => openSite(r.site.id), r.site.name); });
+    const key = `${S.pin}|${S.day}|${S.time}`;
+    if (key !== lastFit) {
+      lastFit = key;
+      const pts = [S.pin, ...rs.filter(reachable).slice(0, 4).map(r => siteLL(r.site)), ...rs.slice().sort((a, b) => a.dist - b.dist).slice(0, 2).map(r => siteLL(r.site))];
+      const b = new maplibregl.LngLatBounds(); pts.forEach(p => b.extend([p[1], p[0]]));
+      MAP.fitBounds(b, { padding: 40, maxZoom: 15, duration: 0 });
+    }
+  } else if (mapMode === "pin" || showReach) {
+    SITES.forEach(st => marker("neutral", "", siteLL(st), showReach ? () => openSite(st.id) : null, st.name));
+    if (mapMode === "pin" && lastFit !== "pin") { lastFit = "pin"; S.pinTouched ? MAP.jumpTo({ center: [S.pin[1], S.pin[0]], zoom: 13 }) : MAP.fitBounds([[SVC.w, SVC.s], [SVC.e, SVC.n]], { padding: 10, duration: 0 }); }
+    if (showReach) { lastFit = "reach"; MAP.fitBounds([[SVC.w, SVC.s], [SVC.e, SVC.n]], { padding: 6, duration: 0 }); drawReach(); }
+  }
+  if ((mapMode === "pin" && S.pinTouched) || mapMode === "results") {
+    pinMarker = new maplibregl.Marker({ color: "#F4B400", draggable: true }).setLngLat([S.pin[1], S.pin[0]]).addTo(MAP);
+    pinMarker.on("dragend", () => { const p = pinMarker.getLngLat(); S.pin = [p.lat, p.lng]; S.pinTouched = true; S.pinSet = mapMode === "results" || S.pinSet; S.pinLabel = null; render(); });
+  }
+}
+function drawReach() {
+  const cells = realReach(S.slot, S.fixes);
+  const data = { type: "FeatureCollection", features: cells.map(c => ({ type: "Feature", properties: { n: Math.min(c.n, 3) },
+    geometry: { type: "Polygon", coordinates: [[[c.w, c.s], [c.e, c.s], [c.e, c.north], [c.w, c.north], [c.w, c.s]]] } })) };
+  if (MAP.getSource("reach")) MAP.getSource("reach").setData(data);
+  else {
+    MAP.addSource("reach", { type: "geojson", data });
+    const reach = "#1D5FBF", stop = "#B03A2E"; // light-theme colors, since the map is always light
+    MAP.addLayer({ id: "reach", type: "fill", source: "reach", paint: {
+      "fill-color": ["step", ["get", "n"], stop, 1, reach],
+      "fill-opacity": ["step", ["get", "n"], .38, 1, .18, 2, .34, 3, .52], "fill-outline-color": "rgba(0,0,0,0)" } });
+  }
+}
+
+/* ================= Render ================= */
+const app = document.getElementById("app");
+let toastTimer;
+// S.enter names the one element that should play its entrance on this render (the panel or card the user just opened);
+// re-renders from other taps redraw it without replaying the motion.
+const enterCls = key => S.enter === key ? " entering" : "";
+function render(dir) {
+  const oldToast = document.getElementById("toast"), toastMsg = oldToast && oldToast.classList.contains("on") ? oldToast.textContent : "";
+  const old = document.getElementById("scr"), keepScroll = !dir && old ? old.scrollTop : 0;
+  const g = GROUPS[S.screen], back = BACK[S.screen];
+  const head = S.screen === "home"
+    ? `<div class="brand"><span class="brand-mark">LS</span><b>Last Stop</b></div>`
+    : `${back ? `<button class="back" data-action="go" data-to="${back}">‹ Back</button>` : ""}<h2>${TITLES[S.screen]}</h2>`;
+  const tabs = [["find", "home", "Find food", I.food], ["map", "map", "Map", I.map], ["about", "about", "About", I.info]];
+  app.innerHTML = `
+    <main class="scr ${dir ? "in-" + dir : ""}" id="scr">${V[S.screen]()}</main>
+    <div class="top" id="top">
+      <div class="banner"><span>Based on posted bus schedules</span><span>Need food now? 211</span></div>
+      <div class="bar">${head}<button class="iconbtn" data-action="theme" aria-label="${darkUI() ? "Switch to light mode" : "Switch to dark mode"}">${darkUI() ? I.sun : I.moon}</button></div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections">${tabs.map(([k, , label, ico]) => `<button class="tab" data-action="tab" data-g="${k}" ${g === k ? 'aria-current="page"' : ""}>${ico}<span>${label}</span><span class="tab-dot"></span></button>`).join("")}</nav>
+    <div class="toast" id="toast" role="status"></div>`;
+  if (toastMsg) { const t = document.getElementById("toast"); t.textContent = toastMsg; t.classList.add("on"); } // before any layout read, so it doesn't fade in twice
+  const scr = document.getElementById("scr"), top = document.getElementById("top");
+  scr.style.setProperty("--top", top.offsetHeight + "px");
+  scr.style.setProperty("--bot", document.getElementById("tabs").offsetHeight + "px");
+  scr.scrollTop = keepScroll;
+  const edge = () => top.classList.toggle("scrolled", scr.scrollTop > 4);
+  edge(); scr.addEventListener("scroll", edge, { passive: true });
+  scr.addEventListener("animationend", e => { if (e.target === scr) scr.classList.remove("in-fwd", "in-back", "in-fade"); });
+  S.enter = null;
+  scr.querySelectorAll(".dirseg[data-from]").forEach(el => { // place the pill at the old side without a transition, then let it slide
+    const b = el.classList.contains("back"), pill = el.querySelector(".dirpill");
+    pill.style.transition = "none"; el.classList.toggle("back", !b); el.offsetWidth; pill.style.transition = ""; el.classList.toggle("back", b); });
+  mountMap();
+}
+// Forward slides in from the right, Back returns from the left, switching tabs cross-fades.
+function go(screen) {
+  const prev = S.screen; if (prev === screen) return render();
+  const dir = GROUPS[prev] !== GROUPS[screen] ? "fade" : BACK[prev] === screen ? "back" : "fwd";
+  S.screen = screen; S.last[GROUPS[screen]] = screen; render(dir);
+}
+function toast(msg) {
+  const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => document.getElementById("toast")?.classList.remove("on"), 2600);
+}
+function setPin(cell, label) {
+  S.pin = cell; S.pinLabel = label || null; S.pinSet = true; S.whenOpen = false; S.showAll = false;
+  // Keep a day and time the rider already chose (a new address shouldn't undo it); otherwise start from the default.
+  if (!S.timeSet) Object.assign(S, nowSlot());
+}
+
+// Rebuilds the screen but keeps keyboard focus on the same control.
+const fre = el => { const had = document.activeElement === el, f = el.dataset.f; render(); if (had) document.querySelector(`[data-f="${f}"]`)?.focus(); };
+const ACT = {
+  go: el => go(el.dataset.to),
+  tab: el => { const g = el.dataset.g; go(GROUPS[S.screen] === g ? ROOTS[g] : S.last[g]); },
+  locate: () => {
+    if (!navigator.geolocation) return toast("This browser can't share location. Drop a pin instead.");
+    toast("Finding you…");
+    navigator.geolocation.getCurrentPosition(p => {
+      const ll = [p.coords.latitude, p.coords.longitude];
+      if (!inBox(COUNTY, ll)) { toast("You look outside Washtenaw County. Drop a pin instead."); go("pin"); return; }
+      setPin(ll, "Your location"); S.pinTouched = true; go("results");
+    }, () => toast("Location is off. Drop a pin or type an address instead."), { timeout: 10000, maximumAge: 60000 });
+  },
+  findpin: () => { setPin(S.pin); go("results"); },
+  geo: el => { const g = S.geo[+el.dataset.i]; setPin(g.ll, g.label); S.pinTouched = true; go("results"); },
+  showall: () => { S.showAll = true; render(); },
+  more: el => { const id = el.dataset.id; if (S.more.has(id)) S.more.delete(id); else { S.more.add(id); S.enter = "more-" + id; } render(); },
+  theme: () => setTheme(darkUI() ? "light" : "dark"),
+  themeset: el => setTheme(el.dataset.k),
+  when: () => { S.whenOpen = !S.whenOpen; if (S.whenOpen) S.enter = "when"; render(); },
+  now: () => { Object.assign(S, nowSlot()); S.timeSet = false; S.whenOpen = false; render(); },
+  tomorrow: () => { S.day = (S.day + 1) % 7; S.time = H(8); S.timeSet = true; render(); },
+  clearaddr: el => { const inp = document.getElementById(el.dataset.for); inp.value = ""; el.hidden = true;
+    if (el.dataset.for === "addr") { S.addrQ = ""; S.geo = null; const sg = document.getElementById("sugg"); sg.hidden = true; sg.innerHTML = ""; } else { S.homeGeo = null; S.homeQ = ""; const sg = document.getElementById("homesugg"); if (sg) sg.innerHTML = ""; }
+    inp.focus(); },
+  homeedit: () => { S.homeEdit = !S.homeEdit; S.homeGeo = null; render(); },
+  homereset: () => { S.homeTo = null; S.homeEdit = false; S.homeGeo = null; render(); },
+  homegeo: el => { const g = S.homeGeo[+el.dataset.i]; S.homeTo = { ll: g.ll, label: g.label }; S.homeEdit = false; S.homeGeo = null; render(); },
+  site: el => { S.siteId = el.dataset.id; S.dir = "there"; go("detail"); },
+  sitehome: el => { S.siteId = el.dataset.id; S.dir = "back"; go("detail"); },
+  dir: el => { if (S.dir === el.dataset.d) return; S.dir = el.dataset.d; S.enter = "dir"; fre(el); },
+  fix: el => { const k = el.dataset.k; S.fixes[k] = !S.fixes[k]; el.setAttribute("aria-checked", S.fixes[k]); setTimeout(() => render(), 180); },
+  slot: el => { S.slot = +el.dataset.i; render(); },
+};
+document.addEventListener("touchstart", () => {}, { passive: true }); // lets :active press states fire on iOS
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-action]"); if (!el || el.disabled) return;
+  const f = ACT[el.dataset.action]; if (f) f(el);
+});
+document.addEventListener("submit", e => {
+  if (e.target.id === "homeform") { e.preventDefault(); const q = document.getElementById("homeaddr").value.trim();
+    S.homeQ = q; if (q) { S.homeGeo = "busy"; document.getElementById("homesugg").innerHTML = `<p class="note" style="padding:12px 14px">Searching…</p>`;
+      geoLookup(q).then(g => { S.homeGeo = g; render(); }).catch(() => { S.homeGeo = "error"; render(); }); } }
+  if (e.target.id === "addrform") { e.preventDefault(); const q = document.getElementById("addr").value.trim(); if (q) geoSearch(q); }
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "addr" || e.target.id === "homeaddr") { const x = e.target.parentElement.querySelector(".clearx"); if (x) x.hidden = !e.target.value; }
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "sel-day") { S.day = +e.target.value; S.timeSet = true; render(); }
+  if (e.target.id === "sel-time") { S.time = +e.target.value; S.timeSet = true; render(); }
+});
+// Old presenter links (#card, #qr, #facilitate, #host) just open the app: show home and clear the hash.
+const OLD_HASH = ["#card", "#qr", "#facilitate", "#host"];
+if (OLD_HASH.includes(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+addEventListener("hashchange", () => {
+  if (OLD_HASH.includes(location.hash)) { history.replaceState(null, "", location.pathname + location.search); go("home"); }
+});
+render();
+})();
+</script>

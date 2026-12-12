@@ -1,0 +1,531 @@
+{
+ "sites": [
+  {
+   "id": "packard-health-west-pantry",
+   "name": "Packard Health – West Pantry",
+   "type": "Pantry",
+   "address": "1915 Pauline Blvd",
+   "city": "Ann Arbor",
+   "zip": "48103",
+   "lat": 42.2673643,
+   "lon": -83.7720368,
+   "phone": "734-971-1073",
+   "website": "https://packardhealth.org/new-pantry-hours/",
+   "hours_text": "Thursday 10:00 AM – 4:00 PM",
+   "who": "Adults 18+. Patients and non-patients welcome.",
+   "note": "One visit per week across all Packard Health pantries. Call before you go.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      4
+     ],
+     "open": 600,
+     "close": 960,
+     "kind": "pantry"
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "packard-health-carpenter-pantry",
+   "name": "Packard Health – Carpenter Pantry",
+   "type": "Pantry",
+   "address": "2650 Carpenter Rd",
+   "city": "Ann Arbor",
+   "zip": "48108",
+   "lat": 42.2499674,
+   "lon": -83.6802942,
+   "phone": "734-971-1073",
+   "website": "https://packardhealth.org/new-pantry-hours/",
+   "hours_text": "Monday 10:00 AM – 4:00 PM (closed 12–1)\nTuesday 1:00 – 4:00 PM\nWednesday 8:00 AM – 12:00 PM\nFriday 1:00 – 4:00 PM",
+   "who": "Adults 18+. Patients and non-patients welcome.",
+   "note": "One visit per week across all Packard Health pantries. Closed 12–1 on Mondays. Call before you go.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      1
+     ],
+     "open": 600,
+     "close": 720,
+     "kind": "pantry"
+    },
+    {
+     "days": [
+      1
+     ],
+     "open": 780,
+     "close": 960,
+     "kind": "pantry"
+    },
+    {
+     "days": [
+      2,
+      5
+     ],
+     "open": 780,
+     "close": 960,
+     "kind": "pantry"
+    },
+    {
+     "days": [
+      3
+     ],
+     "open": 480,
+     "close": 720,
+     "kind": "pantry"
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "jfs-specialty-food-pantry",
+   "name": "JFS Specialty Food Pantry",
+   "type": "Pantry",
+   "address": "2245 S State St",
+   "city": "Ann Arbor",
+   "zip": "48104",
+   "lat": 42.2540862,
+   "lon": -83.7393074,
+   "phone": "734-769-0209",
+   "website": "https://www.jfsannarbor.org/nourish.html#pantry",
+   "hours_text": "Thursday 11:00 AM – 4:00 PM",
+   "who": "Washtenaw County residents, up to twice a month.",
+   "note": "Halal, kosher, and allergy-friendly options. Curbside pickup, no appointment. You can also order ahead online.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      4
+     ],
+     "open": 660,
+     "close": 960,
+     "kind": "pantry"
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "community-action-network-brick-community-center",
+   "name": "Community Action Network – Brick Community Center",
+   "type": "Pantry",
+   "address": "8970 Whittaker Rd",
+   "city": "Ypsilanti",
+   "zip": "48197",
+   "lat": 42.1947071,
+   "lon": -83.6103492,
+   "phone": "734-263-1629",
+   "website": "https://www.canwashtenaw.org/food-assistance",
+   "hours_text": "Tuesday & Wednesday 10:00 AM – 2:00 PM\nThursday 11:00 AM – 3:00 PM",
+   "who": "Washtenaw County residents.",
+   "note": "",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      2,
+      3
+     ],
+     "open": 600,
+     "close": 840,
+     "kind": "pantry"
+    },
+    {
+     "days": [
+      4
+     ],
+     "open": 660,
+     "close": 900,
+     "kind": "pantry"
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "salvation-army-ann-arbor",
+   "name": "Salvation Army – Ann Arbor",
+   "type": "Pantry",
+   "address": "100 Arbana Dr",
+   "city": "Ann Arbor",
+   "zip": "48103",
+   "lat": 42.2822178,
+   "lon": -83.7617943,
+   "phone": "734-668-8353",
+   "website": "https://www.salvationarmyusa.org/usa-central-territory/great-lakes/washtenaw-county-area-command/",
+   "hours_text": "Tuesday 9:30 AM – 3:00 PM (closed 11:45–1:15)\nThird Thursday 9:00 AM – 4:00 PM",
+   "who": "Anyone in need.",
+   "note": "Weekly pantry on Tuesdays (closed 11:45–1:15). Bags of non-perishables on the third Thursday. Families can get a food basket once a month.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      2
+     ],
+     "open": 570,
+     "close": 705,
+     "kind": "pantry"
+    },
+    {
+     "days": [
+      2
+     ],
+     "open": 795,
+     "close": 900,
+     "kind": "pantry"
+    },
+    {
+     "days": [
+      4
+     ],
+     "open": 540,
+     "close": 960,
+     "kind": "pantry",
+     "weeks": [
+      3
+     ]
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "ann-arbor-community-center",
+   "name": "Ann Arbor Community Center",
+   "type": "Pantry",
+   "address": "625 N Main St",
+   "city": "Ann Arbor",
+   "zip": "48104",
+   "lat": 42.2867854,
+   "lon": -83.748194,
+   "phone": "734-662-3128",
+   "website": "https://annarbor-communitycenter.org/community-services/",
+   "hours_text": "Monday & Tuesday 9:00 AM – 12:00 PM",
+   "who": "Singles, families, and people experiencing homelessness.",
+   "note": "Call first with your address, phone number, and the names and ages of your household.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      1,
+      2
+     ],
+     "open": 540,
+     "close": 720,
+     "kind": "pantry"
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "masjid-at-taqwa-food-pantry",
+   "name": "Masjid At-Taqwa Food Pantry",
+   "type": "Pantry",
+   "address": "2680 Golfside Rd",
+   "city": "Ann Arbor",
+   "zip": "48108",
+   "lat": 42.2591121,
+   "lon": -83.6612529,
+   "phone": "734-277-5683",
+   "website": "https://masjidattaqwa.org/",
+   "hours_text": "Last Saturday of the month, 3:00 – 5:00 PM",
+   "who": "Michigan residents.",
+   "note": "Last Saturday of the month only.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      6
+     ],
+     "open": 900,
+     "close": 1020,
+     "kind": "pantry",
+     "weeks": [
+      -1
+     ]
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "new-progressive-missionary-baptist-church",
+   "name": "New Progressive Missionary Baptist Church",
+   "type": "Pantry",
+   "address": "5055 Platt Rd",
+   "city": "Ann Arbor",
+   "zip": "48108",
+   "lat": 42.2286641,
+   "lon": -83.699729,
+   "phone": "734-973-2740",
+   "website": "https://www.npmbcannarbor.com/food-gatherers",
+   "hours_text": "Third Wednesday, 11:00 AM – 1:00 PM",
+   "who": "Anyone in need.",
+   "note": "Food and clothing. Third Wednesday of the month only.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      3
+     ],
+     "open": 660,
+     "close": 780,
+     "kind": "pantry",
+     "weeks": [
+      3
+     ]
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "wcc-student-emergency-food-pantry",
+   "name": "WCC Student Emergency Food Pantry",
+   "type": "Pantry",
+   "address": "4800 E Huron River Dr",
+   "city": "Ann Arbor",
+   "zip": "48105",
+   "lat": 42.2631875,
+   "lon": -83.6650462,
+   "phone": "734-677-5105",
+   "website": "https://www.wccnet.edu/succeed/personal/student-resource-center/",
+   "hours_text": "Monday – Friday 8:00 AM – 5:00 PM",
+   "who": "Students enrolled in credit classes at Washtenaw Community College.",
+   "note": "Student Resource Center, Room 206. Two bags, twice a semester.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "open": 480,
+     "close": 1020,
+     "kind": "pantry"
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "maize-blue-cupboard",
+   "name": "Maize & Blue Cupboard",
+   "type": "Pantry",
+   "address": "420 S State St",
+   "city": "Ann Arbor",
+   "zip": "48109",
+   "lat": 42.2772997,
+   "lon": -83.7415514,
+   "phone": "734-936-2794",
+   "website": "https://mbc.studentlife.umich.edu/",
+   "hours_text": "Monday – Friday 3:00 – 7:00 PM\nSaturday 2:00 – 8:00 PM",
+   "who": "University of Michigan community. Valid U-M ID required.",
+   "note": "Shopping is by appointment (book online). Emergency food bags without one. Basement of Betsy Barbour; use the Maynard entrance.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "open": 900,
+     "close": 1140,
+     "kind": "pantry",
+     "appt": true
+    },
+    {
+     "days": [
+      6
+     ],
+     "open": 840,
+     "close": 1200,
+     "kind": "pantry",
+     "appt": true
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "journey-of-faith-homelessness-services",
+   "name": "Journey of Faith – Homelessness Services",
+   "type": "Pantry",
+   "address": "1900 Manchester Rd",
+   "city": "Ann Arbor",
+   "zip": "48104",
+   "lat": 42.258913,
+   "lon": -83.709209,
+   "phone": "",
+   "website": "https://www.journeyoffaitha2.org/ministrieshomelessness",
+   "hours_text": "Appointments Tuesday – Saturday at 10:00 AM and 1:30 PM",
+   "who": "People experiencing homelessness.",
+   "note": "Call ahead for an appointment (10:00 AM or 1:30 PM). Food pantry, meals, showers, laundry, and clothing at one visit.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "open": 600,
+     "close": 630,
+     "kind": "pantry",
+     "appt": true
+    },
+    {
+     "days": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "open": 810,
+     "close": 840,
+     "kind": "pantry",
+     "appt": true
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "ozone-house-drop-in-center",
+   "name": "Ozone House Drop-In Center",
+   "type": "Pantry + meals",
+   "address": "102 N Hamilton St",
+   "city": "Ypsilanti",
+   "zip": "48197",
+   "lat": 42.2423446,
+   "lon": -83.6173931,
+   "phone": "734-485-2222",
+   "website": "https://ozonehouse.org/how-we-help/eat-drop-in/",
+   "hours_text": "Drop-in: Monday – Friday 3:00 – 6:00 PM (Thursday until 8:00)\nMeals: weekdays 4:00 – 4:30 PM",
+   "who": "Youth ages 13–20.",
+   "note": "Meals 4:00–4:30 every weekday. Food pantry, showers, laundry, and phone/internet during drop-in hours.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "open": 960,
+     "close": 990,
+     "kind": "meal"
+    },
+    {
+     "days": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "open": 900,
+     "close": 1080,
+     "kind": "pantry"
+    },
+    {
+     "days": [
+      4
+     ],
+     "open": 900,
+     "close": 1200,
+     "kind": "pantry"
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  },
+  {
+   "id": "mission-jimmy-hill-house-purple-house",
+   "name": "MISSION – Jimmy Hill House (Purple House)",
+   "type": "Pantry",
+   "address": "3501 Stone School Rd",
+   "city": "Ann Arbor",
+   "zip": "48108",
+   "lat": 42.237593,
+   "lon": -83.7202075,
+   "phone": "",
+   "website": "http://www.missiona2.org/jimmy-hill-house.html",
+   "hours_text": "Sunday 12:00 – 8:00 PM\nWednesday – Friday 10:00 AM – 5:00 PM",
+   "who": "People experiencing homelessness.",
+   "note": "Drop-in food, clothing, laundry, and showers. A group meal at 5:45 PM includes free rides home in the Ann Arbor–Ypsi area.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      0
+     ],
+     "open": 720,
+     "close": 1200,
+     "kind": "pantry"
+    },
+    {
+     "days": [
+      3,
+      4,
+      5
+     ],
+     "open": 600,
+     "close": 1020,
+     "kind": "pantry"
+    }
+   ],
+   "source": "Trinity Health Community Resources (findhelp.org)",
+   "copied": "2026-10-28",
+   "last_verified": ""
+  }
+ ],
+ "extra_fields": {
+  "back-door-food-pantry": {
+   "languages": "Arabic, Chinese, English, Spanish"
+  },
+  "sos-community-services": {
+   "languages": "Arabic, English, Spanish"
+  }
+ }
+}

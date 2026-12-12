@@ -1,0 +1,141 @@
+{
+ "sites": [
+  {
+   "id": "st-andrew-s-church-breakfast-at-st-andrew-s",
+   "name": "St. Andrew's Church – Breakfast at St. Andrew's",
+   "type": "Hot meal",
+   "address": "306 N Division St",
+   "city": "Ann Arbor",
+   "zip": "48104",
+   "lat": 42.2833949,
+   "lon": -83.7432184,
+   "phone": "734-663-0518",
+   "website": "https://www.standrewsannarbor.org/",
+   "hours_text": "Breakfast daily 7:30 – 8:30 AM",
+   "who": "All are welcome.",
+   "note": "Free breakfast every day.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "open": 450,
+     "close": 510,
+     "kind": "meal"
+    }
+   ],
+   "source": "Food Gatherers food list (re-checked 2026-11-22)",
+   "copied": "2026-11-22",
+   "last_verified": ""
+  },
+  {
+   "id": "peace-neighborhood-center",
+   "name": "Peace Neighborhood Center",
+   "type": "Pantry",
+   "address": "1111 N Maple Rd",
+   "city": "Ann Arbor",
+   "zip": "48103",
+   "lat": 42.2922725,
+   "lon": -83.7814805,
+   "phone": "734-662-3564",
+   "website": "https://peaceneighborhoodcenter.org/",
+   "hours_text": "Food pantry: Friday 10:00 AM – 12:00 PM (September – May)",
+   "who": "",
+   "note": "Open September to May only.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      5
+     ],
+     "open": 600,
+     "close": 720,
+     "kind": "pantry"
+    }
+   ],
+   "source": "Food Gatherers food list (re-checked 2026-11-22)",
+   "copied": "2026-11-22",
+   "last_verified": ""
+  },
+  {
+   "id": "first-united-methodist-church-of-ypsilanti",
+   "name": "First United Methodist Church of Ypsilanti",
+   "type": "Hot meal",
+   "address": "209 Washtenaw Ave",
+   "city": "Ypsilanti",
+   "zip": "48197",
+   "lat": 42.2435797,
+   "lon": -83.6148008,
+   "phone": "734-482-8374",
+   "website": "",
+   "hours_text": "Community meal: Monday – Wednesday 11:30 AM – 1:00 PM",
+   "who": "All are welcome.",
+   "note": "Free community meal.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      1,
+      2,
+      3
+     ],
+     "open": 690,
+     "close": 780,
+     "kind": "meal"
+    }
+   ],
+   "source": "Food Gatherers food list (re-checked 2026-11-22)",
+   "copied": "2026-11-22",
+   "last_verified": ""
+  },
+  {
+   "id": "fedup-ministries-hub-center-thursday-meal",
+   "name": "FedUp Ministries – HUB Center Thursday Meal",
+   "type": "Hot meal",
+   "address": "1515 S Harris Rd",
+   "city": "Ypsilanti",
+   "zip": "48198",
+   "lat": 42.2239561,
+   "lon": -83.5822176,
+   "phone": "",
+   "website": "https://fedupministries.org/",
+   "hours_text": "Thursday 3:00 – 4:30 PM",
+   "who": "",
+   "note": "Free hot meal at the Peace HUB Center. Check FedUp's calendar before you go.",
+   "emergency": false,
+   "snap_help": false,
+   "sched": [
+    {
+     "days": [
+      4
+     ],
+     "open": 900,
+     "close": 990,
+     "kind": "meal"
+    }
+   ],
+   "source": "fedupministries.org (checked 2026-11-22)",
+   "copied": "2026-11-22",
+   "last_verified": ""
+  }
+ ],
+ "extra_fields": {
+  "fedup-ministries-s-washington-st": {
+   "address": "300 N Washington St",
+   "note": "Free hot meal at First Presbyterian Church, year round. Moved from 16 S Washington St in 2026.",
+   "name": "FedUp Ministries – N Washington St",
+   "lat": 42.244889,
+   "lon": -83.614472
+  }
+ }
+}
