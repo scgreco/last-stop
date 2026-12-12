@@ -986,11 +986,12 @@ function dateNote(day) {
 
 /* ================= State ================= */
 // The app opens at the real day and time, rounded up to the next half hour (the time picker's step).
-const nowSlot = () => {
-  const n = new Date(); let t = Math.ceil((n.getHours() * 60 + n.getMinutes()) / 30) * 30, day = n.getDay();
-  if (t >= 1440) { t -= 1440; day = (day + 1) % 7; }
-  return { day, time: t };
-};
+// "Now" is the current minute (not rounded), so a bus leaving in 5 minutes still shows up.
+const nowSlot = () => { const n = new Date(); return { day: n.getDay(), time: n.getHours() * 60 + n.getMinutes() }; };
+// Unless the rider picked a day and time, trips are planned from the real current time every time a list or trip is drawn,
+// so a screen left open never offers a bus that has already gone.
+const LIVE_SCREENS = new Set(["results", "detail"]);
+const freshNow = () => { if (!S.timeSet && LIVE_SCREENS.has(S.screen)) Object.assign(S, nowSlot()); };
 const S = {
   screen: "home", pin: [42.2411, -83.6130], pinSet: false, pinLabel: null, ...nowSlot(), whenOpen: false,
   siteId: null, dir: "there",
@@ -1151,7 +1152,7 @@ V.results = () => {
   return `
   <div class="ctx">
     <div class="ctxrow"><span class="k">From</span><span class="v">${esc(placeLabel())}</span><button class="chipbtn" data-action="go" data-to="address">Change</button></div>
-    <div class="ctxrow"><span class="k">Leaving</span><span class="v">${DAYS[S.day].slice(0, 3)} ${fmt(S.time)}</span><button class="chipbtn" data-action="when">${S.whenOpen ? "Done" : "Change"}</button></div>
+    <div class="ctxrow"><span class="k">Leaving</span><span class="v">${S.timeSet ? "" : "Now · "}${DAYS[S.day].slice(0, 3)} ${fmt(S.time)}</span><button class="chipbtn" data-action="when">${S.whenOpen ? "Done" : "Change"}</button></div>
     ${S.whenOpen ? `<div class="whenpanel${enterCls("when")}">
       <select id="sel-day" aria-label="Day">${DAYS.map((d, i) => `<option value="${i}" ${i === S.day ? "selected" : ""}>${d}</option>`).join("")}</select>
       <select id="sel-time" aria-label="Time">${timeOptions(S.time)}</select>
@@ -1436,6 +1437,7 @@ let toastTimer;
 // re-renders from other taps redraw it without replaying the motion.
 const enterCls = key => S.enter === key ? " entering" : "";
 function render(dir) {
+  freshNow();
   const oldToast = document.getElementById("toast"), toastMsg = oldToast && oldToast.classList.contains("on") ? oldToast.textContent : "";
   const old = document.getElementById("scr"), keepScroll = !dir && old ? old.scrollTop : 0;
   const g = GROUPS[S.screen], back = BACK[S.screen];
@@ -1541,5 +1543,10 @@ addEventListener("hashchange", () => {
   if (OLD_HASH.includes(location.hash)) { history.replaceState(null, "", location.pathname + location.search); go("home"); }
 });
 render();
+// Keep "now" current while a list or trip is on screen: redraw when the minute changes (skipped while the rider is
+// choosing a time) and when the tab comes back into view.
+const nowChanged = () => !S.timeSet && LIVE_SCREENS.has(S.screen) && nowSlot().time !== S.time;
+setInterval(() => { if (!document.hidden && !S.whenOpen && !document.activeElement?.matches("select, input") && nowChanged()) render(); }, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && nowChanged()) render(); });
 })();
 </script>
